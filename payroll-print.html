@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remix Fitness CRM · 급여명세서 PDF 인쇄</title>
+    <!-- B-2: 인쇄 전용 화면은 로컬 번들만 쓰므로 외부 연결을 열지 않는다. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:"
+    />
+    <script type="module" crossorigin src="./assets/payrollPrint-DpQW1_6S.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/src-B_ovrJJh.js">
+    <link rel="stylesheet" crossorigin href="./assets/src-JN3O4Yod.css">
+  </head>
+  <body>
+    <!--
+      A1 · 정산서 PDF 일괄 저장 전용 진입점.
+      데스크톱 앱이 숨은 창으로 이 페이지만 열어 인쇄 문서를 렌더한다.
+      (앱 스토어·화면·IndexedDB 를 건드리지 않도록 main.tsx 와 분리해 둔다)
+    -->
+    <div id="root"></div>
+  </body>
+</html>
