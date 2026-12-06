@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Remix Fitness CRM — 0원 운영 로드맵</title>
+<meta name="description" content="서버도, 결제 단말기 약정도, 월 이용료도 없이. 소규모 PT 스튜디오의 데스크를 유료 SaaS만큼 편하게 만드는 6가지 아이디어와 3단계 개발 로드맵.">
+<style>
+  :root{
+    --navy:#0b1220; --navy-2:#101b31; --navy-3:#16233d;
+    --ink:#0f172a; --body:#475569; --muted:#64748b; --faint:#94a3b8;
+    --line:#e4e9f2; --line-2:#d7deea;
+    --bg:#f6f8fc; --card:#ffffff;
+    --blue:#2563eb; --blue-2:#3b82f6; --blue-soft:#eaf1ff;
+    --green:#059669; --green-soft:#e7f7f0;
+    --amber:#b45309; --amber-soft:#fef4e4;
+    --violet:#6d28d9; --violet-soft:#f1ecff;
+    --radius:22px; --radius-sm:14px;
+    --shadow-1:0 1px 2px rgba(15,23,42,.05), 0 8px 24px -18px rgba(15,23,42,.25);
+    --shadow-2:0 40px 80px -40px rgba(2,6,23,.55), 0 12px 30px -20px rgba(2,6,23,.35);
+    --font:"Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+           "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0; font-family:var(--font); color:var(--body); background:var(--bg);
+    font-size:16.5px; line-height:1.68; letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4{color:var(--ink); margin:0; line-height:1.28; letter-spacing:-.035em; font-weight:800}
+  p{margin:0}
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul,ol{margin:0; padding:0; list-style:none}
+  code{
+    font-family:var(--mono); font-size:.86em; background:#eef2f8; color:#1e293b;
+    border:1px solid #e2e8f0; border-radius:6px; padding:1px 5px;
+    word-break:break-word;
+  }
+  .wrap{width:100%; max-width:1140px; margin:0 auto; padding:0 26px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+    letter-spacing:.02em; color:var(--blue); background:var(--blue-soft);
+    border:1px solid #d6e3ff; padding:6px 12px; border-radius:999px;
+  }
+  .muted{color:var(--muted)}
+  .small{font-size:13.5px; line-height:1.62}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(14px);
+    background:rgba(11,18,32,.84); border-bottom:1px solid rgba(148,163,184,.16);
+  }
+  .topbar .wrap{display:flex; align-items:center; gap:18px; height:62px}
+  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:-.02em; font-size:15.5px}
+  .brand:hover{text-decoration:none}
+  .mark{
+    width:32px; height:32px; border-radius:10px; display:grid; place-items:center; flex:none;
+    background:linear-gradient(150deg,#3b82f6,#1d4ed8); color:#fff; box-shadow:0 6px 16px -6px rgba(59,130,246,.8);
+  }
+  .mark svg{width:18px; height:18px}
+  .nav{display:flex; gap:22px; margin-left:auto}
+  .nav a{color:#c3ccdc; font-size:14px; font-weight:600}
+  .nav a:hover{color:#fff; text-decoration:none}
+  .top-cta{
+    display:inline-flex; align-items:center; gap:7px; padding:9px 15px; border-radius:10px;
+    background:#fff; color:var(--navy); font-size:13.5px; font-weight:800; white-space:nowrap;
+  }
+  .top-cta:hover{text-decoration:none; background:#e8eefc}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:#dbe4f3;
+    background:
+      radial-gradient(900px 480px at 80% -10%, rgba(59,130,246,.40), transparent 62%),
+      radial-gradient(700px 420px at 4% 110%, rgba(16,185,129,.15), transparent 60%),
+      linear-gradient(175deg,#0b1220 0%, #0d1729 60%, #0b1220 100%);
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(720px 420px at 30% 20%, #000, transparent 75%);
+            mask-image:radial-gradient(720px 420px at 30% 20%, #000, transparent 75%);
+  }
+  .hero .wrap{
+    position:relative; display:grid; grid-template-columns:1.08fr .92fr; gap:54px;
+    align-items:center; padding-top:72px; padding-bottom:78px;
+  }
+  .hero .eyebrow{background:rgba(59,130,246,.14); border-color:rgba(96,165,250,.32); color:#bfd5ff}
+  .hero h1{color:#fff; font-size:clamp(2.1rem, 4vw, 3.25rem); margin:20px 0 0; letter-spacing:-.045em}
+  .hero h1 .grad{
+    background:linear-gradient(100deg,#7dd3fc,#93c5fd 45%,#c7d2fe);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .lead{margin-top:18px; color:#b9c6db; font-size:17px; max-width:34em}
+  .hero .fine{margin-top:18px; font-size:12.8px; color:#8ea0bd}
+  .hero .fine b{color:#c8d5ea; font-weight:600}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .hero-chips span{
+    font-size:12.5px; font-weight:700; color:#d7e3f8; background:rgba(148,163,184,.12);
+    border:1px solid rgba(148,163,184,.28); border-radius:999px; padding:6px 12px;
+  }
+  .hero-chips span b{color:#fff}
+
+  /* receipt */
+  .receipt{
+    background:#fff; color:var(--ink); border-radius:14px; padding:24px 24px 20px;
+    box-shadow:var(--shadow-2); border:1px solid #e6ecf7; position:relative;
+    font-family:var(--mono);
+  }
+  .receipt::after{
+    content:""; position:absolute; left:14px; right:14px; bottom:-9px; height:9px;
+    background:radial-gradient(circle at 6px -1px, transparent 5px, #fff 5.5px);
+    background-size:12px 9px; background-repeat:repeat-x;
+  }
+  .receipt .r-head{display:flex; justify-content:space-between; align-items:baseline; font-size:11.5px; color:var(--muted); letter-spacing:.08em}
+  .receipt .r-title{font-family:var(--font); font-size:15px; font-weight:800; color:var(--ink); margin-top:8px; letter-spacing:-.02em}
+  .receipt .r-sub{font-family:var(--font); font-size:11.5px; color:var(--faint); margin-top:2px}
+  .receipt .r-row{display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px dashed #e2e8f0; font-size:12.5px; color:#334155}
+  .receipt .r-row span:last-child{font-weight:700; color:#0f172a; white-space:nowrap}
+  .receipt .r-row .zero{color:var(--green)}
+  .receipt .r-total{display:flex; justify-content:space-between; align-items:baseline; padding-top:14px; font-family:var(--font); font-size:14px; font-weight:800; color:var(--ink)}
+  .receipt .r-total b{font-size:26px; letter-spacing:-.04em; color:var(--green)}
+  .receipt .r-note{margin-top:12px; font-family:var(--font); font-size:11.5px; color:var(--faint); line-height:1.5}
+  .bars{display:flex; gap:2px; align-items:flex-end; height:18px; margin-top:14px; opacity:.55}
+  .bars i{display:block; width:3px; background:#0f172a; border-radius:1px}
+
+  /* ---------- stats ---------- */
+  .stats{background:#fff; border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0; padding-top:0; padding-bottom:0}
+  .stat{padding:26px 22px; border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0; padding-left:0}
+  .stat b{display:block; font-size:30px; font-weight:800; color:var(--ink); letter-spacing:-.04em; line-height:1.1}
+  .stat b span{font-size:16px; margin-left:2px; color:var(--muted); font-weight:700}
+  .stat p{margin-top:6px; font-size:13px; color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  section[id]{scroll-margin-top:72px}
+  .sec-head{max-width:760px; margin-bottom:36px}
+  .sec-head h2{font-size:clamp(1.6rem, 2.7vw, 2.15rem); margin-top:14px}
+  .sec-head p{margin-top:12px; color:var(--body); font-size:16px}
+  .alt{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .head-row{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:36px}
+  .head-row .sec-head{margin-bottom:0}
+  .head-row .note{font-size:12.5px; color:var(--muted); max-width:300px}
+
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; box-shadow:var(--shadow-1); display:flex; flex-direction:column;
+  }
+  .card h3{font-size:17.5px; margin-top:16px}
+  .card p{margin-top:8px; font-size:14.4px; color:var(--body)}
+  .ico{
+    width:46px; height:46px; border-radius:13px; display:grid; place-items:center; flex:none;
+    background:linear-gradient(160deg,#eff5ff,#e2ecff); color:#1d4ed8; border:1px solid #dbe7ff;
+  }
+  .ico svg{width:22px; height:22px}
+  .ico.green{background:linear-gradient(160deg,#ecfbf4,#ddf5ea); color:#047857; border-color:#cdeedd}
+  .ico.amber{background:linear-gradient(160deg,#fff8ec,#fdefd7); color:#b45309; border-color:#f6e2c1}
+  .ico.violet{background:linear-gradient(160deg,#f6f2ff,#ece5ff); color:#6d28d9; border-color:#e3d9ff}
+  .ico.slate{background:linear-gradient(160deg,#f4f6fb,#e8edf6); color:#334155; border-color:#e0e6f0}
+  .ticks{margin-top:16px; display:grid; gap:9px}
+  .ticks li{position:relative; padding-left:24px; font-size:14px; color:var(--body)}
+  .ticks li strong{color:var(--ink); font-weight:700}
+  .ticks li::before{
+    content:""; position:absolute; left:2px; top:8px; width:12px; height:7px;
+    border-left:2px solid #10b981; border-bottom:2px solid #10b981; transform:rotate(-45deg); border-radius:1px;
+  }
+  .principles .card p{font-size:14.2px}
+  .principles .card h3{font-size:17px}
+
+  /* ---------- cost / compare tables ---------- */
+  .tbl-title{margin-bottom:10px; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:0}
+  .cmp-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:var(--radius); border:1px solid var(--line); background:#fff; box-shadow:var(--shadow-1)}
+  table.cmp{width:100%; min-width:780px; border-collapse:collapse; font-size:14px}
+  table.cmp th, table.cmp td{padding:15px 18px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+  table.cmp thead th{
+    background:#f8fafd; font-size:12.5px; font-weight:800; color:var(--navy);
+    letter-spacing:.01em; border-bottom:1px solid var(--line-2);
+  }
+  table.cmp thead th.us{background:#eef4ff; color:#1d4ed8}
+  table.cmp tbody th{font-weight:700; color:var(--ink); font-size:13.5px; width:150px; background:#fcfdff}
+  table.cmp tbody td{color:var(--body)}
+  table.cmp tbody tr:last-child th, table.cmp tbody tr:last-child td{border-bottom:0}
+  table.cmp td.us{background:#f7faff; color:#0f2557; font-weight:600}
+  table.cmp td.us b{color:#1d4ed8}
+  .tick{color:#047857; font-weight:800}
+  .cross{color:#b91c1c; font-weight:800}
+  .cmp-note{margin-top:12px; font-size:12.5px; color:var(--muted)}
+  .takeaway{
+    margin-top:22px; display:flex; gap:16px; align-items:flex-start;
+    background:linear-gradient(135deg,#0f172a,#16233d); color:#cbd6e8;
+    border-radius:18px; padding:22px 24px; box-shadow:var(--shadow-1);
+  }
+  .takeaway .ico{background:rgba(59,130,246,.18); border-color:rgba(96,165,250,.34); color:#93c5fd}
+  .takeaway h3{color:#fff; font-size:16.5px; margin-top:0}
+  .takeaway p{margin-top:6px; font-size:14px; color:#b9c6db}
+  .takeaway b{color:#fff}
+
+  /* ---------- idea cards ---------- */
+  .ideas{display:grid; gap:22px}
+  .idea{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow-1); padding:30px; position:relative; overflow:hidden;
+  }
+  .idea::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:linear-gradient(180deg,#3b82f6,#93c5fd);
+  }
+  .idea:nth-child(2)::before{background:linear-gradient(180deg,#10b981,#6ee7b7)}
+  .idea:nth-child(3)::before{background:linear-gradient(180deg,#f59e0b,#fcd34d)}
+  .idea:nth-child(4)::before{background:linear-gradient(180deg,#8b5cf6,#c4b5fd)}
+  .idea:nth-child(5)::before{background:linear-gradient(180deg,#ec4899,#f9a8d4)}
+  .idea:nth-child(6)::before{background:linear-gradient(180deg,#0ea5e9,#7dd3fc)}
+  .idea-head{display:flex; gap:18px; align-items:flex-start}
+  .num{
+    width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center;
+    font-size:18px; font-weight:800; color:#1d4ed8; background:var(--blue-soft); border:1px solid #d6e3ff;
+  }
+  .idea:nth-child(2) .num{color:#047857; background:var(--green-soft); border-color:#cdeedd}
+  .idea:nth-child(3) .num{color:#b45309; background:var(--amber-soft); border-color:#f6e2c1}
+  .idea:nth-child(4) .num{color:#6d28d9; background:var(--violet-soft); border-color:#e3d9ff}
+  .idea:nth-child(5) .num{color:#be185d; background:#fdf2f8; border-color:#fbcfe8}
+  .idea:nth-child(6) .num{color:#0369a1; background:#f0f9ff; border-color:#bae6fd}
+  .idea-head h3{font-size:20px; margin-top:2px}
+  .idea-head .sub{margin-top:5px; font-size:14px; color:var(--muted)}
+  .idea-body{display:grid; grid-template-columns:1.03fr .97fr; gap:26px; margin-top:22px}
+  .flow{display:grid; gap:0}
+  .flow li{
+    position:relative; padding:0 0 16px 34px; font-size:14.2px; color:var(--body);
+  }
+  .flow li:last-child{padding-bottom:0}
+  .flow li::before{
+    content:counter(f); counter-increment:f; position:absolute; left:0; top:1px;
+    width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+    font-size:11px; font-weight:800; color:#1d4ed8; background:#eff5ff; border:1px solid #d6e3ff;
+  }
+  .flow li::after{
+    content:""; position:absolute; left:10.5px; top:25px; bottom:2px; width:1px; background:#e2e8f5;
+  }
+  .flow li:last-child::after{display:none}
+  .flow{counter-reset:f}
+  .flow li b{color:var(--ink); font-weight:700}
+  .why{
+    display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:800;
+    color:#047857; background:var(--green-soft); border:1px solid #cdeedd;
+    border-radius:999px; padding:4px 11px; margin-bottom:10px;
+  }
+  .side-box{background:#f8fafd; border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-top:12px}
+  .side-box h4{font-size:13px; color:var(--navy); letter-spacing:-.01em}
+  .side-box p{margin-top:6px; font-size:13.4px; color:var(--body); line-height:1.62}
+  .side-box.limit{background:#fffaf2; border-color:#f6e2c1}
+  .side-box.limit h4{color:#7c4a08}
+  .side-box.limit p{color:#7a5320}
+  .gain{
+    margin-top:14px; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700;
+    color:#1d4ed8; background:#eff5ff; border:1px solid #d6e3ff; border-radius:12px; padding:10px 14px;
+  }
+  .gain svg{width:16px; height:16px; flex:none}
+
+  /* ---------- phases ---------- */
+  .phases{display:grid}
+  .phase{display:grid; grid-template-columns:176px 1fr; gap:30px; padding:30px 0; border-top:1px dashed var(--line-2)}
+  .phase:first-child{border-top:0; padding-top:0}
+  .phase .side .pnum{font-size:11.5px; font-weight:800; color:var(--faint); letter-spacing:.1em}
+  .phase .side h3{font-size:21px; margin-top:6px}
+  .phase .side .when{font-size:13px; color:var(--muted); margin-top:7px}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800;
+    border-radius:999px; padding:4px 11px; margin-top:12px;
+  }
+  .chip.done{color:#047857; background:var(--green-soft); border:1px solid #cdeedd}
+  .chip.now{color:#1d4ed8; background:var(--blue-soft); border:1px solid #d6e3ff}
+  .chip.next{color:#b45309; background:var(--amber-soft); border:1px solid #f6e2c1}
+  .phase .body{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow-1)}
+  .phase .body > p{font-size:14.2px; color:var(--body)}
+  .phase-list{margin-top:16px; display:grid; gap:12px}
+  .phase-list li{display:flex; gap:12px; align-items:flex-start; font-size:14.2px; color:var(--body)}
+  .phase-list li .badge{
+    flex:none; width:22px; height:22px; border-radius:7px; display:grid; place-items:center;
+    font-size:11px; font-weight:800; color:#1d4ed8; background:#eff5ff; border:1px solid #d6e3ff; margin-top:1px;
+  }
+  .phase-list li b{color:var(--ink)}
+  .phase-list li .dot-status{margin-left:auto; font-size:11px; font-weight:800; color:#047857; white-space:nowrap; padding-top:2px}
+  .phase .foot{margin-top:18px; padding-top:14px; border-top:1px dashed var(--line-2); font-size:12.5px; color:var(--muted)}
+  .later{margin-top:18px; background:#f8fafd; border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+  .later h4{font-size:13px; color:var(--navy)}
+  .later p{margin-top:6px; font-size:13px; color:var(--muted); line-height:1.6}
+
+  /* ---------- boundaries ---------- */
+  .bound{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .bound-item{background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:var(--shadow-1)}
+  .bound-item .x{display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; color:#b91c1c; background:#fef2f2; border:1px solid #fecaca; border-radius:999px; padding:4px 10px}
+  .bound-item h3{font-size:16px; margin-top:12px}
+  .bound-item p{margin-top:6px; font-size:13.8px; color:var(--body)}
+  .bound-item .instead{margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-2); font-size:13.2px; color:#1d4ed8; font-weight:600}
+
+  /* ---------- checklist ---------- */
+  .checks{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .check{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; box-shadow:var(--shadow-1)}
+  .check h4{font-size:14px; color:var(--navy); display:flex; gap:9px; align-items:center}
+  .check h4 .box{width:15px; height:15px; border-radius:4px; border:2px solid #c3cfe2; flex:none}
+  .check p{margin-top:6px; font-size:13.2px; color:var(--muted); line-height:1.6}
+
+  /* ---------- final + footer ---------- */
+  .final{
+    background:radial-gradient(700px 300px at 50% 0%, rgba(59,130,246,.28), transparent 70%), linear-gradient(160deg,#0b1220,#0d1729);
+    color:#cbd6e8; text-align:center; padding:72px 0;
+  }
+  .final h2{color:#fff; font-size:clamp(1.6rem,2.8vw,2.1rem)}
+  .final p{margin-top:12px; color:#a9b8cf}
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; justify-content:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:12px;
+    font-size:14.5px; font-weight:800; letter-spacing:-.01em;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-1px)}
+  .btn svg{width:17px; height:17px}
+  .btn-primary{background:linear-gradient(160deg,#3b82f6,#2563eb); color:#fff; box-shadow:0 14px 28px -14px rgba(37,99,235,.9)}
+  .btn-ghost{background:rgba(255,255,255,.07); color:#e6edf9; border:1px solid rgba(148,163,184,.34)}
+  footer{background:#080e1a; color:#8494ad; padding:38px 0; font-size:13px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:14px 26px; align-items:center; justify-content:space-between}
+  footer a{color:#b6c4da}
+  footer .links{display:flex; gap:18px; flex-wrap:wrap}
+  footer .fbrand{display:flex; align-items:center; gap:10px; color:#dbe4f3; font-weight:700}
+  footer .mark{width:28px; height:28px; border-radius:9px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr; gap:40px; padding-top:56px; padding-bottom:64px}
+    .receipt{max-width:440px}
+    .idea-body{grid-template-columns:1fr; gap:20px}
+    .grid-3{grid-template-columns:1fr 1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat{border-left:0; border-top:1px solid var(--line); padding:20px 0}
+    .stat:nth-child(-n+2){border-top:0}
+    .stat:nth-child(even){padding-left:18px; border-left:1px solid var(--line)}
+    .phase{grid-template-columns:1fr; gap:16px}
+    .phase .side{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 14px}
+    .phase .side h3{margin-top:0}
+    .phase .side .when{margin-top:0}
+    .phase .side .chip{margin-top:0}
+    .bound{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    body{font-size:16px}
+    section{padding:60px 0}
+    .nav{display:none}
+    .topbar .wrap{height:56px}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .card{padding:22px}
+    .idea{padding:22px 20px 22px 24px}
+    .idea-head{gap:13px}
+    .idea-head h3{font-size:18px}
+    .num{width:40px; height:40px; border-radius:12px; font-size:16px}
+    .hero .lead{font-size:16px}
+    .takeaway{padding:18px}
+    .phase .body{padding:20px}
+    table.cmp th, table.cmp td{padding:12px 14px}
+    .head-row{gap:10px}
+  }
+  @media print{
+    html{scroll-behavior:auto}
+    body{background:#fff; font-size:10.5pt}
+    .topbar,.final .btn-row{display:none !important}
+    .hero{background:#fff; color:#111}
+    .hero::before{display:none}
+    .hero h1,.hero h1 .grad{color:#111; -webkit-text-fill-color:#111}
+    .hero .lead,.hero .fine{color:#333}
+    .hero .eyebrow{background:#fff; border:1px solid #ccc; color:#333}
+    .receipt{box-shadow:none; border:1px solid #ccc}
+    section{padding:24px 0; break-inside:auto}
+    .idea,.card,.phase .body,.bound-item,.check,table.cmp{box-shadow:none; break-inside:avoid}
+    .cmp-wrap{overflow:visible}
+    table.cmp{min-width:0; font-size:8.5pt}
+    .takeaway{background:#f2f5fa; color:#111}
+    .takeaway h3,.takeaway b{color:#111}
+    .takeaway p{color:#333}
+    footer{background:#fff; color:#333; border-top:1px solid #ccc}
+    footer .fbrand,footer a{color:#222}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5h7A2.5 2.5 0 0 1 18 7.5V19"/><path d="M6 12h12"/><path d="M9 19v-3.5h6V19"/></svg>
+      </span>
+      Remix Fitness CRM
+    </a>
+    <nav class="nav" aria-label="페이지 목차">
+      <a href="#why">왜 0원인가</a>
+      <a href="#compare">비교</a>
+      <a href="#ideas">아이디어 6</a>
+      <a href="#phases">로드맵</a>
+      <a href="#limits">경계</a>
+    </nav>
+    <a class="top-cta" href="intro.html">소개 페이지 →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
+          개발 로드맵 · v1.0.40 기준
+        </span>
+        <h1>0원으로,<br><span class="grad">유료 SaaS만큼</span> 편하게.</h1>
+        <p class="lead">
+          서버도, 결제 단말기 약정도, 월 이용료도 없이.
+          대신 <b style="color:#e8eefb">'한 번 더 눌러야 하는' 자리</b>를 최대한 줄이는 방식으로
+          소규모 PT 스튜디오의 데스크를 다시 설계합니다.
+        </p>
+        <div class="hero-chips">
+          <span>서버비 <b>0원</b></span>
+          <span>단말기 약정 <b>0원</b></span>
+          <span>데이터는 <b>내 드라이브</b></span>
+        </div>
+        <p class="fine">2026-12-06 정리 · <b>fitkts/remix-fitness-crm</b> · 내부 기획 문서</p>
+      </div>
+
+      <div>
+        <div class="receipt" role="img" aria-label="비용 구조 영수증: 서버 호스팅, DB 구독, 단말기 약정, 알림톡, 프로그램 이용료가 모두 0원이고 합계 0원이라는 예시 영수증">
+          <div class="r-head"><span>COST RECEIPT</span><span>NO. 0000</span></div>
+          <div class="r-title">Remix Fitness CRM</div>
+          <div class="r-sub">1인 PT 스튜디오 · 월 정산</div>
+          <div style="margin-top:12px">
+            <div class="r-row"><span>서버 호스팅</span><span class="zero">0</span></div>
+            <div class="r-row"><span>DB 구독</span><span class="zero">0</span></div>
+            <div class="r-row"><span>결제 단말기 약정</span><span class="zero">0</span></div>
+            <div class="r-row"><span>알림톡 건당 요금</span><span class="zero">0</span></div>
+            <div class="r-row"><span>프로그램 이용료</span><span class="zero">0</span></div>
+          </div>
+          <div class="r-total"><span>합계</span><b>0원</b></div>
+          <div class="bars" aria-hidden="true">
+            <i style="height:8px"></i><i style="height:14px"></i><i style="height:6px"></i><i style="height:17px"></i>
+            <i style="height:11px"></i><i style="height:18px"></i><i style="height:5px"></i><i style="height:13px"></i>
+            <i style="height:9px"></i><i style="height:16px"></i><i style="height:7px"></i><i style="height:12px"></i>
+            <i style="height:18px"></i><i style="height:10px"></i><i style="height:15px"></i>
+          </div>
+          <p class="r-note">결제 수수료는 기존에 쓰던 단말기·QR 그대로입니다. 이 앱이 새로 만드는 비용은 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>0<span>원</span></b><p>서버·구독·단말기 약정</p></div>
+      <div class="stat"><b>6<span>가지</span></b><p>현장 불편을 줄이는 0원 아이디어</p></div>
+      <div class="stat"><b>3<span>단계</span></b><p>완료 → 단기 → 중기 로드맵</p></div>
+      <div class="stat"><b>14<span>개 영역</span></b><p>내 드라이브에 백업되는 데이터</p></div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">핵심 철학</span>
+        <h2>비용을 아끼는 게 아니라, 비용이 생기는 구조를 없앱니다</h2>
+        <p>무료를 오래 유지하려면 '지금은 개발자가 대신 내주는 무료'가 아니라, 처음부터 돈이 나가지 않는 구조여야 합니다. 이 CRM이 택한 세 가지 원칙입니다.</p>
+      </div>
+
+      <div class="grid-3 principles">
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.4 5 1.5 5 3.6-2.2 3.2-5 3.2-5-1.2-5-3.3"/></svg>
+          </div>
+          <h3>돈이 드는 지점을 구조에서 없앤다</h3>
+          <p>회원 DB는 기기 안(IndexedDB), 배포는 정적 호스팅, 백업은 사용자 본인의 구글 드라이브. 서버를 켜 두지 않으니 트래픽이 늘어도 청구서가 오르지 않습니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.4-7 9.5-4.1-2.1-7-5.3-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>데이터를 남의 서버에 쌓지 않는다</h3>
+          <p>다른 센터의 회원 이름·연락처·매출이 한 서버에 모이면 보안 사고와 개인정보 책임, 사용량 과금이 따라옵니다. 그 구조를 만들지 않으면 지킬 것도, 낼 것도 없습니다.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.2H11L10 22l8.5-11.2H12z"/></svg>
+          </div>
+          <h3>완전 자동이 안 되는 곳은 '한 번 더'를 3초로</h3>
+          <p>알림톡 자동 발송 대신 문자·카톡 창을 1초에 열고, PG 자동 정산 대신 전표를 찍어 5초에 입력합니다. 자동화의 90%를 10%의 비용으로 가져오는 방식입니다.</p>
+        </article>
+      </div>
+
+      <p class="tbl-title" style="margin-top:26px">월 고정비 구조 비교 — 같은 일을 하는 데 드는 돈</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">일반적인 상용 SaaS · POS</th>
+              <th scope="col" class="us">Remix Fitness CRM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">서버 · DB</th>
+              <td>클라우드 서버·DB 월 3~10만 원(사용량에 따라 증가)</td>
+              <td class="us"><b>0원</b> — 기기 IndexedDB + 정적 호스팅</td>
+            </tr>
+            <tr>
+              <th scope="row">프로그램 이용료</th>
+              <td>월 2~5만 원 / 계정, 기능별 상위 플랜 유도</td>
+              <td class="us"><b>0원</b> — 설치형·웹·APK 모두 같은 기능</td>
+            </tr>
+            <tr>
+              <th scope="row">결제 단말기</th>
+              <td>단말기 약정·보증금 또는 PG 가맹 심사</td>
+              <td class="us"><b>기존 단말기 그대로</b> — 새 계약 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">회원 안내 발송</th>
+              <td>알림톡 건당 7~15원 + 대행사 수수료</td>
+              <td class="us"><b>0원</b> — 내 폰의 문자·카톡 사용</td>
+            </tr>
+            <tr>
+              <th scope="row">백업 · 보관</th>
+              <td>플랜별 저장 용량, 초과 시 추가 과금</td>
+              <td class="us"><b>내 구글 드라이브</b> (무료 15GB)</td>
+            </tr>
+            <tr>
+              <th scope="row">데이터 이전</th>
+              <td>CSV 내보내기 제한, 이전 비용 별도</td>
+              <td class="us"><b>14개 영역 JSON</b> 한 파일로 언제든</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">※ 가격은 2026년 12월 국내 소규모 SaaS·알림톡 대행사의 공개 요금을 기준으로 한 대략치이며, 업체와 시점에 따라 달라집니다. 이 CRM이 만들어 내는 비용은 0원이라는 뜻입니다.</p>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="compare" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">포지셔닝</span>
+        <h2>토스 포스와 정면으로 싸우지 않습니다</h2>
+        <p>토스플레이스는 결제 단말기 보급과 결제 생태계를 위해 무료 포스와 알림톡을 제공합니다. 그건 대기업이 결제 수수료로 비용을 대신 내는 구조이고, 우리가 따라갈 필요도 없습니다. 우리는 <b>결제는 기존 단말기(또는 토스)로 받고, PT샵의 진짜 속살은 우리 CRM으로</b> 가져갑니다.</p>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col" style="width:150px">비교 항목</th>
+              <th scope="col">토스플레이스 (무료 포스)</th>
+              <th scope="col">범용 POS · 상용 CRM</th>
+              <th scope="col" class="us">Remix Fitness CRM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">무료의 구조</th>
+              <td>앱은 무료, 결제 단말기·결제 수수료 기반</td>
+              <td>월 구독 + 건당 메시지 과금</td>
+              <td class="us">처음부터 <b>0원</b> — 서버·단말기·구독 없음</td>
+            </tr>
+            <tr>
+              <th scope="row">데이터 위치</th>
+              <td>토스 서버</td>
+              <td>업체 서버 (백업·보관 책임 위탁)</td>
+              <td class="us"><b>내 기기 + 내 드라이브</b></td>
+            </tr>
+            <tr>
+              <th scope="row">결제</th>
+              <td>카드 단말기 자동 연동</td>
+              <td>PG·VAN 연동 (가맹 심사 필요)</td>
+              <td class="us">기존 단말기 그대로 + <b>영수증 OCR · 매장 QR</b></td>
+            </tr>
+            <tr>
+              <th scope="row">회원 안내</th>
+              <td>무료 알림톡 (심사된 템플릿)</td>
+              <td>알림톡 대행 (건당 과금)</td>
+              <td class="us"><b>문자·카톡 1초 열기</b> (수동 전송, 0원)</td>
+            </tr>
+            <tr>
+              <th scope="row">PT 전용 깊이</th>
+              <td>범용 — 횟수권 일부만 지원</td>
+              <td>일부 업종 템플릿</td>
+              <td class="us"><b>급여·인센티브 정산, 가족권, 미수금·분할, 사물함, 인바디, 사인지 OCR, 케어 파이프라인</b></td>
+            </tr>
+            <tr>
+              <th scope="row">기기</th>
+              <td>전용 단말기 중심</td>
+              <td>PC 위주, 태블릿은 별도 앱</td>
+              <td class="us">Windows · 웹(PWA) · Android APK · 아이패드/갤럭시 탭</td>
+            </tr>
+            <tr>
+              <th scope="row">락인</th>
+              <td>결제 생태계에 묶임</td>
+              <td>계약·데이터 이전 제한</td>
+              <td class="us"><b>없음</b> — JSON으로 언제든 다른 곳으로</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">※ 토스플레이스의 무료 범위·프로모션은 시점과 업종에 따라 달라질 수 있습니다. 이 표는 '무료의 성격'과 'PT 현장 전용 기능의 깊이'를 비교한 것입니다.</p>
+
+      <div class="takeaway">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+        </div>
+        <div>
+          <h3>"결제는 남에게, PT의 속살은 우리에게"</h3>
+          <p>카드 결제·알림톡 자동 발송은 토스·대행사가 잘합니다. 우리는 <b>트레이너 급여 정산, 가족권 공유 차감, 미수금·분할 결제, 사물함, 인바디, 사인지 대조, 케어·재등록</b>처럼 범용 POS가 절대 만들지 않을 PT 현장의 디테일에 집중합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDEAS -->
+  <section id="ideas">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="sec-head">
+          <span class="eyebrow">0원 + 최소 불편</span>
+          <h2>"이걸 무료로?" — 현장 아이디어 6선</h2>
+          <p>서버·단말기·건당 비용 없이 지금 코드에 얹을 수 있는 것들만 골랐습니다. 각 항목에 <b>왜 0원인지</b>, <b>현장에서 어떻게 쓰는지</b>, <b>어디까지가 한계인지</b>를 함께 적었습니다.</p>
+        </div>
+        <p class="note">효과 수치는 실제 현장 시나리오를 기준으로 한 추정입니다. 구현 난이도는 기존 코드 재사용 기준입니다.</p>
+      </div>
+
+      <div class="ideas">
+
+        <!-- 1 -->
+        <article class="idea">
+          <div class="idea-head">
+            <div class="num" aria-hidden="true">01</div>
+            <div>
+              <h3>전표 한 장이면 결제 입력 끝 — 카드 영수증 OCR</h3>
+              <p class="sub">단말기·VAN 연동 없이, 매출전표만 찍으면 금액·수단·승인시각이 채워집니다.</p>
+            </div>
+          </div>
+          <div class="idea-body">
+            <div>
+              <ul class="flow">
+                <li>수업이 끝나고 결제 모달을 엽니다. 현금·카드·계좌이체 중 하나를 고르는 대신 <b>[전표 촬영]</b>을 누릅니다.</li>
+                <li>카메라로 매출전표 한 장을 찍습니다. 손떨림 보정 가이드가 모서리를 잡아 줍니다.</li>
+                <li>1~2초 뒤 <b>결제 금액 · 카드/현금 · 승인시각 · 승인번호</b>가 후보로 채워집니다. 틀린 값만 손으로 고칩니다.</li>
+                <li>저장하면 매출 원장·잔여 수업수·급여 정산까지 기존 흐름 그대로 이어집니다.</li>
+              </ul>
+              <div class="gain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
+                결제 1건 입력 20~30초 → 5초
+              </div>
+            </div>
+            <div>
+              <span class="why">왜 0원인가</span>
+              <p class="small">이미 사인지 대조에 쓰고 있는 <b>구글 드라이브 OCR 파이프라인</b>을 그대로 재사용합니다. 단말기 제조사·VAN사와 제휴하거나 보안 인증을 받을 필요가 없습니다.</p>
+              <div class="side-box">
+                <h4>구현 메모</h4>
+                <p><code>signatureOcr.ts</code>의 업로드→텍스트 추출 흐름을 <code>receiptOcr.ts</code>로 분리하고, <code>NewPaymentModal</code>의 금액·수단·비고(승인번호) 필드에 후보를 채웁니다. 네트워크가 없을 때는 온디바이스 OCR로 한 번 더 시도합니다.</p>
+              </div>
+              <div class="side-box limit">
+                <h4>한계 · 주의</h4>
+                <p>흐리거나 구겨진 전표는 오인식이 납니다. 자동 저장하지 않고 <b>후보 2개 + 확인 버튼</b>으로 두고, 카드번호 전체는 저장하지 않고 마지막 4자리만 남깁니다.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="idea">
+          <div class="idea-head">
+            <div class="num" aria-hidden="true">02</div>
+            <div>
+              <h3>매장 QR 한 장을 화면에 크게 — 카카오페이 · 토스 · 계좌이체</h3>
+              <p class="sub">PG 가맹도, 심사도, 중계 서버도 없이 고객 폰으로 바로 결제.</p>
+            </div>
+          </div>
+          <div class="idea-body">
+            <div>
+              <ul class="flow">
+                <li>설정 화면에서 사장님 본인의 <b>카카오페이·토스·계좌이체 QR 이미지</b>를 한 번만 올려 둡니다.</li>
+                <li>결제 모달에서 <b>[QR 띄우기]</b>를 누르면 금액·회원명과 함께 QR이 크게 표시됩니다.</li>
+                <li>태블릿을 고객 쪽으로 돌려 보여 줍니다. 5초 뒤 금액이 자동으로 가려집니다.</li>
+                <li>입금 알림을 확인한 직원이 <b>[입금 확인]</b>을 한 번 누르면 결제 기록이 남습니다.</li>
+              </ul>
+              <div class="gain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 7l8 6 8-6"/></svg>
+                "얼마예요?" 왕복 제거 · 계좌이체도 매출로 기록
+              </div>
+            </div>
+            <div>
+              <span class="why">왜 0원인가</span>
+              <p class="small">QR은 <b>이미 발급받은 개인 QR 이미지</b>를 화면에 띄우는 것뿐입니다. PG 가맹 심사, API 키, 결제 완료 웹훅을 받을 서버가 필요 없고, 기존 수수료 구조도 바뀌지 않습니다.</p>
+              <div class="side-box">
+                <h4>구현 메모</h4>
+                <p><code>SettingsView</code>에 QR 이미지 3종 업로드(기기 저장), <code>NewPaymentModal</code>·<code>MemberQuickPaymentModal</code>에 전체화면 QR 표시 모드. 금액은 화면에만 크게 쓰고 QR 자체에는 넣지 않습니다.</p>
+              </div>
+              <div class="side-box limit">
+                <h4>한계 · 주의</h4>
+                <p>정적 QR이라 <b>입금 자동 확인은 안 됩니다</b>. 직원의 확인 클릭 1회가 필요하고, 고객이 금액을 직접 입력하므로 화면 금액 안내가 중요합니다. 환불도 기존처럼 수동입니다.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="idea">
+          <div class="idea-head">
+            <div class="num" aria-hidden="true">03</div>
+            <div>
+              <h3>복사·붙여넣기 없이, 문자·카톡 창이 바로 — sms: + 공유 시트</h3>
+              <p class="sub">알림톡 대행사도, 건당 요금도 없이 버튼 몇 번으로 전송.</p>
+            </div>
+          </div>
+          <div class="idea-body">
+            <div>
+              <ul class="flow">
+                <li>케어 대상 목록이나 회원 상세에서 <b>[문자로 보내기]</b>를 누릅니다.</li>
+                <li>문자 앱이 열리면서 <b>회원 번호와 맞춤 문구</b>가 이미 채워져 있습니다. 전송만 누르면 끝.</li>
+                <li><b>[카톡으로 보내기]</b>는 공유 시트를 열어 카카오톡 → 대화방을 고르면 됩니다.</li>
+                <li>단체 안내는 한 명씩 처리하고 <b>[다음 회원]</b>으로 넘어가는 연속 모드를 씁니다.</li>
+              </ul>
+              <div class="gain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3-.5L3 21l1.7-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
+                회원 1명 안내 30초 → 5초
+              </div>
+            </div>
+            <div>
+              <span class="why">왜 0원인가</span>
+              <p class="small">내 폰에 이미 설치된 <b>문자 앱과 카카오톡</b>을 호출합니다. 알림톡 채널 심사, 대행사 계약, API 키를 숨길 중계 서버가 모두 필요 없습니다.</p>
+              <div class="side-box">
+                <h4>구현 메모</h4>
+                <p><code>MemberBatchActionModal</code>의 '단체 문자/알림' 탭은 지금 <b>발송한 것처럼 토스트만 띄우는 시뮬레이션</b>입니다. 이걸 <code>sms:</code> 호출과 <code>navigator.share()</code>로 바꾸고, <code>MemberCareModal</code>의 '케어 문자 복사' 옆에 [바로 보내기]를 붙입니다. PC는 복사 + 카톡 PC 붙여넣기 안내로 대체합니다.</p>
+              </div>
+              <div class="side-box limit">
+                <h4>한계 · 주의</h4>
+                <p>카카오톡은 <b>대화방 선택 1~2번</b>이 필요합니다(개인 카톡 자동 발송은 카카오 정책상 불가). 사진·이모지가 섞인 문구는 공유 시트로만 보낼 수 있고, 문자 본문의 줄바꿈은 기기별 인코딩을 확인해야 합니다.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="idea">
+          <div class="idea-head">
+            <div class="num" aria-hidden="true">04</div>
+            <div>
+              <h3>버려지는 태블릿이 키오스크가 된다 — 셀프 출석 모드</h3>
+              <p class="sub">회원이 이름을 톡 누르면 1초 출석. 데스크는 수업에 집중.</p>
+            </div>
+          </div>
+          <div class="idea-body">
+            <div>
+              <ul class="flow">
+                <li>입구에 세워 둔 구형 아이패드·갤럭시 탭에 <b>"터치해서 출석"</b> 화면을 띄워 둡니다.</li>
+                <li>회원이 이름 첫 글자를 누르거나 <b>개인 QR</b>을 스캔합니다.</li>
+                <li>"김서연님 · 오늘 3회차 · 잔여 8회"가 1.5초 표시되고 대기 화면으로 돌아갑니다.</li>
+                <li>출석 차감은 기존 FIFO 로직 그대로 — 데스크 화면에도 즉시 반영됩니다.</li>
+              </ul>
+              <div class="gain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg>
+                오픈 시간대 줄 서기 제거 · 데스크 1명이 상담에 집중
+              </div>
+            </div>
+            <div>
+              <span class="why">왜 0원인가</span>
+              <p class="small">새 기기·전용 앱이 필요 없습니다. 이미 돌아가는 <b>웹앱(PWA)</b>에 전체화면 모드와 큰 글자 화면 하나를 더하면 됩니다. 안 쓰는 태블릿이 곧 키오스크입니다.</p>
+              <div class="side-box">
+                <h4>구현 메모</h4>
+                <p>출석 탭의 검색·FIFO 차감 컴포넌트를 재사용해 <code>KioskMode</code> 화면을 만듭니다. 설정 진입은 4자리 PIN으로 막고, 같은 날 중복 출석은 자동으로 무시합니다. 화면 절전 방지(Wake Lock)도 함께 켭니다.</p>
+              </div>
+              <div class="side-box limit">
+                <h4>한계 · 주의</h4>
+                <p>태블릿 저장소는 PC와 별개라 <b>드라이브 백업 주기</b>가 필요합니다. 충전·와이파이·도난 관리도 현장 몫이고, QR을 쓰려면 회원 카드 인쇄나 폰 저장 안내가 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="idea">
+          <div class="idea-head">
+            <div class="num" aria-hidden="true">05</div>
+            <div>
+              <h3>"선생님 저 몇 회 남았어요?"를 카드 한 장으로 — 회원 요약 카드</h3>
+              <p class="sub">잔여 횟수·다음 결제일·인바디 변화를 예쁜 이미지로, 카톡에 바로.</p>
+            </div>
+          </div>
+          <div class="idea-body">
+            <div>
+              <ul class="flow">
+                <li>회원 상세에서 <b>[요약 카드]</b>를 누릅니다.</li>
+                <li>잔여 수업수, 다음 결제일, 이번 달 출석, 최근 인바디 변화가 <b>1080×1350 카드</b>로 만들어집니다.</li>
+                <li>[이미지 저장] 또는 <b>[카톡으로 보내기]</b>로 회원에게 바로 전달합니다.</li>
+                <li>재등록 상담이 필요할 때는 카드 아래에 담당 트레이너의 한 줄 메모를 넣습니다.</li>
+              </ul>
+              <div class="gain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3 2.2L16 11l4 4"/></svg>
+                잔여 횟수 문의 응대 감소 · 재등록 상담의 자연스러운 시작
+              </div>
+            </div>
+            <div>
+              <span class="why">왜 0원인가</span>
+              <p class="small">브라우저의 <b>canvas</b>로 이미지를 그립니다. 디자인 툴도, 이미지 서버도, 템플릿 구독도 필요 없습니다. 센터 로고와 색만 설정에서 고르면 됩니다.</p>
+              <div class="side-box">
+                <h4>구현 메모</h4>
+                <p><code>navigator.share({ files: [png] })</code>를 지원하는 기기(안드로이드·아이패드 최신)는 바로 공유 시트로, 미지원 기기는 PNG 다운로드로 대체합니다. 인바디는 최근 2회 기록이 있을 때만 그래프를 그립니다.</p>
+              </div>
+              <div class="side-box limit">
+                <h4>한계 · 주의</h4>
+                <p>회원 <b>본인 정보만</b> 담고 자동 발송은 하지 않습니다(직접 전송). 카드에 민감한 메모·금액 상세는 넣지 않도록 항목을 고정합니다.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="idea">
+          <div class="idea-head">
+            <div class="num" aria-hidden="true">06</div>
+            <div>
+              <h3>다른 기기에서 이어 쓰기 — 드라이브 최신 백업 자동 감지</h3>
+              <p class="sub">SaaS의 '이어 쓰기' 느낌을, 동기화 서버 없이.</p>
+            </div>
+          </div>
+          <div class="idea-body">
+            <div>
+              <ul class="flow">
+                <li>아침에 아이패드로 앱을 열면 배너가 뜹니다. <b>"PC에서 저장한 더 최신 백업이 있습니다 · 불러오기"</b>.</li>
+                <li>한 번 누르면 그 시점으로 복원되고, 이후 작업은 이 기기에서 이어집니다.</li>
+                <li>데스크톱은 데이터가 바뀔 때마다 로컬 자동 백업을 남기고, 종료·주기적으로 드라이브에 올립니다.</li>
+                <li>기기 이름과 백업 시각을 함께 보여 줘서, 어느 기기가 최신인지 헷갈리지 않게 합니다.</li>
+              </ul>
+              <div class="gain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6-1.2A3.9 3.9 0 0 0 7 18z"/><path d="M12 10v5"/><path d="M9.8 12.8L12 15l2.2-2.2"/></svg>
+                기기 이전 "백업 → 복원" 두 단계 → 원클릭
+              </div>
+            </div>
+            <div>
+              <span class="why">왜 0원인가</span>
+              <p class="small">사용자 드라이브의 <b>백업 파일 목록과 수정 시각만 비교</b>합니다. 동기화 서버, 웹소켓, 상시 켜 두는 DB가 없습니다. <b>PR #39</b>로 구현되어 리뷰 대기 중입니다.</p>
+              <div class="side-box">
+                <h4>구현 메모</h4>
+                <p>앱 시작 시 Drive의 최신 백업 <code>modifiedTime</code>과 로컬 마지막 저장 시각을 비교하고, 원격이 더 최신이면 확인 배너를 띄웁니다. 로컬 자동 백업(3개 회전)과 충돌하면 덮어쓰기 전에 한 번 더 확인합니다.</p>
+              </div>
+              <div class="side-box limit">
+                <h4>한계 · 주의</h4>
+                <p><b>실시간 동기화는 아닙니다.</b> 두 기기에서 동시에 입력하면 마지막에 저장한 쪽이 남습니다. 사용 전 확인 배너와 기기 이름 표시로 사고를 줄이는 방식입니다.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section id="phases" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">단계별 로드맵</span>
+        <h2>지금 있는 것 위에, 싼 것부터 얹습니다</h2>
+        <p>새로 만드는 기능은 언제나 <b>기존 코드 재사용 → 0원 → 체감 큰 것</b> 순서로 고릅니다. Phase 1은 이미 배포되어 있고, Phase 2는 반나절~며칠 단위 작업입니다.</p>
+      </div>
+
+      <div class="phases">
+
+        <div class="phase">
+          <div class="side">
+            <div class="pnum">PHASE 1</div>
+            <h3>기반 다지기</h3>
+            <div class="when">완료 · v1.0.0 → v1.0.40</div>
+            <span class="chip done">● 배포 완료</span>
+          </div>
+          <div class="body">
+            <p>서버 없이도 '설치해서 쓰는 프로그램'이 되도록 플랫폼과 데이터 보호를 먼저 갖췄습니다.</p>
+            <ul class="phase-list">
+              <li><span class="badge">1</span><span><b>Windows 설치형</b> Setup.exe · Portable.exe + 인앱 자동 업데이트</span><span class="dot-status">완료</span></li>
+              <li><span class="badge">2</span><span><b>웹 PWA</b> GitHub Pages 배포 — 아이패드·갤럭시 탭 '홈 화면에 추가'</span><span class="dot-status">완료</span></li>
+              <li><span class="badge">3</span><span><b>Android APK</b> 직접 설치 — 네이티브 구글 로그인·뒤로가기·공유 시트</span><span class="dot-status">완료</span></li>
+              <li><span class="badge">4</span><span><b>14개 영역 백업·복원</b> + 로컬 자동 백업 3개 회전 + 드라이브 보관</span><span class="dot-status">완료</span></li>
+              <li><span class="badge">5</span><span><b>PR #39</b> 드라이브 최신 백업 자동 감지 · <b>PR #40</b> 브랜딩 정리 + 소개 페이지</span><span class="dot-status">리뷰 대기</span></li>
+            </ul>
+            <p class="foot">이 단계의 목표는 기능이 아니라 <b>"돈 안 드는 배포 경로"</b>를 완성하는 것이었습니다. 설치 파일·웹·APK가 모두 같은 코드에서 나옵니다.</p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="side">
+            <div class="pnum">PHASE 2</div>
+            <h3>0원 현장 편의</h3>
+            <div class="when">단기 · 2~3주</div>
+            <span class="chip now">● 다음 작업</span>
+          </div>
+          <div class="body">
+            <p>체감이 가장 큰 세 가지를 먼저 붙입니다. 모두 새 서버·새 계약이 없는 작업입니다.</p>
+            <ul class="phase-list">
+              <li><span class="badge">1</span><span><b>문자·카톡 1초 열기</b> — <code>MemberBatchActionModal</code> 시뮬레이션을 실제 호출로, <code>MemberCareModal</code>에 [바로 보내기]</span><span class="dot-status">0.5~1일</span></li>
+              <li><span class="badge">2</span><span><b>매장 QR 결제판</b> — 설정에 QR 등록, 결제 모달에 금액과 함께 크게 표시</span><span class="dot-status">1~2일</span></li>
+              <li><span class="badge">3</span><span><b>영수증 OCR</b> — 사인지 OCR 파이프라인 재사용, 결제 모달 자동 채움</span><span class="dot-status">2~3일</span></li>
+            </ul>
+            <p class="foot">순서 이유: <b>1번(문자·카톡)</b>은 화면 문구와 호출만 바꾸면 되는 수준이라 가장 빨리 체감되고, <b>2번(QR)</b>은 설정·모달 두 곳, <b>3번(OCR)</b>은 실제 전표로 정확도 검증이 필요해 마지막에 둡니다.</p>
+          </div>
+        </div>
+
+        <div class="phase">
+          <div class="side">
+            <div class="pnum">PHASE 3</div>
+            <h3>"이걸 무료로?"</h3>
+            <div class="when">중기 · 1~2개월</div>
+            <span class="chip next">● 다음 후보</span>
+          </div>
+          <div class="body">
+            <p>데모에서 사람이 가장 놀라는 두 가지입니다. 기존 화면을 재사용하되 새 화면 하나씩을 더합니다.</p>
+            <ul class="phase-list">
+              <li><span class="badge">1</span><span><b>회원 요약 카드 이미지</b> — canvas로 1080×1350 생성, 저장·공유</span><span class="dot-status">3~4일</span></li>
+              <li><span class="badge">2</span><span><b>태블릿 셀프 출석 모드</b> — 전체화면 + PIN + 중복 출석 방지 + Wake Lock</span><span class="dot-status">4~5일</span></li>
+            </ul>
+            <div class="later">
+              <h4>여유가 되면 이어서</h4>
+              <p>인바디 전·후 비교 카드 · 재등록 리마인더(문자 열기) · 다기기 백업 병합 안내 · 센터별 카드 템플릿. 모두 Phase 2의 부품(OCR·공유·canvas)을 재사용합니다.</p>
+            </div>
+            <p class="foot">※ 기간은 1인 개발·기존 코드 재사용 기준의 추정입니다. 검증(실기기·실전표) 시간은 별도입니다.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section id="limits">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">하지 않을 것</span>
+        <h2>0원을 지키려면, 안 하는 일을 먼저 정합니다</h2>
+        <p>아래 네 가지는 '하면 좋지만 무료 구조를 깨는' 일입니다. 대신 그 자리를 우회 아이디어로 채웁니다. 이 선을 긋는 것이 이 프로젝트의 정체성입니다.</p>
+      </div>
+
+      <div class="bound">
+        <div class="bound-item">
+          <span class="x">✕ 직접 연동</span>
+          <h3>카드 단말기 · VAN사 연동</h3>
+          <p>VAN사마다 프로그램이 다르고, 개발사 제휴·대리점 세팅·보안 인증이 필요합니다. 누구나 설치해 쓰는 무료 앱에 범용으로 넣을 수 없습니다.</p>
+          <p class="instead">→ 매출전표 OCR로 우회 (단말기 종류와 무관)</p>
+        </div>
+        <div class="bound-item">
+          <span class="x">✕ 직접 연동</span>
+          <h3>PG 자동 결제 · 정산</h3>
+          <p>가맹 심사, API 키 발급, 결제 완료를 받을 중계 서버, PG 수수료가 따라옵니다. 소규모 샵에는 진입 장벽이 너무 높습니다.</p>
+          <p class="instead">→ 매장 QR 표시 + [입금 확인] 한 번</p>
+        </div>
+        <div class="bound-item">
+          <span class="x">✕ 직접 연동</span>
+          <h3>알림톡 자동 발송</h3>
+          <p>카카오 채널 심사, 사전 승인 템플릿, 건당 7~15원, API 키를 숨길 서버가 필요합니다. 서버가 생기는 순간 '0원'이 끝납니다.</p>
+          <p class="instead">→ 문자·카톡 창 1초 열기 (전송만 사람이)</p>
+        </div>
+        <div class="bound-item">
+          <span class="x">✕ 정책 · 비용</span>
+          <h3>개인 카톡 자동 전송 · 클라우드 DB</h3>
+          <p>개인 카카오톡 계정으로 자동 전송하는 공식 API는 없습니다. 클라우드 DB는 비용·개인정보 책임·락인을 함께 가져옵니다.</p>
+          <p class="instead">→ 공유 시트 + 내 드라이브 백업 유지</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">다음 단계</span>
+        <h2>만들기 전에 확인할 것</h2>
+        <p>0원 아이디어는 '되는 것처럼 보이는 것'과 '실제로 되는 것'의 차이가 큽니다. Phase 2 착수 전에 이 네 가지만 먼저 확인합니다.</p>
+      </div>
+
+      <div class="checks">
+        <div class="check">
+          <h4><span class="box" aria-hidden="true"></span>실제 전표 20장으로 OCR 정확도</h4>
+          <p>금액·승인번호 인식률과 실패 유형(흐림·구김·열감지)을 기록. 80% 미만이면 후보 선택 UI를 더 키웁니다.</p>
+        </div>
+        <div class="check">
+          <h4><span class="box" aria-hidden="true"></span>sms: · 공유 시트 3곳 확인</h4>
+          <p>아이폰 Safari · 안드로이드 Chrome · APK에서 문구 줄바꿈과 번호 인코딩이 동일한지 확인합니다.</p>
+        </div>
+        <div class="check">
+          <h4><span class="box" aria-hidden="true"></span>QR 화면의 프라이버시</h4>
+          <p>금액 자동 가림(5초), 화면 밝기 최대, 뒤로 가기 시 즉시 닫기. 고객 이름은 성만 표시하는 옵션도 검토.</p>
+        </div>
+        <div class="check">
+          <h4><span class="box" aria-hidden="true"></span>태블릿 · 드라이브 동시 사용</h4>
+          <p>키오스크 태블릿과 데스크 PC가 같은 시간에 저장할 때 백업 충돌이 나지 않는지, 확인 배너가 뜨는지 봅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" style="padding:72px 0">
+    <div class="wrap">
+      <h2>무료라서 불편한 게 아니라, 무료인데 편하게</h2>
+      <p>이 문서의 아이디어는 모두 지금 앱 위에서, 새 서버 없이 시작할 수 있습니다.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="intro.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+          CRM 소개 페이지 보기
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
+          최신 설치본 (v1.0.40)
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5h7A2.5 2.5 0 0 1 18 7.5V19"/><path d="M6 12h12"/><path d="M9 19v-3.5h6V19"/></svg>
+      </span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">개발 로드맵 · 2026-12-06</span>
+    </div>
+    <div class="links">
+      <a href="intro.html">소개 페이지</a>
+      <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리즈 노트</a>
+      <a href="https://github.com/fitkts" target="_blank" rel="noopener">GitHub @fitkts</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
