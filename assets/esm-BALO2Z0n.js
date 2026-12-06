@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-CDMu0bCL.js","./dist-hcMg1aGP.js"])))=>i.map(i=>d[i]);
-import{r as e}from"./dist-hcMg1aGP.js";import{t}from"./main-a7EPIEdI.js";var n;(function(e){e.NoCredentialAvailable=`NO_CREDENTIAL_AVAILABLE`,e.ProviderConfigurationError=`PROVIDER_CONFIGURATION_ERROR`,e.SignInCanceled=`SIGN_IN_CANCELED`})(n||={});var r=e(`GoogleSignIn`,{web:()=>t(()=>import(`./web-CDMu0bCL.js`).then(e=>new e.GoogleSignInWeb),__vite__mapDeps([0,1]),import.meta.url)});export{n as ErrorCode,r as GoogleSignIn};
