@@ -334,6 +334,17 @@
     font-family:ui-monospace, SFMono-Regular, Menlo, monospace}
   .urlbox a{color:#93c5fd; font-size:12px; font-weight:700; white-space:nowrap}
 
+  /* v1.0.44 · 테스터 구글 계정 신청 */
+  .tester-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:20px; align-items:start}
+  .tester-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow-1)}
+  .tester-card h3{font-size:18px}
+  .tester-cta{margin-top:20px; display:flex; flex-wrap:wrap; align-items:center; gap:12px}
+  .btn-cta{background:linear-gradient(160deg,#3b82f6,#2563eb); color:#fff; box-shadow:0 14px 28px -14px rgba(37,99,235,.9)}
+  .btn-cta:hover{color:#fff; text-decoration:none; box-shadow:0 18px 34px -14px rgba(37,99,235,.95)}
+  .tester-side .ticks{margin-top:16px}
+  .tester-side .small{margin-top:14px}
+  @media (max-width:900px){ .tester-grid{grid-template-columns:1fr} }
+
   /* faq */
   .faq{display:grid; gap:12px; max-width:900px}
   details{
@@ -442,6 +453,7 @@
       <a href="#shots">화면</a>
       <a href="#roadmap">로드맵</a>
       <a href="#start">시작하기</a>
+      <a href="#tester">테스터</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="top-cta" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
@@ -459,7 +471,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.43 · Windows + Android + Web(PWA)
+          v1.0.44 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -470,7 +482,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.43)
+            PC 설치 파일 (v1.0.44)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -640,9 +652,10 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.43</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.44</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
+            <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
             <li>Windows·웹과 같은 화면·같은 데이터 구조(IndexedDB) — 다시 배울 것이 없음</li>
             <li>구글 계정 연결은 휴대폰의 <strong>계정 선택창</strong>으로 — 드라이브 백업·급여명세서 동일</li>
             <li>뒤로가기 한 번에 화면 닫기 → 대시보드, 두 번 누르면 종료</li>
@@ -1103,8 +1116,61 @@
             <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">열기 ↗</a>
           </div>
           <div class="callout">
-            <b>데이터는 휴대폰 안에 저장됩니다.</b> 새 APK를 덮어 설치해도 회원·매출 데이터는 유지되지만, 앱을 삭제하거나 기기를 바꾸면 사라지므로 구글 드라이브 백업을 켜 두세요. 아이폰은 아직 APK 설치가 안 되므로 Safari 웹앱(홈 화면에 추가)을 씁니다.
+            <b>데이터는 휴대폰 안에 저장됩니다.</b> 새 APK를 덮어 설치해도 회원·매출 데이터는 유지되지만, 앱을 삭제하거나 기기를 바꾸면 사라지므로 구글 드라이브 백업을 켜 두세요. 아이폰은 아직 APK 설치가 안 되므로 Safari 웹앱(홈 화면에 추가)을 씁니다. 새 버전은 v1.0.45부터 <b>설정 → 앱 정보·업데이트</b>에서 바로 확인·다운로드할 수 있습니다.
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTER (v1.0.44) · 테스터 구글 계정 신청 폼 -->
+  <section id="tester">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">테스터 · Google 계정 등록</span>
+        <h2>구글 로그인은, 계정을 등록한 뒤에 열립니다</h2>
+        <p>
+          지금은 무료 공개 테스트 단계라 구글 쪽 앱이 <b>테스트 모드</b>로 동작합니다.
+          그래서 아무 구글 계정이나 바로 로그인되는 것이 아니라, <b>미리 등록한 계정만</b>
+          구글 로그인과 드라이브 백업을 쓸 수 있습니다. 아래 신청서에 Gmail 주소 하나만 남겨 주세요.
+        </p>
+      </div>
+
+      <div class="tester-grid">
+        <div class="tester-card">
+          <h3>테스터 구글 계정 신청</h3>
+          <ol class="steps">
+            <li><b>Google 계정 이메일(Gmail)</b>과 성함·센터(샵) 이름을 적어 신청합니다.</li>
+            <li>신청서에 적은 주소를 <b>테스트 사용자</b>로 등록합니다. 앱이나 휴대폰에서 따로 바꿀 설정은 없습니다.</li>
+            <li>앱에서 <b>설정 → 백업·구글 연동 → Google 계정으로 로그인</b>을 누르면 드라이브 백업·동기화가 켜집니다.</li>
+          </ol>
+          <div class="tester-cta">
+            <a class="btn btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd0SLZsGfW8klp_nJTGSU2l3-MlOzb3NOQjJ2nHrbSo2p9XmA/viewform" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg>
+              테스터 구글 계정 신청하기
+            </a>
+            <span class="small muted">4문항 · 30초</span>
+          </div>
+          <div class="urlbox">
+            <code>docs.google.com/forms/d/e/…/viewform</code>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd0SLZsGfW8klp_nJTGSU2l3-MlOzb3NOQjJ2nHrbSo2p9XmA/viewform" target="_blank" rel="noopener">열기 ↗</a>
+          </div>
+        </div>
+
+        <div class="tester-card tester-side">
+          <h3>등록하면 쓸 수 있는 것</h3>
+          <ul class="ticks">
+            <li><strong>드라이브 백업·복원</strong> — PC와 태블릿이 같은 장부를 봅니다</li>
+            <li><strong>준실시간 동기화</strong> — 한 기기에서 저장하면 다른 기기에 28초 안에 반영</li>
+            <li><strong>급여명세서 메일</strong> — 내 Gmail로 직원에게 발송</li>
+            <li><strong>영수증 보관</strong> — 매출영수증/YYYY.MM/ 폴더에 자동 정리</li>
+          </ul>
+          <div class="callout">
+            <b>등록 전에도 앱은 그대로 쓸 수 있습니다.</b> 회원·출석·매출·급여 기능은 이 기기에 저장되어 모두 동작하고, 구글 연동(백업·동기화·메일)만 잠겨 있습니다.
+          </div>
+          <p class="small muted">
+            신청서에 적은 주소는 테스트 사용자 등록에만 쓰고, 회원 정보는 여전히 내 기기와 내 드라이브에만 저장됩니다.
+          </p>
         </div>
       </div>
     </div>
@@ -1164,7 +1230,7 @@
         <details>
           <summary>지인에게 나눠 줄 때 준비할 것이 있나요?</summary>
           <div class="ans">
-            <p>구글 드라이브 백업까지 쓰려면, 이 앱의 구글 OAuth 클라이언트에 그분의 계정을 <b>테스트 사용자</b>로 등록해야 할 수 있습니다(현재 개인 프로젝트로 운영 중). 웹 버전도 같은 이유로 구글 로그인 전에 도메인 승인·테스트 사용자 등록이 필요할 수 있습니다. 안드로이드 APK는 같은 파일을 그대로 전달하면 되고, 구글 로그인도 같은 OAuth 클라이언트를 씁니다. 등록 없이도 앱의 회원·매출·출결 기능은 로컬로 모두 사용할 수 있습니다.</p>
+            <p>구글 드라이브 백업까지 쓰려면, 이 앱의 구글 OAuth 클라이언트에 그분의 계정을 <b>테스트 사용자</b>로 등록해야 합니다(현재 개인 프로젝트로 운영 중). 위의 <a href="#tester">테스터 신청</a> 신청서에 그분의 Gmail 주소를 남겨 주시면 등록해 드립니다. 웹 버전도 같은 계정 등록을 씁니다. 안드로이드 APK는 같은 파일을 그대로 전달하면 되고, 구글 로그인도 같은 OAuth 클라이언트를 씁니다. 등록 없이도 앱의 회원·매출·출결 기능은 로컬로 모두 사용할 수 있습니다.</p>
           </div>
         </details>
 
@@ -1244,6 +1310,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           Android APK (.apk)
         </a>
+        <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd0SLZsGfW8klp_nJTGSU2l3-MlOzb3NOQjJ2nHrbSo2p9XmA/viewform" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg>
+          테스터 구글 계정 신청
+        </a>
       </div>
     </div>
   </section>
@@ -1255,7 +1325,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.43 · 개인 프로젝트</span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.44 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
