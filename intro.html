@@ -471,7 +471,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.47 · Windows + Android + Web(PWA)
+          v1.0.48 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -482,7 +482,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.47)
+            PC 설치 파일 (v1.0.48)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -652,7 +652,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.47</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.48</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -805,6 +805,7 @@
           <h3>수업 · 출결</h3>
           <ul class="ticks">
             <li>회원 선택 → 출석 → 잔여 1회 자동 차감</li>
+            <li>수업 <strong>날짜·강사(대강)</strong>를 골라 기록 — 그 강사 급여로 집계</li>
             <li>결제일이 오래된 수강권부터 <strong>FIFO</strong> 차감</li>
             <li>운동 일지·컨디션 메모를 그 자리에서</li>
             <li>오입력 수정·환원 삭제, CSV 내려받기</li>
@@ -834,6 +835,7 @@
           <ul class="ticks">
             <li>기본급 + 수업료 수당 + 매출 인센티브</li>
             <li>수강권 <strong>FIFO 단가</strong>로 수업 회차 배분</li>
+            <li>당월 출결을 정산서에 <strong>자동 반영</strong> · 확정 전표는 잔여 스냅샷 고정</li>
             <li>확정 잠금 — 확정 후에는 수정 방지</li>
             <li>관리자 PIN으로 <strong>급여 열람 잠금</strong>·금액 가리기</li>
             <li>월 마감 리포트 A4 1장(인건비율 포함)</li>
@@ -1044,6 +1046,14 @@
             <h3>급여 사인지 바로 올리기</h3>
             <p>수기 사인지 대조 화면에서 회원 폴더로 곧장 업로드·촬영합니다. 핸드폰 드라이브 앱을 거치지 않아도 됩니다.</p>
             <span class="up-tag">완료 · v1.0.47</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">8</div>
+          <div>
+            <h3>출석에서 급여까지 자동으로</h3>
+            <p>출석할 때 실제 수업 날짜와 진행 강사(대강 포함)를 남기고, 정산서가 그 출결을 스스로 따라갑니다. 확정한 전표의 잔여 횟수는 그대로 붙들어 둡니다.</p>
+            <span class="up-tag">완료 · v1.0.48</span>
           </div>
         </div>
       </div>
@@ -1333,7 +1343,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.47 · 개인 프로젝트</span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.48 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
