@@ -19,10 +19,12 @@
     <title>Remix Fitness CRM</title>
     <!-- B-2: 렌더러 CSP. 외부 스크립트·프레임은 Google 로그인에 필요한 도메인만 허용한다.
          사인지 PDF 미리보기(iframe + 내장 PDF 뷰어)는 로컬 blob:/data: URL 만 쓰므로
-         frame-src·object-src 에 blob:·data: 를 허용한다(외부 http/https 출처는 계속 화이트리스트). -->
+         frame-src·object-src 에 blob:·data: 를 허용한다(외부 http/https 출처는 계속 화이트리스트).
+         v1.0.49: 클라우드 트랙(Supabase)의 REST/Auth/Realtime 연결만 connect-src 에 추가한다
+         (*.supabase.co https·wss — 프로젝트별 서브도메인). 프레임·스크립트 출처는 그대로 둔다. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'self' blob: data:; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://gmail.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleusercontent.com https://drive.google.com https://api.github.com https://*.firebaseapp.com https://apis.google.com; frame-src 'self' blob: data: https://*.firebaseapp.com https://apis.google.com; worker-src 'self' blob:"
+      content="default-src 'self'; base-uri 'self'; object-src 'self' blob: data:; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://gmail.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleusercontent.com https://drive.google.com https://api.github.com https://*.firebaseapp.com https://apis.google.com https://*.supabase.co wss://*.supabase.co; frame-src 'self' blob: data: https://*.firebaseapp.com https://apis.google.com; worker-src 'self' blob:"
     />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
     <meta name="description" content="피트니스 회원 관리, 매출 분석 및 트레이너 직원 관리 CRM 시스템" />
@@ -30,9 +32,9 @@
     <meta property="og:description" content="피트니스 회원 관리, 매출 분석 및 트레이너 직원 관리 CRM 시스템" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/main--Ok2rrIo.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/src-DGhO0Z8_.js">
-    <link rel="stylesheet" crossorigin href="./assets/src-BgLEE6F8.css">
+    <script type="module" crossorigin src="./assets/main-0PhQ5LVO.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/src-BglypLYp.js">
+    <link rel="stylesheet" crossorigin href="./assets/src-DhPVd43B.css">
   </head>
   <body>
     <div id="root"></div>
