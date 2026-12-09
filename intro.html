@@ -471,7 +471,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.53 · Windows + Android + Web(PWA)
+          v1.0.54 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -482,7 +482,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.53)
+            PC 설치 파일 (v1.0.54)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -652,7 +652,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.53</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.54</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -861,7 +861,7 @@
       <div class="grid-3" style="margin-top:18px">
         <article class="card" style="background:linear-gradient(180deg,#fbfdff,#f6f9ff)">
           <h3 style="margin-top:0; font-size:16px">수기 사인지 대조</h3>
-          <p style="margin-top:6px">구글 드라이브 OCR로 정산월 사인지를 읽어, 페이롤에 적은 수업 횟수와 나란히 비교합니다. 결과는 <strong>참고용</strong>이라 숫자를 자동으로 덮어쓰지 않습니다.</p>
+          <p style="margin-top:6px">정산월 사인지를 읽어 페이롤에 적은 수업 횟수와 나란히 비교합니다. 읽는 엔진은 <strong>Gemini 3.8 Flash(선택)</strong> 또는 <strong>무료 Google Drive OCR</strong> — 설정에 Gemini 키를 넣으면 AI 판독으로, 넣지 않으면 무료 OCR로 동작합니다. 결과는 <strong>참고용</strong>이라 숫자를 자동으로 덮어쓰지 않습니다.</p>
         </article>
         <article class="card" style="background:linear-gradient(180deg,#fbfdff,#f6f9ff)">
           <h3 style="margin-top:0; font-size:16px">인바디 기록</h3>
@@ -875,61 +875,61 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.53) -->
+  <!-- WHAT'S NEW (v1.0.54) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.53 · 이번에 먼저 알려 주는 것</span>
-        <h2>수기 사인지, 이제 AI가 더 꼼꼼하게 읽습니다</h2>
+        <span class="eyebrow">v1.0.54 · 이번에 먼저 알려 주는 것</span>
+        <h2>태블릿에서 표가 본문을 가리지 않습니다</h2>
         <p>
-          페이롤 사인지 판독에 <b>Gemini 3.8 Flash</b> 엔진을 붙였습니다. 새 버튼은 없습니다 —
-          <b>설정 → 일반</b>에서 Gemini API 키를 한 번 넣어 두면, 쓰던 <b>[판독]</b> 버튼이 알아서 AI 판독으로 돌아갑니다.
-          손글씨·표를 읽어 <b>가족 회원별·트레이너별</b>로 나눠 세고, 취소·노쇼 행은 집계에서 뺍니다.
-          <b>키를 넣지 않으면 지금까지처럼 무료 Drive OCR</b>로 동작하고, 키가 있어도 호출이 실패하면 무료 OCR로 자동 대체합니다.
+          표 5종의 <b>관리 열</b>이 더 이상 본문 위에 떠 있지 않습니다. 표 안에서 띄우던 방식을 버리고,
+          가로 스크롤 영역을 관리 레인 폭만큼 좁힌 뒤 레인을 <b>표 바깥</b>에 세웠습니다 — 엑셀에서 틀을 고정한 것과 같은 방식입니다.
+          1024 태블릿에서 <b>가려지던 본문 열이 0px</b>이 되고, 잘리던 셀 <b>31곳도 0곳</b>이 됐습니다.
+          함께 <b>표 5종의 열 표시·순서 설정</b>과 <b>Gemini API 키 OS 암호화 금고</b>가 들어갑니다.
         </p>
       </div>
 
       <div class="grid-3">
         <article class="card">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M15 4.5v15"/><path d="M15 9h6M15 14h6"/><path d="M6.5 9h5M6.5 14h5"/></svg>
           </div>
-          <h3>엔진은 알아서 고름 <span class="tag" style="display:block;width:max-content;margin-top:8px">키가 있으면 자동</span></h3>
+          <h3>관리 열은 표 밖으로 <span class="tag" style="display:block;width:max-content;margin-top:8px">엑셀 틀 고정 방식</span></h3>
           <ul class="ticks">
-            <li>설정 → 일반 → <strong>사인지 OCR AI 판독 (Gemini)</strong> 카드에서 키 입력(마스킹)</li>
-            <li>기존 <strong>[판독]</strong> 버튼이 <strong>gemini-3.8-flash</strong>로 실행</li>
-            <li>키가 없으면 그대로 <strong>Drive 무료 OCR</strong> — 달라지는 것 없음</li>
-            <li>호출 실패 시 같은 파일을 무료 OCR로 <strong>자동 대체</strong> + 사유 표시</li>
+            <li>스크롤을 어디로 옮겨도 본문 열을 덮지 않음</li>
+            <li>1024 직원 이메일 <strong>151px 가림 → 0px</strong></li>
+            <li>사물함 비밀번호·회원 유입경로 완전 가림 → <strong>0px</strong></li>
+            <li>레인과 표의 줄 높이 어긋남 <strong>실측 0px</strong></li>
           </ul>
-          <p class="card-note">새 버튼을 외울 필요가 없습니다. 결과 카드에 어느 엔진이었는지 배지로 남깁니다</p>
+          <p class="card-note">레인 폭이 버튼 묶음보다 좁아 버튼이 본문 클릭을 가로채던 잠복 버그도 함께 고쳤습니다(회원 178→200px, 출결 116→126px)</p>
         </article>
 
         <article class="card">
           <div class="ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M16 14.4c2.4.2 4.3 2 4.3 4.4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9 5v14"/><path d="M3.5 10h17"/><path d="M12.5 15h4"/></svg>
           </div>
-          <h3>회원별·트레이너별로 <span class="tag" style="display:block;width:max-content;margin-top:8px">가족 · 강사 구분</span></h3>
+          <h3>열 설정 (표 5종) <span class="tag" style="display:block;width:max-content;margin-top:8px">표시 · 순서 · 화면별 저장</span></h3>
           <ul class="ticks">
-            <li>가족 정산: <strong>회원별 판독</strong> 칩 (김지후 3회 · 김민채 2회)</li>
-            <li>직원 목록으로 <strong>트레이너별 판독</strong> 칩 + 행별 트레이너 표시</li>
-            <li>서명·도장 자국으로 <strong>서명 여부</strong> 판별</li>
-            <li>취소·노쇼·결석·휴강 행은 <strong>집계에서 제외</strong>하고 경고로 남김</li>
+            <li>회원·출결·매출·사물함·직원 표 오른쪽 위 <strong>[열 설정]</strong></li>
+            <li>체크로 <strong>표시/숨김</strong>, 드래그·화살표로 <strong>좌우 순서</strong></li>
+            <li><strong>[기본 배치로 복원]</strong> 한 번에 되돌리기</li>
+            <li>화면(표)마다 따로 저장 — 숨긴 열이 다른 표에 번지지 않음</li>
           </ul>
-          <p class="card-note">연도 없는 날짜(11/5 · 11월 4일)는 정산월 기준으로 추론하고, 12월/1월 경계를 보정합니다</p>
+          <p class="card-note">아래 공간이 모자라면 패널이 위로 뒤집혀 뜨고, 마지막 항목이 반쯤 잘린 채 멈추지 않습니다</p>
         </article>
 
         <article class="card">
           <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.2-2.9 7.6-7 8.8-4.1-1.2-7-4.6-7-8.8V6.5z"/><path d="M9.2 12.2l2 2 3.6-3.9"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9.5" width="16" height="10.5" rx="2.2"/><path d="M8 9.5V7.5a4 4 0 0 1 8 0v2"/><circle cx="12" cy="14.5" r="1.4"/><path d="M12 15.9v2"/></svg>
           </div>
-          <h3>키는 이 기기에만 <span class="tag" style="display:block;width:max-content;margin-top:8px">백업에 안 남음</span></h3>
+          <h3>Gemini 키는 OS 금고로 <span class="tag" style="display:block;width:max-content;margin-top:8px">PC 암호화 · 웹은 선택</span></h3>
           <ul class="ticks">
-            <li>키는 <strong>localStorage 한 곳</strong>에만 저장</li>
-            <li>백업 JSON·드라이브 업로드·내보내기에서 <strong>제거</strong></li>
-            <li>요청은 <strong>x-goog-api-key 헤더</strong> — URL에 키 없음</li>
-            <li>Gemini로 보내는 것은 <strong>판독을 누른 사인지 1장</strong>뿐</li>
+            <li>PC 앱: <strong>Windows DPAPI / macOS Keychain</strong>로 잠가 보관</li>
+            <li>웹: <strong>이번 세션만</strong>(탭 닫으면 삭제) 또는 <strong>이 기기에 기억</strong></li>
+            <li>v1.0.53의 브라우저 평문 키는 <strong>자동 이관 후 삭제</strong></li>
+            <li>키 원문은 화면으로 돌려보내지 않고, 백업에서도 제외</li>
           </ul>
-          <p class="card-note">운영자가 미리 넣어 배포하지 않습니다. 키는 각 사용자 기기에서 직접 넣고, 안 넣으면 무료 OCR 그대로입니다</p>
+          <p class="card-note">OS 암호화를 쓸 수 없는 PC에서는 디스크에 평문을 쓰지 않고 실행 세션 메모리에만 둡니다</p>
         </article>
       </div>
     </div>
@@ -1096,6 +1096,14 @@
             <h3>수기 사인지 AI 판독 (Gemini) + 무료 OCR 폴백</h3>
             <p>설정에서 Gemini API 키를 넣으면 사인지 [판독]이 <b>gemini-3.8-flash</b>로 자동 실행됩니다. 가족 회원별·트레이너별로 나눠 세고 취소·노쇼 행은 제외합니다. 키가 없거나 호출이 실패하면 기존 Google Drive 무료 OCR로 그대로 돌아갑니다.</p>
             <span class="up-tag">완료 · v1.0.53</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">14</div>
+          <div>
+            <h3>표 관리 열 고정 레인 + 열 설정 + Gemini 키 금고</h3>
+            <p>관리 열을 표 안 오버레이에서 빼내 <b>표 바깥 고정 레인</b>(엑셀 틀 고정 방식)으로 옮겨, 1024 태블릿에서 본문 열 가림 0px·잘린 셀 0건이 됐습니다. 회원·출결·매출·사물함·직원 표에 <b>열 표시/숨김·순서 설정</b>을 붙이고, Gemini 키를 PC에서는 <b>OS 암호화 금고</b>(DPAPI/Keychain)에, 웹에서는 세션/기기 중 골라 보관합니다.</p>
+            <span class="up-tag">완료 · v1.0.54</span>
           </div>
         </div>
       </div>
@@ -1385,7 +1393,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.53 · 개인 프로젝트</span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.54 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
