@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";import{t}from"./dist-CNSjt0o2.js";var n=e({IDB_DATABASE:()=>r,IDB_STORE_NAME:()=>`kv`,STORE_PERSIST_KEY:()=>i,remixCrmIdbStore:()=>a}),r=`remix-crm`,i=`remix_crm_state_v1`,a=t(r,`kv`);export{a as i,i as n,n as r,r as t};
