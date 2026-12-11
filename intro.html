@@ -471,7 +471,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.60 · Windows + Android + Web(PWA)
+          v1.0.61 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -482,7 +482,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.60)
+            PC 설치 파일 (v1.0.61)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -652,7 +652,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.60</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.61</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -875,16 +875,16 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.60) -->
+  <!-- WHAT'S NEW (v1.0.61) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.60 · 이번에 먼저 알려 주는 것</span>
-        <h2>이번 릴리즈는, 결제 화면은 하나로 모으고 모달은 화면에 붙박이로 만든 것입니다</h2>
+        <span class="eyebrow">v1.0.61 · 이번에 먼저 알려 주는 것</span>
+        <h2>이번 릴리즈는, 잔금을 잔금으로 세고 Esc는 위에 열린 창만 닫게 만든 것입니다</h2>
         <p>
-          v1.0.60은 회원 등록·회원 카드·매출 관리에 흩어져 있던 결제 화면을 <b>하나의 통합 결제 모달</b>로 모으고,
-          <b>분할 결제와 선납 미수금</b>을 같은 화면에서 다루도록 정리한 릴리즈입니다.
-          또 앱 전체 모달이 열릴 때 <b>뒤 화면이 따라 스크롤되던 문제</b>를 잡아, 화면이 작은 태블릿에서도 모달 안쪽만 움직입니다.
+          v1.0.61은 새 결제 흐름(선납 미수금 → 잔금 수납)을 쓰면서 드러난 두 가지를 정리했습니다.
+          매출 분석·표·CSV가 <b>잔금 수납을 '신규'로 세던 것</b>을 바로잡아 잔금을 <b>잔금 그대로 분리 집계</b>하고 유형 필터에 <b>'잔금 수납만'</b>을 더했습니다.
+          결제 창에서 수강권 목록 설정을 열고 <b>Esc</b>를 누르면 아래 결제 창이 먼저 닫혀 입력이 사라지던 문제도, 이제 <b>위에 열린 창만</b> 닫습니다.
           백업 파일과 데이터 형식은 그대로이고, 새로 실행할 SQL도 없습니다(001~005 그대로).
         </p>
       </div>
@@ -892,41 +892,41 @@
       <div class="grid-3">
         <article class="card">
           <div class="ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3.5" height="5"/><rect x="13" y="7.5" width="3.5" height="8.5"/></svg>
           </div>
-          <h3>결제 화면은 이제 하나입니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">[통합 결제] 모달</span></h3>
+          <h3>잔금은 잔금으로 셉니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">유형 분리 집계 · 잔금 필터</span></h3>
           <ul class="ticks">
-            <li>회원 등록 · 회원 카드의 결제 · 매출 관리의 결제가 모두 <strong>같은 [통합 결제] 화면</strong>으로 열립니다</li>
-            <li>결제 유형 — <strong>신규 / 재등록 / 미수금 잔금 수납</strong>. 신규·재등록은 회원의 결제·계약 이력을 보고 <strong>자동 추천</strong>합니다</li>
-            <li>수강권 목록·금액·할인·면세·분할 결제·영수증 OCR 입력이 <strong>어느 진입점에서든 동일</strong>합니다</li>
+            <li>매출 분석의 <strong>신규 / 재등록 / 잔금 / 환불</strong>을 한 곳에서 판정 — 잔금은 <strong>신규 건수·금액에 섞이지 않습니다</strong></li>
+            <li>신규·재등록 비중의 분모를 <strong>등록 매출(신규+재등록)</strong> 로 바꿔 잔금·환불이 재등록률을 흔들지 않습니다</li>
+            <li>유형 필터에 <strong>'잔금 수납만'</strong> — 필터를 걸어도 잔금 행이 사라지지 않고, 표 배지·CSV 유형 열도 같은 라벨</li>
           </ul>
-          <p class="card-note">중복이던 회원 빠른 결제 · 매출 관리 결제 화면을 정리했습니다 (동작은 같고 화면만 하나)</p>
-        </article>
-
-        <article class="card">
-          <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
-          </div>
-          <h3>일부만 내고 나머지는 미수금으로 <span class="tag" style="display:block;width:max-content;margin-top:8px">분할 결제 · 선납 미수금</span></h3>
-          <ul class="ticks">
-            <li><strong>계약 총액</strong>을 입력하면 이번에 낸 금액과의 차액이 <strong>미수금</strong>으로 자동 기록됩니다 (예: 10회 50만 원 계약에 30만 원 선납 → 미수금 20만 원)</li>
-            <li><strong>미수금 잔금 수납</strong> — 남은 금액보다 큰 금액은 저장 전에 막고, 수납할 계약을 골라 받습니다</li>
-            <li><strong>분할 결제(현금+카드)</strong> — 결제수단별로 전표 1건씩, 공급가·부가세도 수단별로 나눠 합계가 원 결제액과 일치합니다</li>
-          </ul>
-          <p class="card-note">선납 계약은 계약 메모에 납부액 · 계약 총액 · 미수금이 함께 남습니다</p>
+          <p class="card-note">유형 비중 탭에 '미수금 잔금 수납' 행, KPI 카드에 <b>신규 n건 · 잔금 m건</b> 표시가 함께 붙습니다</p>
         </article>
 
         <article class="card">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.4"/><rect x="6.5" y="7" width="8" height="5" rx="1.2"/><path d="M10 16h4"/></svg>
           </div>
-          <h3>모달이 열리면 뒤 화면은 멈춥니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">전역 모달 스크롤 잠금</span></h3>
+          <h3>Esc는 위에 열린 창만 닫습니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">프리셋 모달 Esc 입력 보존</span></h3>
           <ul class="ticks">
-            <li>앱 전체 모달(약 60개, 포털·중첩 모달 포함)에서 <strong>뒤 배경 스크롤이 잠기고</strong>, 마지막 모달을 닫을 때만 원래대로 돌아옵니다</li>
-            <li>모달을 연 채 배경이 밀려 <strong>엉뚱한 표·버튼을 누르던 일</strong>이 없어집니다</li>
-            <li>결제·영수증 OCR·전표 관리 모달의 <strong>여백과 스크롤 영역</strong>을 태블릿 화면에 맞게 정리했습니다</li>
+            <li>결제 창 위에 <strong>[수강권 목록 설정]</strong>이 열려 있으면 Esc·안드로이드 뒤로가기는 <strong>프리셋 창만</strong> 닫습니다</li>
+            <li>아래 결제 창이 먼저 닫혀 <strong>입력값이 통째로 사라지던 일</strong>이 없어집니다</li>
+            <li>닫을 창의 순서(<strong>프리셋 → 팔레트 → 결제 → 회원 상세 → 등록</strong>)를 한 곳에 모아, Esc와 뒤로가기가 같은 규칙을 씁니다</li>
           </ul>
-          <p class="card-note">z-40 인라인 팝오버처럼 스크롤을 통과시키는 요소는 잠금 대상에서 제외됩니다</p>
+          <p class="card-note">같은 모달을 세 화면에서 각각 띄우던 구조도 App 한 곳으로 모아 중복 렌더를 걷어냈습니다</p>
+        </article>
+
+        <article class="card">
+          <div class="ico amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l8 14H4z"/><path d="M12 10v4"/><path d="M12 16.8v.2"/></svg>
+          </div>
+          <h3>수납할 수 없는 미수금은 만들지 않습니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">미등록 이름 선납 차단 · 미등록 계약</span></h3>
+          <ul class="ticks">
+            <li>회원을 고르지 않은 채 <strong>계약 총액 &gt; 결제 금액</strong>으로 저장하면 <strong>저장을 막고</strong> 회원 선택·신규 등록을 안내합니다</li>
+            <li>매출 원장 미수금 현황에서 회원을 찾을 수 없는 계약은 <strong>미등록 계약</strong> 배지로 표시하고, 누르면 정리 방법을 알려 줍니다</li>
+            <li>미수금 없는 일반 수기 결제(일일권·사물함)·기존 회원 결제·회원 등록은 <strong>그대로</strong>입니다</li>
+          </ul>
+          <p class="card-note">이미 만들어진 미등록 계약도 데이터는 건드리지 않고 안내만 붙입니다</p>
         </article>
       </div>
     </div>
@@ -1149,6 +1149,14 @@
             <h3>통합 결제 모달 · 공통 결제 모듈 · 모달 스크롤 잠금</h3>
             <p>회원 등록·회원 카드·매출 관리에 흩어져 있던 결제 화면을 <b>하나의 통합 결제 모달</b>로 모았습니다. 결제 유형은 <b>신규 / 재등록 / 미수금 잔금 수납</b>으로 나뉘고, 신규·재등록은 이력을 보고 자동 추천합니다. 수강권 목록·금액·할인·면세·분할 결제·영수증 OCR은 <b>공통 결제 필드</b> 하나를 함께 써서 어느 화면에서든 같습니다. <b>계약 총액</b>을 입력하면 이번 납부액과의 차액이 <b>미수금</b>으로 잡히고, 잔금 수납에서는 남은 금액을 넘기지 못하게 막습니다. 또 앱 전체 모달(<b>약 60개</b>)이 열리면 <b>뒤 배경 스크롤이 잠기고</b> 마지막 모달을 닫을 때만 풀리며, 결제·OCR 모달의 여백과 스크롤 영역을 태블릿에 맞게 정리했습니다.</p>
             <span class="up-tag">완료 · v1.0.60</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">21</div>
+          <div>
+            <h3>잔금 유형 분리 집계 · 잔금 필터 · 프리셋 모달 Esc 입력 보존</h3>
+            <p>매출 분석이 <b>잔금 수납을 신규로 세던 문제</b>를 고쳐, <b>신규 / 재등록 / 잔금 / 환불</b>을 한 곳에서 판정하고 잔금은 신규 건수·금액에 섞이지 않게 했습니다. 신규·재등록 비중의 분모는 <b>등록 매출(신규+재등록)</b> 로 바꾸고, 유형 필터에 <b>'잔금 수납만'</b>을 더했습니다(필터를 걸어도 잔금 행이 사라지지 않음). 결제 창 위에 <b>[수강권 목록 설정]</b>이 열린 상태에서 Esc·뒤로가기를 누르면 <b>위 창만</b> 닫혀 결제 입력이 그대로 남습니다. 또 회원을 고르지 않은 채 <b>계약 총액 &gt; 결제 금액</b>으로 저장하면 <b>저장을 막고</b> 회원 선택·신규 등록을 안내하며, 원장에서 회원을 찾을 수 없는 계약은 <b>미등록 계약</b> 배지로 표시해 정리 방법을 알려 줍니다. 데이터 형식·SQL 변경은 없습니다.</p>
+            <span class="up-tag">완료 · v1.0.61</span>
           </div>
         </div>
       </div>
@@ -1438,7 +1446,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.60 · 개인 프로젝트</span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.61 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
