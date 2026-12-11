@@ -471,7 +471,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.59 · Windows + Android + Web(PWA)
+          v1.0.60 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -482,7 +482,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.59)
+            PC 설치 파일 (v1.0.60)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -652,7 +652,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.59</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.60</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -875,17 +875,16 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.59) -->
+  <!-- WHAT'S NEW (v1.0.60) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.59 · 이번에 먼저 알려 주는 것</span>
-        <h2>이번 릴리즈는, 실수는 되돌리고 잊힌 회원은 챙기는 것입니다</h2>
+        <span class="eyebrow">v1.0.60 · 이번에 먼저 알려 주는 것</span>
+        <h2>이번 릴리즈는, 결제 화면은 하나로 모으고 모달은 화면에 붙박이로 만든 것입니다</h2>
         <p>
-          v1.0.59는 키오스크 출석을 실수로 <b>[자율 운동]</b>으로 정리했을 때 되돌리는 <b>[정리 취소]</b>와,
-          잔여 회차·만료가 임박한 회원을 한 화면에 모으는 <b>[재등록 알림 허브]</b>를 넣은 릴리즈입니다.
-          정리 취소는 <b>출석 기록을 지우지 않고 '정리'만 되돌리며</b>(차감 0 · 급여 0 그대로),
-          재등록 판정은 대시보드·키오스크와 <b>같은 규칙</b>을 그대로 씁니다.
+          v1.0.60은 회원 등록·회원 카드·매출 관리에 흩어져 있던 결제 화면을 <b>하나의 통합 결제 모달</b>로 모으고,
+          <b>분할 결제와 선납 미수금</b>을 같은 화면에서 다루도록 정리한 릴리즈입니다.
+          또 앱 전체 모달이 열릴 때 <b>뒤 화면이 따라 스크롤되던 문제</b>를 잡아, 화면이 작은 태블릿에서도 모달 안쪽만 움직입니다.
           백업 파일과 데이터 형식은 그대로이고, 새로 실행할 SQL도 없습니다(001~005 그대로).
         </p>
       </div>
@@ -893,42 +892,41 @@
       <div class="grid-3">
         <article class="card">
           <div class="ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg>
           </div>
-          <h3>실수로 누른 [자율 운동], 이제 되돌립니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">오늘 정리 → [정리 취소]</span></h3>
+          <h3>결제 화면은 이제 하나입니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">[통합 결제] 모달</span></h3>
           <ul class="ticks">
-            <li>수업 &amp; 출결 → <strong>오늘 정리</strong> 패널에 자율 운동으로 정리된 출석이 목록으로 — 행마다 <strong>[정리 취소]</strong>(확인 창 → 실행)</li>
-            <li>되돌리면 <strong>확인 필요</strong> 상태로 돌아가 목록에서 다시 고를 수 있습니다</li>
-            <li><strong>출석 기록은 지우지 않습니다</strong> — 회원이 왔다는 사실은 남고, 차감 0 · 급여 0 · 출석 통계 포함도 그대로</li>
+            <li>회원 등록 · 회원 카드의 결제 · 매출 관리의 결제가 모두 <strong>같은 [통합 결제] 화면</strong>으로 열립니다</li>
+            <li>결제 유형 — <strong>신규 / 재등록 / 미수금 잔금 수납</strong>. 신규·재등록은 회원의 결제·계약 이력을 보고 <strong>자동 추천</strong>합니다</li>
+            <li>수강권 목록·금액·할인·면세·분할 결제·영수증 OCR 입력이 <strong>어느 진입점에서든 동일</strong>합니다</li>
           </ul>
-          <p class="card-note">이미 차감된 출석 · 급여가 걸린 수업 기록 · 없는 ID 는 거부합니다 (조용히 지우지 않음)</p>
+          <p class="card-note">중복이던 회원 빠른 결제 · 매출 관리 결제 화면을 정리했습니다 (동작은 같고 화면만 하나)</p>
         </article>
 
         <article class="card">
           <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
           </div>
-          <h3>누른 자리에서 8초, [되돌리기] <span class="tag" style="display:block;width:max-content;margin-top:8px">토스트 · 8초</span></h3>
+          <h3>일부만 내고 나머지는 미수금으로 <span class="tag" style="display:block;width:max-content;margin-top:8px">분할 결제 · 선납 미수금</span></h3>
           <ul class="ticks">
-            <li>[자율 운동]을 누른 직후 뜨는 토스트에 <strong>[되돌리기]</strong> — 8초 안에 한 번 더 누르면 끝납니다</li>
-            <li>연속으로 정리해도 각 토스트의 타이머가 서로를 지우지 않습니다</li>
-            <li>8초가 지나도 <strong>오늘 정리 패널</strong>에서 언제든 [정리 취소]</li>
+            <li><strong>계약 총액</strong>을 입력하면 이번에 낸 금액과의 차액이 <strong>미수금</strong>으로 자동 기록됩니다 (예: 10회 50만 원 계약에 30만 원 선납 → 미수금 20만 원)</li>
+            <li><strong>미수금 잔금 수납</strong> — 남은 금액보다 큰 금액은 저장 전에 막고, 수납할 계약을 골라 받습니다</li>
+            <li><strong>분할 결제(현금+카드)</strong> — 결제수단별로 전표 1건씩, 공급가·부가세도 수단별로 나눠 합계가 원 결제액과 일치합니다</li>
           </ul>
-          <p class="card-note">PR #74 · 서비스·보강(급여 인정 1회) 정리는 대상이 아닙니다</p>
+          <p class="card-note">선납 계약은 계약 메모에 납부액 · 계약 총액 · 미수금이 함께 남습니다</p>
         </article>
 
         <article class="card">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-2 8-2 8h16s-2-1-2-8"/><path d="M10.4 20a2 2 0 0 0 3.2 0"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
           </div>
-          <h3>잔여 3회 · 만료 D-14 · 최근 60일 만료를 한 화면에 <span class="tag" style="display:block;width:max-content;margin-top:8px">[재등록 알림 허브]</span></h3>
+          <h3>모달이 열리면 뒤 화면은 멈춥니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">전역 모달 스크롤 잠금</span></h3>
           <ul class="ticks">
-            <li>대시보드 <strong>재등록 상담 대상</strong> 카드의 <strong>[재등록 허브 열기]</strong>, 또는 회원 관리 툴바의 <strong>종 아이콘</strong></li>
-            <li>분류 — 만료됨(최근 60일, 그 이전은 인원수만) · 만료 임박(D-14) · 잔여 회차(3회 이하, 선진행 음수 포함)</li>
-            <li>긴급도 <strong>즉시 연락</strong>(잔여 0·음수, D-3 이내) · <strong>연락 권장</strong>(잔여 3회 이하, D-7 이내) · 관찰</li>
-            <li>회원마다 <strong>안내문 복사</strong>·문구 미리보기·<strong>전화(tel:)</strong>·프로필 열기, 하단에서 <strong>연락 목록 복사</strong></li>
+            <li>앱 전체 모달(약 60개, 포털·중첩 모달 포함)에서 <strong>뒤 배경 스크롤이 잠기고</strong>, 마지막 모달을 닫을 때만 원래대로 돌아옵니다</li>
+            <li>모달을 연 채 배경이 밀려 <strong>엉뚱한 표·버튼을 누르던 일</strong>이 없어집니다</li>
+            <li>결제·영수증 OCR·전표 관리 모달의 <strong>여백과 스크롤 영역</strong>을 태블릿 화면에 맞게 정리했습니다</li>
           </ul>
-          <p class="card-note">PR #75 · 정렬 5종 · 분류/담당/검색 필터 · 표시 인원과 예상 재등록 합계</p>
+          <p class="card-note">z-40 인라인 팝오버처럼 스크롤을 통과시키는 요소는 잠금 대상에서 제외됩니다</p>
         </article>
       </div>
     </div>
@@ -1143,6 +1141,14 @@
             <h3>자율 운동 [정리 취소] · [재등록 알림 허브]</h3>
             <p>키오스크 출석을 실수로 <b>[자율 운동]</b>으로 정리해도, 누른 자리에서 <b>8초 [되돌리기]</b> 또는 <b>오늘 정리 → [정리 취소]</b> 로 확인 필요 상태에 되돌릴 수 있습니다. 출석 기록은 지우지 않고 차감·급여도 그대로입니다. 또 <b>잔여 3회 이하 · 만료 D-14 이내 · 최근 60일 내 만료</b> 회원을 <b>[재등록 알림 허브]</b> 한 화면에 모아, 회원별 <b>안내문 복사 → 전화(tel:)</b> 와 <b>연락 목록 복사</b>까지 바로 이어집니다. 판정은 대시보드·키오스크와 같은 규칙입니다.</p>
             <span class="up-tag">완료 · v1.0.59</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">20</div>
+          <div>
+            <h3>통합 결제 모달 · 공통 결제 모듈 · 모달 스크롤 잠금</h3>
+            <p>회원 등록·회원 카드·매출 관리에 흩어져 있던 결제 화면을 <b>하나의 통합 결제 모달</b>로 모았습니다. 결제 유형은 <b>신규 / 재등록 / 미수금 잔금 수납</b>으로 나뉘고, 신규·재등록은 이력을 보고 자동 추천합니다. 수강권 목록·금액·할인·면세·분할 결제·영수증 OCR은 <b>공통 결제 필드</b> 하나를 함께 써서 어느 화면에서든 같습니다. <b>계약 총액</b>을 입력하면 이번 납부액과의 차액이 <b>미수금</b>으로 잡히고, 잔금 수납에서는 남은 금액을 넘기지 못하게 막습니다. 또 앱 전체 모달(<b>약 60개</b>)이 열리면 <b>뒤 배경 스크롤이 잠기고</b> 마지막 모달을 닫을 때만 풀리며, 결제·OCR 모달의 여백과 스크롤 영역을 태블릿에 맞게 정리했습니다.</p>
+            <span class="up-tag">완료 · v1.0.60</span>
           </div>
         </div>
       </div>
@@ -1432,7 +1438,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.59 · 개인 프로젝트</span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.60 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
