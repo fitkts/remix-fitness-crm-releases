@@ -188,6 +188,28 @@
   .free-note p{font-size:13.8px; line-height:1.62}
   .free-note b{color:#fff}
 
+  /* ---------- 5분 Supabase 설정 가이드 안내 띠 ---------- */
+  .guide-strip{
+    margin-top:22px; display:flex; gap:16px; align-items:center; flex-wrap:wrap;
+    background:linear-gradient(120deg,#0f172a,#16233d); color:#c5d2e6;
+    border:1px solid rgba(96,165,250,.26); border-radius:18px; padding:20px 22px;
+    box-shadow:var(--shadow-1); transition:border-color .16s ease, transform .16s ease;
+  }
+  .guide-strip:hover{text-decoration:none; border-color:rgba(96,165,250,.55); transform:translateY(-1px)}
+  .guide-strip .gs-ico{
+    flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+    background:rgba(59,130,246,.18); border:1px solid rgba(96,165,250,.34); color:#93c5fd;
+  }
+  .guide-strip .gs-ico svg{width:20px; height:20px}
+  .guide-strip .gs-body{flex:1 1 320px; min-width:0}
+  .guide-strip .gs-body b{display:block; color:#fff; font-size:15px; letter-spacing:-.02em}
+  .guide-strip .gs-body span{display:block; margin-top:5px; font-size:13.4px; line-height:1.62; color:#a9b8cf}
+  .guide-strip .gs-cta{
+    flex:none; display:inline-flex; align-items:center; gap:7px; background:#fff; color:var(--navy);
+    font-size:13.5px; font-weight:800; padding:10px 16px; border-radius:10px; white-space:nowrap;
+  }
+  .guide-strip:hover .gs-cta{background:#e8eefc}
+
   .roadmap{
     background:linear-gradient(180deg,#f1f6ff 0%, #f9fbff 62%, var(--bg) 100%);
     border-top:1px solid var(--line); border-bottom:1px solid var(--line);
@@ -756,6 +778,18 @@
           <p class="foot">※ 회원 데이터는 운영자 서버로 전송되지 않습니다. 구글 드라이브·Gmail은 사용자가 연결한 본인 계정으로만 오갑니다.</p>
         </aside>
       </div>
+
+      <!-- 직원 계정·다중 기기로 넘어갈 때 — 비개발자용 5분 설정 가이드 -->
+      <a class="guide-strip" href="supabase-setup-guide.html">
+        <span class="gs-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V5.5"/><path d="M4.5 12v6.5c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8V12"/></svg>
+        </span>
+        <span class="gs-body">
+          <b>직원 계정을 나누거나 여러 기기에서 동시에 입력하려면 — Supabase 모드</b>
+          <span>무료 프로젝트에 표 20여 개와 권한 규칙을 세우는 5단계를, 화면 그림·복사 버튼과 함께 비개발자용으로 정리했습니다. SQL은 페이지에서 바로 복사합니다.</span>
+        </span>
+        <span class="gs-cta">5분 설정 가이드 보기 →</span>
+      </a>
     </div>
   </section>
 
@@ -1486,6 +1520,7 @@
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
       <a href="https://github.com/fitkts" target="_blank" rel="noopener">GitHub @fitkts</a>
       <a href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">웹 버전</a>
+      <a href="supabase-setup-guide.html">Supabase 설정 가이드</a>
     </div>
     <p style="flex-basis:100%; margin:2px 0 0; font-size:12px; color:#7b8aa3">
       © 2026 FitAware · FitAware (Kevin · fitkts) · <a href="mailto:dora2ba@gmail.com">dora2ba@gmail.com</a> · MIT License

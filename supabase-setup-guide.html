@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>FitAware 5분 Supabase 설정 가이드 — 코딩 없이 따라 하기</title>
+<meta name="description" content="비개발자용 FitAware Supabase 설정 안내. 무료 프로젝트 만들기 → SQL 5개 붙여넣기 → 주소·키 복사 → 앱에서 연결 → 무료 플랜 관리까지, 5단계로 정리했습니다. SQL은 페이지에서 바로 복사할 수 있습니다.">
+<meta name="author" content="FitAware (Kevin · fitkts)">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1220; --navy-2:#101b31; --navy-3:#16233d;
+    --ink:#0f172a; --body:#475569; --muted:#64748b; --faint:#94a3b8;
+    --line:#e4e9f2; --line-2:#d7deea;
+    --bg:#f6f8fc; --card:#ffffff;
+    --blue:#2563eb; --blue-2:#3b82f6; --blue-soft:#eaf1ff;
+    --green:#059669; --green-soft:#e7f7f0;
+    --amber:#b45309; --amber-soft:#fef4e4;
+    --rose:#be123c; --rose-soft:#fff1f4;
+    --radius:22px; --radius-sm:14px;
+    --shadow-1:0 1px 2px rgba(15,23,42,.05), 0 8px 24px -18px rgba(15,23,42,.25);
+    --shadow-2:0 40px 80px -40px rgba(2,6,23,.55), 0 12px 30px -20px rgba(2,6,23,.35);
+    --font:"Pretendard Variable", Pretendard, "Noto Sans KR", "Noto Sans CJK KR", -apple-system,
+           BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "D2Coding", "Courier New", monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; scroll-padding-top:78px}
+  body{
+    margin:0; font-family:var(--font); color:var(--body); background:var(--bg);
+    font-size:16.5px; line-height:1.7; letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-wrap:break-word;
+  }
+  h1,h2,h3,h4{color:var(--ink); margin:0; line-height:1.3; letter-spacing:-.035em; font-weight:800}
+  p{margin:0}
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono); font-size:.9em; overflow-wrap:anywhere}
+  ul,ol{margin:0; padding:0; list-style:none}
+  .wrap{width:100%; max-width:1080px; margin:0 auto; padding:0 22px}
+  .muted{color:var(--muted)}
+  .small{font-size:13.6px; line-height:1.62}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700;
+    letter-spacing:.02em; color:var(--blue); background:var(--blue-soft);
+    border:1px solid #d6e3ff; padding:6px 12px; border-radius:999px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:60; backdrop-filter:saturate(160%) blur(14px);
+    background:rgba(11,18,32,.9); border-bottom:1px solid rgba(148,163,184,.16);
+  }
+  .topbar .wrap{display:flex; align-items:center; gap:14px; height:62px}
+  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:-.02em; font-size:15px; min-width:0}
+  .brand:hover{text-decoration:none}
+  .mark{
+    width:32px; height:32px; border-radius:10px; display:grid; place-items:center; flex:none;
+    background:linear-gradient(150deg,#3b82f6,#1d4ed8); color:#fff; box-shadow:0 6px 16px -6px rgba(59,130,246,.8);
+  }
+  .mark svg{width:18px; height:18px}
+  .brand span.t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand span.t em{display:block; font-style:normal; font-size:11.5px; font-weight:600; color:#93a4bf; letter-spacing:0}
+  .top-right{margin-left:auto; display:flex; align-items:center; gap:8px; flex:none}
+  .top-prog{
+    display:flex; align-items:center; gap:8px; padding:6px 11px; border-radius:999px;
+    background:rgba(148,163,184,.12); border:1px solid rgba(148,163,184,.28); color:#c7d4e8;
+    font-size:12.5px; font-weight:700; white-space:nowrap;
+  }
+  .top-prog b{color:#fff}
+  .top-btn{
+    appearance:none; border:1px solid rgba(148,163,184,.34); background:rgba(255,255,255,.06);
+    color:#e6edf9; font:inherit; font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:9px;
+    cursor:pointer; white-space:nowrap;
+  }
+  .top-btn:hover{background:rgba(255,255,255,.13)}
+  .top-btn:focus-visible{outline:2px solid #93c5fd; outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; color:#dbe4f3;
+    background:
+      radial-gradient(900px 460px at 82% -12%, rgba(59,130,246,.36), transparent 62%),
+      radial-gradient(700px 400px at 4% 110%, rgba(16,185,129,.15), transparent 60%),
+      linear-gradient(175deg,#0b1220 0%, #0d1729 60%, #0b1220 100%);
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.45;
+    background-image:linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(680px 400px at 26% 16%, #000, transparent 76%);
+            mask-image:radial-gradient(680px 400px at 26% 16%, #000, transparent 76%);
+  }
+  .hero .wrap{position:relative; padding-top:56px; padding-bottom:54px}
+  .hero .eyebrow{background:rgba(59,130,246,.14); border-color:rgba(96,165,250,.32); color:#bfd5ff}
+  .hero h1{color:#fff; font-size:clamp(1.85rem, 4vw, 2.9rem); margin:18px 0 0; letter-spacing:-.045em}
+  .hero h1 .grad{
+    background:linear-gradient(100deg,#7dd3fc,#93c5fd 45%,#c7d2fe);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .lead{margin-top:16px; color:#b9c6db; font-size:16.5px; max-width:44em}
+  .hero .lead b{color:#e6eefb; font-weight:700}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px; font-size:12.8px; font-weight:600; color:#c3d0e4;
+    background:rgba(255,255,255,.06); border:1px solid rgba(148,163,184,.26); border-radius:999px; padding:7px 13px;
+  }
+  .chip b{color:#fff; font-weight:800}
+  .hero-note{
+    margin-top:22px; display:flex; gap:11px; align-items:flex-start; max-width:56em;
+    background:rgba(16,185,129,.09); border:1px solid rgba(52,211,153,.28); border-radius:14px; padding:13px 15px;
+    color:#cfe9df; font-size:13.6px; line-height:1.62;
+  }
+  .hero-note b{color:#fff}
+  .hero-note .ico{flex:none; color:#6ee7b7; margin-top:1px}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  .sec-head{max-width:52em; margin-bottom:26px}
+  .sec-head h2{font-size:clamp(1.35rem,2.6vw,1.85rem); margin-top:12px}
+  .sec-head p{margin-top:10px; color:var(--body); font-size:15.6px}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-1)}
+
+  /* ---------- mode compare ---------- */
+  .modes{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px}
+  .mode{padding:24px; display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden}
+  .mode::after{content:""; position:absolute; inset:0 auto 0 0; width:5px; background:var(--line-2)}
+  .mode.drive::after{background:linear-gradient(180deg,#34d399,#059669)}
+  .mode.cloud::after{background:linear-gradient(180deg,#60a5fa,#1d4ed8)}
+  .mode .tag{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--faint)}
+  .mode h3{font-size:18px; display:flex; align-items:center; gap:8px}
+  .mode .time{font-size:12.5px; font-weight:800; color:#1d4ed8; background:var(--blue-soft); border:1px solid #d6e3ff; border-radius:999px; padding:3px 10px}
+  .mode.drive .time{color:#047857; background:var(--green-soft); border-color:#cdeedd}
+  .mode p{font-size:14.2px; color:var(--body)}
+  .mode ul{display:grid; gap:7px; margin-top:2px}
+  .mode li{position:relative; padding-left:20px; font-size:13.6px; color:var(--muted)}
+  .mode li::before{
+    content:""; position:absolute; left:1px; top:8px; width:10px; height:6px;
+    border-left:2px solid #10b981; border-bottom:2px solid #10b981; transform:rotate(-45deg); border-radius:1px;
+  }
+  .mode li.no::before{content:"–"; width:auto; height:auto; border:0; transform:none; top:0; left:2px; color:#cbd5e1; font-weight:800}
+  .mode li.no{color:#94a3b8}
+  .mode .foot{margin-top:auto; padding-top:12px; border-top:1px dashed var(--line-2); font-size:13px; color:var(--muted)}
+
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:18px; border:1px solid var(--line); background:#fff; box-shadow:var(--shadow-1); margin-top:20px}
+  table{width:100%; min-width:620px; border-collapse:collapse; font-size:14px}
+  th,td{padding:13px 18px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafd; font-size:12px; font-weight:800; color:var(--navy); letter-spacing:.01em}
+  thead th.us{background:#eef4ff; color:#1d4ed8}
+  tbody th{font-weight:700; color:var(--ink); font-size:13.4px; width:150px; background:#fcfdff}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.us{background:#f7faff; color:#0f2557; font-weight:600}
+  td.us b{color:#1d4ed8}
+
+  /* ---------- progress panel ---------- */
+  .progress-panel{padding:20px 22px; display:grid; gap:14px}
+  .pp-top{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; justify-content:space-between}
+  .pp-top h3{font-size:15px}
+  .pp-count{font-size:13px; font-weight:800; color:#1d4ed8; background:var(--blue-soft); border:1px solid #d6e3ff; border-radius:999px; padding:4px 12px}
+  .bar{height:10px; border-radius:999px; background:#e8eef8; overflow:hidden}
+  .bar i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#3b82f6,#2563eb); transition:width .35s ease}
+  .pp-steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px}
+  .pp-step{
+    display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:11px;
+    border:1px solid var(--line); background:#fbfdff; font-size:13px; font-weight:700; color:var(--muted);
+  }
+  .pp-step:hover{text-decoration:none; border-color:#c7d8f5; color:#1d4ed8}
+  .pp-step .n{
+    flex:none; width:22px; height:22px; border-radius:7px; display:grid; place-items:center;
+    font-size:11.5px; font-weight:800; background:#eef2f9; color:#64748b;
+  }
+  .pp-step.done{border-color:#bfe8d5; background:#f4fbf7; color:#047857}
+  .pp-step.done .n{background:#d6f2e4; color:#047857}
+
+  /* ---------- step ---------- */
+  .step{position:relative; margin-top:22px; border-radius:var(--radius); border:1px solid var(--line); background:#fff; box-shadow:var(--shadow-1); overflow:hidden}
+  .step-head{display:flex; gap:16px; align-items:flex-start; padding:22px 24px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#fbfdff,#fff)}
+  .step-badge{
+    flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+    font-size:17px; font-weight:800; color:#1d4ed8; background:var(--blue-soft); border:1px solid #d6e3ff;
+    letter-spacing:-.03em;
+  }
+  .step-head .txt{min-width:0; flex:1}
+  .step-head .kicker{font-size:11.5px; font-weight:800; letter-spacing:.08em; color:var(--faint)}
+  .step-head h3{font-size:20px; margin-top:3px}
+  .step-head p{margin-top:6px; font-size:14.4px; color:var(--muted)}
+  .step-done{
+    flex:none; display:inline-flex; align-items:center; gap:7px; font-size:12.8px; font-weight:700; color:#475569;
+    background:#f8fafc; border:1px solid var(--line-2); border-radius:999px; padding:7px 13px; cursor:pointer; user-select:none;
+  }
+  .step-done input{width:16px; height:16px; accent-color:#059669; cursor:pointer; margin:0}
+  .step-done:has(input:checked){color:#047857; background:#eefaf3; border-color:#bfe8d5}
+  .step-body{padding:22px 24px 26px; display:grid; gap:16px}
+  .step-body h4{font-size:15.5px}
+  .step-body p{font-size:14.6px; color:var(--body)}
+  .step-body p + p{margin-top:8px}
+
+  ol.big{margin:0; display:grid; gap:14px; counter-reset:s}
+  ol.big > li{position:relative; padding-left:38px; font-size:14.8px; color:var(--body); counter-increment:s}
+  ol.big > li::before{
+    content:counter(s); position:absolute; left:0; top:1px; width:25px; height:25px; border-radius:8px;
+    display:grid; place-items:center; font-size:12px; font-weight:800; color:#1d4ed8;
+    background:#eef4ff; border:1px solid #d6e3ff;
+  }
+  ol.big > li > b{color:var(--ink)}
+  ol.big ul{margin-top:7px; display:grid; gap:6px}
+  ol.big ul li{position:relative; padding-left:16px; font-size:13.8px; color:var(--muted)}
+  ol.big ul li::before{content:"·"; position:absolute; left:3px; top:0; color:var(--faint); font-weight:800}
+
+  .note,.warn,.ok{display:flex; gap:10px; align-items:flex-start; border-radius:14px; padding:13px 15px; font-size:13.8px; line-height:1.64}
+  .note{background:#f5f8fd; border:1px solid #dfe9f8; color:#334155}
+  .warn{background:var(--amber-soft); border:1px solid #f2dfb4; color:#7c4a05}
+  .ok{background:var(--green-soft); border:1px solid #cdeedd; color:#065f46}
+  .danger{background:var(--rose-soft); border:1px solid #f7cfd8; color:#9f1239; display:flex; gap:10px; align-items:flex-start; border-radius:14px; padding:13px 15px; font-size:13.8px; line-height:1.64}
+  .note b,.warn b,.ok b,.danger b{color:inherit; font-weight:800}
+  .note .ico,.warn .ico,.ok .ico,.danger .ico{flex:none; margin-top:1px}
+
+  .kv{display:grid; gap:8px}
+  .kv-row{display:grid; grid-template-columns:150px 1fr; gap:12px; align-items:baseline; padding:10px 13px; border-radius:11px; background:#fbfdff; border:1px solid var(--line)}
+  .kv-row .k{font-size:12.6px; font-weight:800; color:var(--faint); letter-spacing:.02em}
+  .kv-row .v{font-size:14px; color:var(--ink)}
+  @media (max-width:520px){ .kv-row{grid-template-columns:1fr; gap:3px} }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:11px 17px; border-radius:11px; font:inherit; font-size:13.8px; font-weight:800;
+    cursor:pointer; border:1px solid transparent; text-decoration:none; letter-spacing:-.01em;
+  }
+  .btn:hover{text-decoration:none}
+  .btn:focus-visible{outline:2px solid #93c5fd; outline-offset:2px}
+  .btn-primary{background:linear-gradient(160deg,#3b82f6,#2563eb); color:#fff; box-shadow:0 12px 24px -14px rgba(37,99,235,.9)}
+  .btn-primary:hover{box-shadow:0 16px 30px -14px rgba(37,99,235,.95)}
+  .btn-line{background:#fff; color:#1e293b; border-color:var(--line-2)}
+  .btn-line:hover{background:#f8fafc}
+
+  /* ---------- SQL cards ---------- */
+  .sql-list{display:grid; gap:14px}
+  .sql-card{border:1px solid var(--line-2); border-radius:18px; background:#fff; overflow:hidden}
+  .sql-head{display:flex; gap:14px; align-items:flex-start; padding:16px 18px; flex-wrap:wrap}
+  .sql-num{
+    flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+    font-family:var(--mono); font-size:14px; font-weight:800; color:#0f2557;
+    background:#eef4ff; border:1px solid #d6e3ff;
+  }
+  .sql-title{flex:1; min-width:180px}
+  .sql-title h4{font-size:15.5px; display:flex; flex-wrap:wrap; gap:8px; align-items:baseline}
+  .sql-title .file{font-family:var(--mono); font-size:11.6px; font-weight:600; color:var(--faint); letter-spacing:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word}
+  .sql-title p{margin-top:5px; font-size:13.6px; color:var(--muted); line-height:1.6}
+  .sql-actions{display:flex; flex-direction:column; gap:7px; align-items:stretch; flex:none}
+  .chk{
+    display:inline-flex; align-items:center; gap:7px; font-size:12.4px; font-weight:700; color:#475569;
+    background:#f8fafc; border:1px solid var(--line-2); border-radius:9px; padding:6px 10px; cursor:pointer; user-select:none; white-space:nowrap;
+  }
+  .chk input{width:15px; height:15px; accent-color:#059669; margin:0; cursor:pointer}
+  .chk:has(input:checked){color:#047857; background:#eefaf3; border-color:#bfe8d5}
+  .btn-copy{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; white-space:nowrap;
+    padding:9px 13px; border-radius:10px; font:inherit; font-size:12.8px; font-weight:800;
+    background:#0f172a; color:#fff; border:1px solid #0f172a; cursor:pointer;
+  }
+  .btn-copy:hover{background:#1e293b}
+  .btn-copy.done{background:#059669; border-color:#059669}
+  .btn-copy:focus-visible{outline:2px solid #93c5fd; outline-offset:2px}
+  .sql-preview{border-top:1px solid var(--line)}
+  .sql-preview summary{
+    list-style:none; cursor:pointer; padding:12px 18px; font-size:13px; font-weight:700; color:#334155;
+    display:flex; align-items:center; gap:8px; background:#fbfdff;
+  }
+  .sql-preview summary::-webkit-details-marker{display:none}
+  .sql-preview summary::before{content:"▸"; color:var(--faint); font-size:12px; transition:transform .15s ease}
+  .sql-preview[open] summary::before{transform:rotate(90deg)}
+  .sql-preview summary .hint{font-weight:600; color:var(--faint); font-size:12.2px}
+  .sql-preview summary:hover{background:#f4f8ff}
+  pre{
+    margin:0; padding:16px 18px; background:#0b1220; color:#cfe0f7; font-family:var(--mono);
+    font-size:12.2px; line-height:1.62; max-height:360px; overflow:auto; white-space:pre; tab-size:2;
+    -webkit-overflow-scrolling:touch;
+  }
+  pre code{font-size:inherit; color:inherit; overflow-wrap:normal}
+
+  /* ---------- dashboard mock ---------- */
+  .mock{
+    border-radius:16px; border:1px solid #cfd8e6; background:#f8fafc; overflow:hidden;
+    box-shadow:0 24px 50px -32px rgba(2,6,23,.45); font-size:12.5px;
+  }
+  .mock-bar{display:flex; align-items:center; gap:6px; padding:8px 12px; background:#0f172a; color:#93a4bf; font-family:var(--mono); font-size:11px}
+  .mock-bar .dot{width:8px; height:8px; border-radius:50%; flex:none}
+  .mock-bar .dot.r{background:#f87171}.mock-bar .dot.y{background:#fbbf24}.mock-bar .dot.g{background:#34d399}
+  .mock-bar .url{margin-left:8px; flex:1; min-width:0; background:#0b1220; border-radius:6px; padding:3px 9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mock-body{display:grid; grid-template-columns:186px 1fr; min-height:250px}
+  .mock-side{background:#101b31; color:#aebdd4; padding:12px 10px; display:grid; gap:3px; align-content:start}
+  .mock-side .mi{padding:7px 9px; border-radius:8px; font-weight:600; display:flex; align-items:center; gap:7px}
+  .mock-side .mi.on{background:rgba(59,130,246,.22); color:#dbe9ff; box-shadow:inset 0 0 0 1px rgba(96,165,250,.4)}
+  .mock-side .mi .b{
+    margin-left:auto; flex:none; width:17px; height:17px; border-radius:6px; display:grid; place-items:center;
+    font-size:10.5px; font-weight:800; background:#3b82f6; color:#fff;
+  }
+  .mock-main{padding:14px; background:#fff; display:grid; gap:12px; align-content:start; min-width:0}
+  .mock-tabs{display:flex; flex-wrap:wrap; gap:6px; font-size:11.5px; font-weight:700; color:#64748b}
+  .mock-tabs span{padding:4px 9px; border-radius:7px; background:#f1f5f9}
+  .mock-tabs span.on{background:#eef4ff; color:#1d4ed8; box-shadow:inset 0 0 0 1px #d6e3ff}
+  .mock-row{
+    display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:10px;
+    border:1px solid var(--line); background:#fcfdff; min-width:0;
+  }
+  .mock-row .k{flex:none; width:112px; font-size:11.6px; font-weight:800; color:#64748b}
+  .mock-row code{flex:1; min-width:0; font-size:11.6px; color:#1e293b; background:#f1f5f9; border-radius:6px; padding:3px 7px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .mock-row .b{flex:none; width:20px; height:20px; border-radius:7px; display:grid; place-items:center; font-size:11px; font-weight:800; background:#2563eb; color:#fff}
+  .mock-row.safe{background:#f4fbf7; border-color:#cdeedd}
+  .mock-row.safe .b{background:#059669}
+  .mock-row.bad{background:#fff7f8; border-color:#f7d3da}
+  .mock-row.bad .b{background:#e11d48}
+  .mock-row .no{font-size:11px; font-weight:800; color:#be123c; white-space:nowrap}
+  .mock-cap{margin-top:8px; font-size:12.2px; color:var(--faint); text-align:right}
+  @media (max-width:640px){ .mock-body{grid-template-columns:1fr} .mock-side{display:none} }
+
+  /* ---------- modal mock ---------- */
+  .mm{background:#f1f5f9; border-radius:16px; border:1px solid #cfd8e6; padding:12px; box-shadow:0 24px 50px -32px rgba(2,6,23,.45)}
+  .mm-card{background:#fff; border-radius:14px; border:1px solid var(--line); overflow:hidden}
+  .mm-head{padding:12px 14px; border-bottom:1px solid #eef2f7; display:flex; gap:10px; align-items:flex-start}
+  .mm-head .ic{flex:none; width:30px; height:30px; border-radius:9px; background:#eaf6ff; border:1px solid #cfe8ff; color:#0284c7; display:grid; place-items:center; font-size:13px}
+  .mm-head b{display:block; font-size:13.4px; color:var(--ink); font-weight:800; letter-spacing:-.02em}
+  .mm-head span{font-size:11.4px; color:var(--muted)}
+  .mm-body{padding:12px 14px; display:grid; gap:10px}
+  .mm-tracks{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .mm-track{border:2px solid var(--line-2); border-radius:11px; padding:9px 10px; font-size:11.4px; color:var(--muted); line-height:1.5}
+  .mm-track b{display:block; font-size:12.2px; color:var(--ink); margin-bottom:2px}
+  .mm-track.on{border-color:#7dd3fc; background:#f2faff}
+  .mm-badges{display:flex; flex-wrap:wrap; gap:5px}
+  .mm-badge{font-size:10.2px; font-weight:800; color:#64748b; background:#f1f5f9; border:1px solid var(--line-2); border-radius:999px; padding:2px 7px}
+  .mm-badge.on{color:#047857; background:#eefaf3; border-color:#bfe8d5}
+  .mm-sec{border-top:1px solid #eef2f7; padding-top:10px}
+  .mm-lab{display:flex; align-items:center; gap:7px; font-size:11.8px; font-weight:800; color:#334155; margin-bottom:6px}
+  .mm-lab .n{flex:none; width:18px; height:18px; border-radius:6px; display:grid; place-items:center; font-size:10.5px; font-weight:800; background:#eef4ff; color:#1d4ed8; border:1px solid #d6e3ff}
+  .mm-in{height:28px; border-radius:8px; border:1px solid #cbd5e1; background:#fbfdff; margin-bottom:5px; display:flex; align-items:center; padding:0 9px; font-family:var(--mono); font-size:10.8px; color:#94a3b8}
+  .mm-btns{display:flex; flex-wrap:wrap; gap:6px}
+  .mm-btn{font-size:11px; font-weight:800; padding:5px 9px; border-radius:8px; background:#f1f5f9; color:#334155; border:1px solid var(--line-2)}
+  .mm-btn.dark{background:#0f172a; color:#fff; border-color:#0f172a}
+  .mm-btn.blue{background:#0284c7; color:#fff; border-color:#0284c7}
+  .mm-btn.green{background:#059669; color:#fff; border-color:#059669}
+  .mm-btn.lock{background:#f8fafc; color:#94a3b8}
+  .mm-hint{font-size:10.4px; color:#94a3b8; margin-top:5px; line-height:1.45}
+  .mm-3{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .mm-3 span{font-size:10.6px; font-weight:800; text-align:center; padding:6px 4px; border-radius:8px; background:#f4fbf7; color:#047857; border:1px solid #cdeedd}
+  @media (max-width:520px){ .mm-tracks{grid-template-columns:1fr} }
+
+  /* ---------- handover ---------- */
+  .hand-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px}
+  .hand{padding:16px; border-radius:14px; border:1px solid var(--line); background:#fbfdff}
+  .hand .n{font-size:11.5px; font-weight:800; color:#1d4ed8; letter-spacing:.06em}
+  .hand h4{font-size:14.4px; margin-top:5px}
+  .hand p{margin-top:5px; font-size:13.2px; color:var(--muted); line-height:1.6}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid; gap:10px}
+  .faq details{border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden}
+  .faq summary{
+    list-style:none; cursor:pointer; padding:15px 18px; font-size:14.6px; font-weight:800; color:var(--ink);
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q"; flex:none; font-size:12px; font-weight:800; color:#1d4ed8; background:#eef4ff; border:1px solid #d6e3ff; border-radius:7px; width:21px; height:21px; display:grid; place-items:center; margin-top:1px}
+  .faq details[open] summary{background:#fbfdff; border-bottom:1px solid var(--line)}
+  .faq .a{padding:14px 18px 16px 49px; font-size:14px; color:var(--body); line-height:1.68}
+  .faq .a b{color:var(--ink)}
+  .faq .a p + p{margin-top:8px}
+  @media (max-width:520px){ .faq .a{padding-left:18px} }
+
+  footer{background:#080e1a; color:#8494ad; padding:36px 0; font-size:13px; margin-top:12px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:14px 26px; align-items:center; justify-content:space-between}
+  footer a{color:#b6c4da}
+  footer .links{display:flex; gap:16px; flex-wrap:wrap}
+  footer .mark{width:28px; height:28px; border-radius:9px}
+  footer .fbrand{display:flex; align-items:center; gap:10px; color:#dbe4f3; font-weight:700}
+
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  @media (max-width:560px){
+    .sql-title h4{display:block}
+    .sql-title h4 .file{display:block; margin-top:3px}
+  }
+  @media (max-width:720px){
+    body{font-size:16px}
+    section{padding:40px 0}
+    .hero .wrap{padding-top:40px; padding-bottom:42px}
+    .step-head{padding:18px 18px; flex-wrap:wrap}
+    .step-head .txt{flex:1 1 calc(100% - 62px); min-width:0}
+    .step-head h3{font-size:18px}
+    .step-head .step-done{margin-left:0; width:100%; justify-content:center; margin-top:2px}
+    .step-body{padding:18px 18px 22px}
+    .sql-head{padding:14px}
+    .sql-actions{flex-direction:row; align-items:center; flex-wrap:wrap; width:100%}
+    .top-btn.hide-sm{display:none}
+    .brand span.t em{display:none}
+    pre{font-size:11.4px; max-height:300px}
+  }
+  @media print{
+    .topbar,.btn-copy,.step-done,.pp-steps,.sql-actions,.hero-note{display:none !important}
+    body{background:#fff}
+    .step,.card,.mode{box-shadow:none; break-inside:avoid}
+    pre{max-height:none; background:#f8fafc; color:#0f172a}
+    .hero{background:#0b1220 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
+      </span>
+      <span class="t">FitAware 가이드<em>5분 Supabase 설정</em></span>
+    </a>
+    <div class="top-right">
+      <span class="top-prog" aria-live="polite"><span aria-hidden="true">✅</span> <b id="top-progress">0 / 5</b></span>
+      <button type="button" class="top-btn hide-sm" id="print-btn">인쇄·PDF</button>
+      <button type="button" class="top-btn hide-sm" id="reset-btn">체크 초기화</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">비개발자용 · 소요 5~10분 · 비용 0원</span>
+      <h1>FitAware에 Supabase를<br><span class="grad">5단계로</span> 붙입니다</h1>
+      <p class="lead">
+        표(테이블)를 만들고, 열쇠 두 개를 복사해 앱에 붙여 넣으면 끝입니다.
+        <b>코드를 쓰거나 읽을 일은 없습니다.</b> 중간에 막히면 각 단계의 “자주 걸리는 곳”만 보면 됩니다.
+      </p>
+      <div class="chips">
+        <span class="chip">🧰 준비물 <b>인터넷 되는 PC + 이메일 1개</b></span>
+        <span class="chip">📱 FitAware <b>v1.0.63</b> 기준</span>
+        <span class="chip">↩️ 되돌리기 <b>언제든 Google Drive 모드로</b></span>
+      </div>
+      <div class="hero-note">
+        <span class="ico" aria-hidden="true">✔</span>
+        <span>끝까지 하면 <b>직원마다 계정·권한을 나누고, 여러 기기에서 같은 데이터를 동시에</b> 쓸 수 있습니다.
+        표 20개와 권한 규칙이 서버(Supabase)에 만들어지고, 영수증·사인지 사진은 지금처럼 <b>구글 드라이브</b>에 그대로 둡니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 모드 선택 ================= -->
+  <section id="modes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">먼저 이것만</span>
+        <h2>어떤 모드를 쓸까요?</h2>
+        <p>FitAware는 저장 방식이 두 가지입니다. <b>혼자 쓰거나 직원이 한두 명</b>이면 위쪽(Google Drive)으로 충분하고,
+        <b>직원 계정을 나누거나 여러 기기에서 동시에 입력</b>하려면 아래쪽(Supabase)이 필요합니다.</p>
+      </div>
+
+      <div class="modes">
+        <div class="mode drive card">
+          <span class="tag">모드 1 · 지금 기본값</span>
+          <h3>Google Drive 모드 <span class="time">1분</span></h3>
+          <p>설치 직후 이미 이 모드입니다. 구글 계정만 연결하면 끝.</p>
+          <ul>
+            <li>계정·서버 없이 <b>0원</b></li>
+            <li>기기(IndexedDB)에 저장 + 내 드라이브에 자동 백업</li>
+            <li>PC → 태블릿으로 옮겨도 같은 파일</li>
+            <li class="no">직원별 계정 분리 없음 (기기를 아는 사람 = 전권)</li>
+            <li class="no">여러 명이 동시에 고치면 파일이 서로 덮어씀</li>
+          </ul>
+          <p class="foot">이미 쓰고 있다면 <b>따로 할 일이 없습니다.</b> 나중에 필요해지면 이 가이드대로 Supabase를 <b>추가</b>하면 됩니다(데이터는 그대로).</p>
+        </div>
+
+        <div class="mode cloud card">
+          <span class="tag">모드 2 · 이 가이드</span>
+          <h3>Supabase 모드 <span class="time">5분</span></h3>
+          <p>무료 서버 DB(Postgres)에 데이터를 두고, 서버가 권한을 심사합니다.</p>
+          <ul>
+            <li>직원 계정·역할(대표/관리자/트레이너) 구분</li>
+            <li>트레이너는 <b>자기 담당 회원·자기 급여</b>만 보임</li>
+            <li>여러 기기 동시 입력 — 자동 동기화·충돌 감지</li>
+            <li>무료 티어로 스튜디오 규모는 수년치 (0원)</li>
+            <li class="no">7일 저활동이면 프로젝트가 잠시 멈춤 → [Restore project] 한 번</li>
+          </ul>
+          <p class="foot">이직·인수인계 때 <b>“사장님이 직접 하게 되는”</b> 상황이라면 이 모드를 권합니다. 서버 쪽은 한 번만 세팅하면 이후엔 앱 화면만 쓰면 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <caption class="sr">Google Drive 모드와 Supabase 모드 비교</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">Google Drive 모드</th><th scope="col" class="us">Supabase 모드</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">걸리는 시간</th><td>구글 로그인 1분</td><td class="us">이 가이드 5~10분 (한 번만)</td></tr>
+            <tr><th scope="row">비용</th><td>0원</td><td class="us">0원 (무료 티어) · Pro 원하면 $25/월</td></tr>
+            <tr><th scope="row">직원 계정</th><td>없음 (기기 단위)</td><td class="us"><b>있음</b> — 이메일별 로그인·역할</td></tr>
+            <tr><th scope="row">권한</th><td>없음</td><td class="us"><b>행 단위</b> — 담당 회원·본인 급여만</td></tr>
+            <tr><th scope="row">다중 기기</th><td>한 번에 한 명이 편집 (파일 1개)</td><td class="us">여러 명 동시 · 충돌은 멈추고 선택</td></tr>
+            <tr><th scope="row">사진(영수증·사인지)</th><td>구글 드라이브</td><td class="us">그대로 <b>구글 드라이브</b> (DB엔 경로만)</td></tr>
+            <tr><th scope="row">인터넷이 끊기면</th><td>그대로 입력 → 연결되면 업로드</td><td class="us">그대로 입력 → 연결되면 올라감</td></tr>
+            <tr><th scope="row">원래대로</th><td>—</td><td class="us">모드 카드에서 한 번 눌러 되돌림 (삭제 없음)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">정하기 어렵다면: <b>지금 혼자 또는 둘이서 쓰고, 직원에게 급여가 보이면 곤란한 상황이 없다</b> → Google Drive 모드로 충분합니다.
+      직원이 늘거나, 사장님이 직접 운영을 넘겨받을 때 Supabase를 켜면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 진행률 ================= -->
+  <section id="progress" style="padding-top:0">
+    <div class="wrap">
+      <div class="card progress-panel">
+        <div class="pp-top">
+          <h3>진행률 — 체크한 단계는 이 브라우저에만 저장됩니다</h3>
+          <span class="pp-count" id="pp-count">0 / 5 완료</span>
+        </div>
+        <div class="bar" role="progressbar" aria-labelledby="pp-count" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+        <div class="pp-steps">
+          <a class="pp-step" href="#step1" data-step-link="1"><span class="n">1</span> 무료 프로젝트 만들기</a>
+          <a class="pp-step" href="#step2" data-step-link="2"><span class="n">2</span> SQL 5개 실행</a>
+          <a class="pp-step" href="#step3" data-step-link="3"><span class="n">3</span> 주소·키 복사</a>
+          <a class="pp-step" href="#step4" data-step-link="4"><span class="n">4</span> 앱에서 연결</a>
+          <a class="pp-step" href="#step5" data-step-link="5"><span class="n">5</span> 무료 플랜 관리</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 1 ================= -->
+  <section id="step1" style="padding-top:0">
+    <div class="wrap">
+      <div class="step">
+        <div class="step-head">
+          <div class="step-badge">1</div>
+          <div class="txt">
+            <div class="kicker">STEP 1 · 약 2분</div>
+            <h3>Supabase에 무료로 가입하고 프로젝트 하나 만들기</h3>
+            <p>“프로젝트”는 이 앱만 쓰는 <b>작은 서버 한 칸</b>입니다. 다른 사이트의 데이터와 섞이지 않습니다.</p>
+          </div>
+          <label class="step-done"><input type="checkbox" data-step="1"> 이 단계 완료</label>
+        </div>
+
+        <div class="step-body">
+          <ol class="big">
+            <li><b>supabase.com</b> 에 접속 → 오른쪽 위 <b>Start your project</b> → GitHub 또는 이메일로 가입합니다.
+              <ul><li>무료로 가입하면 카드 등록 없이 바로 쓸 수 있습니다.</li></ul>
+            </li>
+            <li><b>New project</b> 를 누르고 네 칸을 채웁니다.
+              <ul>
+                <li><b>Organization</b> — 자동으로 생긴 개인 조직을 그대로.</li>
+                <li><b>Project name</b> — 예: <code>fitaware-studio</code> (아무 이름이나 괜찮습니다).</li>
+                <li><b>Database Password</b> — <b>꼭 따로 적어 두세요.</b> 이건 앱에 넣는 열쇠가 아니라 서버 관리용 비밀번호입니다. 잊으면 재설정하면 되고, <b>앱 사용에는 필요 없습니다.</b></li>
+                <li><b>Region</b> — <b>Northeast Asia (Seoul)</b> 을 고르세요. 한국에서 가장 빠릅니다.</li>
+              </ul>
+            </li>
+            <li><b>Create new project</b> → 1~2분 기다립니다(서버를 만드는 중). “Project is ready”가 뜨면 끝.</li>
+          </ol>
+
+          <div class="warn">
+            <span class="ico" aria-hidden="true">⚠</span>
+            <span><b>무료는 계정당 프로젝트 2개까지입니다.</b> 이미 2개를 쓰고 있으면 만들기가 막힙니다.
+            쓰지 않는 프로젝트를 <b>Pause(일시정지)</b> 하거나 지우면 자리가 납니다. (지운 프로젝트의 클라우드 데이터는 사라지지만,
+            기기와 구글 드라이브 백업은 그대로 남습니다.)</span>
+          </div>
+
+          <div class="note">
+            <span class="ico" aria-hidden="true">💡</span>
+            <span><b>개발용 1개 + 운영용 1개</b>로 나눠 쓰는 것을 권합니다. 개발용에서 먼저 연습하고, 잘 되면 운영용에 똑같이 하면 됩니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2 ================= -->
+  <section id="step2" style="padding-top:0">
+    <div class="wrap">
+      <div class="step">
+        <div class="step-head">
+          <div class="step-badge">2</div>
+          <div class="txt">
+            <div class="kicker">STEP 2 · 약 3분</div>
+            <h3>SQL Editor에서 5개 파일을 순서대로 실행하기</h3>
+            <p>표(테이블) 20여 개와 권한 규칙을 만드는 단계입니다. <b>복사 → 붙여넣기 → Run</b> 뿐이고, 코드를 이해할 필요는 없습니다.</p>
+          </div>
+          <label class="step-done"><input type="checkbox" data-step="2" id="step2-main"> 이 단계 완료</label>
+        </div>
+
+        <div class="step-body">
+          <ol class="big">
+            <li>프로젝트 왼쪽 메뉴에서 <b>SQL Editor</b> 를 엽니다.</li>
+            <li>아래 <b>001 카드의 [📋 SQL 복사하기]</b> 를 누르고, 흰 편집창에 붙여넣기(Ctrl+V) → <b>Run</b> (또는 Ctrl+Enter).</li>
+            <li>아래쪽에 <code>Success. No rows returned</code> 가 뜨면 정상입니다. <b>이 문구가 안 뜨면 결과가 빨간 글씨인지 확인</b>하고, 그 파일을 한 번 더 실행해 보세요.</li>
+            <li>오른쪽 위 <b>+ New query</b> 로 새 창을 열고, 나머지도 같은 방식으로 하나씩 실행합니다. <b>실행 순서: 001 → 002 → 003 → 004 → 005</b>
+              <ul><li><b>꼭 이 순서</b>입니다. 001이 만든 표를 002가 보강하고, 003·004·005가 뒤를 잇습니다.</li>
+              <li>한 창에 여러 파일을 붙여 넣지 마세요. 파일마다 따로 실행해야 어디까지 됐는지 앱이 알 수 있습니다.</li></ul>
+            </li>
+          </ol>
+
+          <div class="ok">
+            <span class="ico" aria-hidden="true">🛡</span>
+            <span><b>실행해도 데이터가 지워지지 않습니다.</b> 5개 파일 모두 “이미 있으면 건너뛴다” 형태(create if not exists · add column if not exists)라
+            <b>여러 번 실행해도 안전</b>합니다. 001~003만 이미 했던 프로젝트라면 004·005만 실행하면 됩니다.</span>
+          </div>
+
+          <h4>실행할 SQL 5개 — 카드마다 [📋 SQL 복사하기]</h4>
+          <div class="sql-list">
+
+            <div class="sql-card">
+              <div class="sql-head">
+                <div class="sql-num">001</div>
+                <div class="sql-title">
+                  <h4>기본 스키마 <span class="file">supabase/001_initial_schema.sql</span></h4>
+                  <p>회원·계약·결제·출결·사물함·급여 <b>표 20여 개와 트리거</b>를 만듭니다. 5개 중 가장 깁니다(약 900줄) — 붙여넣고 Run만 누르면 됩니다.</p>
+                </div>
+                <div class="sql-actions">
+                  <label class="chk"><input type="checkbox" data-sql="1"> 실행 완료</label>
+                  <button type="button" class="btn-copy" data-copy="sql-001" data-label="001 SQL">📋 SQL 복사하기</button>
+                </div>
+              </div>
+              <details class="sql-preview">
+                <summary>SQL 펼쳐 보기 <span class="hint">전체 915줄 · 눈으로만 확인할 때</span></summary>
+                <pre><code id="sql-001">-- =============================================================================
+-- Remix Fitness CRM · Supabase 1단계 스키마 (클라우드 트랙)
+-- 파일: supabase/001_initial_schema.sql
+--
+-- 목적
+--  · 지금 무료 트랙(IndexedDB + 구글 드라이브 JSON 백업)과 **같은 데이터 모델**을
+--    Postgres 위에 1:1 로 세운다. 앱 타입(src/types.ts, src/types.inbody.ts)의 필드를
+--    빠짐없이 컬럼으로 옮기고, 백업 16개 영역(src/utils/crmBackup.ts CRM_BACKUP_KEYS)이
+--    모두 대응 테이블을 갖게 한다.
+--  · 멀티 테넌트: 한 프로젝트에 여러 센터(스튜디오)가 들어간다. 모든 업무 테이블은
+--    `center_id` 를 갖고, PK 는 (center_id, id) 복합키다.
+--  · 충돌 방지: 모든 행에 `updated_at` + `version` 을 두고, UPDATE 때 트리거가 올린다.
+--    클라이언트는 읽을 때 version 을 기억했다가 `where version = :expected` 로 쓴다
+--    (낙관적 잠금). 다른 직원이 먼저 고쳤으면 0행 갱신 → 앱이 '최신 다시 불러오기'.
+--
+-- 설계 원칙 (왜 이렇게 했는지)
+--  1) **앱의 아이디를 그대로 쓴다.** `M-000001`, `C-000001`, `PRS-202609-STF001` 같은
+--     문자열 ID 를 text 컬럼으로 보관한다. 2단계 이관이 '값 변환 없는 upsert'가 되고,
+--     무료 트랙과 클라우드 트랙을 오갈 때 참조가 깨지지 않는다.
+--     (결제만 앱이 숫자 id 를 쓰므로 bigint. 센터별 (center_id, id) 복합 PK 라
+--      센터끼리 같은 번호가 겹쳐도 된다.)
+--  2) **날짜는 date, 시각은 timestamptz.** 앱의 'YYYY-MM-DD' 문자열은 date,
+--     ISO 문자열(createdAt·updatedAt 등)은 timestamptz 로 옮긴다.
+--     (앱 ↔ DB 변환 규칙은 docs/supabase-two-track-architecture.md 표 참고)
+--  3) **반복 구조는 jsonb.** 급여 전표의 회원별 결산 행(items), 인센티브 구간(tiers),
+--     4대보험 내역(insuranceBreakdown), FIFO 차감 기록(fifoSyncedManualSessions)은
+--     전표 1건의 부분 구조라 jsonb 로 둔다. (정규화는 3단계 과제 — 화면·계산이
+--      전표 단위로만 읽고 쓴다)
+--  4) **한국어 코드값은 CHECK 로 묶는다.** 성별·등급·결제수단·유입경로 등 앱이
+--     유니온 타입으로 강제하는 값은 DB 에서도 CHECK 로 막는다. (직원 역할·근무형태
+--     처럼 자주 늘어날 수 있는 라벨은 text + 주석으로 둔다)
+--  5) 이 파일은 반복 실행해도 안전하다(create ... if not exists / create or replace trigger).
+--     기존 데이터를 지우는 구문은 없다.
+--
+-- 타입 전수 점검 (src/types.ts · src/types.inbody.ts 의 저장 대상 타입은 모두 표에 있다)
+--   · 앱 내 문서·화면용 타입(SchemaField/SchemaTable, TabType, MemberViewMode, CareContactChannel …)은
+--     저장 데이터가 아니므로 표가 없다.
+--   · MemberState(회원 상태 캐시) · PayrollSnapshot(구형 급여 요약)은 '파생'이라 별도 표로 두고,
+--     이관 후 재계산으로 채울 수 있게 원본은 계속 남긴다.
+--   · TicketPreset · LockerGridConfig · PayrollPrivacySettings · InBodySyncSettings 는
+--     센터 공통 설정이라 center_settings 한 행의 컬럼(jsonb)으로 들어간다.
+--
+-- 실행 순서
+--   1) supabase/001_initial_schema.sql   (이 파일 — 테이블·트리거·인덱스·realtime)
+--   2) supabase/002_rls_policies.sql     (권한 — 반드시 이어서 실행)
+-- =============================================================================
+
+create extension if not exists pgcrypto;
+
+-- -----------------------------------------------------------------------------
+-- 0. 공통 트리거 함수 — 모든 UPDATE 에서 updated_at 을 올리고 version 을 +1
+-- -----------------------------------------------------------------------------
+create or replace function public.touch_row()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  new.updated_at := now();
+  new.version := coalesce(old.version, 1) + 1;
+  return new;
+end;
+$$;
+
+comment on function public.touch_row() is
+  'CRM 모든 행의 낙관적 잠금(updated_at·version) 갱신. 클라이언트는 version 을 조건에 넣어 쓴다.';
+
+-- -----------------------------------------------------------------------------
+-- 1. 테넌트 — 센터와 구성원(계정·역할)
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.centers (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text unique,
+  timezone text not null default 'Asia/Seoul',
+  plan text not null default 'free' check (plan in ('free', 'standard')),
+  owner_user_id uuid not null references auth.users (id) on delete restrict,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1
+);
+
+comment on table public.centers is '스튜디오(테넌트). 한 Supabase 프로젝트에 여러 센터가 들어간다.';
+
+-- 직원 마스터 (Staff) — members/contracts 가 참조하므로 먼저 만든다
+create table if not exists public.staff (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  name text not null,
+  role text not null,
+  phone text,
+  email text,
+  hire_date date,
+  status text not null default 'employed' check (status in ('employed', 'on_leave', 'resigned')),
+  employment_type text check (employment_type in ('정규직', '프리랜서', '파트타임', '수습/인턴')),
+  leave_start_date date,
+  leave_end_date date,
+  leave_reason text,
+  resignation_date date,
+  resignation_reason text,
+  base_salary bigint not null default 0,
+  pt_session_rate bigint not null default 0,
+  sales_incentive_rate numeric(6, 3) not null default 0,
+  tax_type text check (tax_type in ('freelancer_3_3', 'insurance_4_major', 'none')),
+  paystub_password text,
+  work_shift text,
+  work_days text[] not null default '{}',
+  specialties text[] not null default '{}',
+  certifications text[] not null default '{}',
+  memo text,
+  color text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id)
+);
+
+comment on table public.staff is '직원·트레이너 마스터 (앱 Staff 타입 1:1)';
+comment on column public.staff.role is
+  '대표 / 팀장 / 수석 트레이너 / 전임 트레이너 / 필라테스 강사 / FC 상담 매니저 / 파트타임 코치 (라벨이 늘 수 있어 CHECK 대신 text)';
+comment on column public.staff.paystub_password is
+  '급여명세서 보안 이메일 열람 비밀번호. 2단계에서는 pgcrypto 해시로 저장한다 — 평문 보관 금지.';
+
+create table if not exists public.center_members (
+  id uuid primary key default gen_random_uuid(),
+  center_id uuid not null references public.centers (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  role text not null check (role in ('owner', 'admin', 'trainer')),
+  staff_id text,
+  display_name text,
+  email text,
+  status text not null default 'active' check (status in ('active', 'invited', 'disabled')),
+  invited_by uuid references auth.users (id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  unique (center_id, user_id),
+  constraint center_members_staff_fk
+    foreign key (center_id, staff_id)
+    references public.staff (center_id, id)
+    on delete set null (staff_id)
+);
+
+comment on table public.center_members is
+  '센터 구성원 = 로그인 계정 + 역할. owner(대표)·admin(관리자)·trainer(트레이너). RLS 의 기준표.';
+comment on column public.center_members.staff_id is
+  '같은 사람의 직원 마스터 행. trainer 역할은 이 staff_id 로 본인 담당 회원·급여를 가른다.';
+
+-- -----------------------------------------------------------------------------
+-- 2. 회원 마스터 · 결제자 별칭 · 가족 그룹
+--    (members.family_group_id ↔ family_groups.primary_member_id 는 서로를 참조하므로
+--     한쪽 FK 는 두 테이블을 만든 뒤에 붙인다 — 아래 do 블록)
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.members (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  name text not null,
+  phone text,
+  gender text check (gender in ('남자', '여자', '기타')),
+  birth_date date,
+  first_registered_at date,
+  membership_grade text check (membership_grade in ('일반', 'VIP', '패밀리', '골드')),
+  manager text,
+  assigned_trainer_id text,
+  membership_ticket text,
+  total_sessions integer not null default 0,
+  remaining_sessions integer not null default 0,
+  address text,
+  complex_code text,
+  memo text,
+  lead_source text check (lead_source in ('지인소개', '워크인', '온라인', '기타')),
+  status text not null default 'active'
+    check (status in ('active', 'dormant', 'expired', 'new', 'refunded')),
+  family_group_id text,
+  family_role text check (family_role in ('primary', 'member')),
+  family_relation text check (family_relation in ('본인', '배우자', '자녀', '부모', '형제자매', '기타')),
+  family_group_name text,
+  last_visit_date date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint members_trainer_fk
+    foreign key (center_id, assigned_trainer_id)
+    references public.staff (center_id, id)
+    on delete set null (assigned_trainer_id)
+);
+
+comment on table public.members is '회원 마스터 (앱 Member 타입 1:1)';
+comment on column public.members.remaining_sessions is
+  '잔여 수업 캐시. 실제 차감 원장은 attendance_sessions + contracts 이며, 이 값은 화면 표시용 캐시다.';
+comment on column public.members.assigned_trainer_id is
+  '담당 트레이너. trainer 역할의 RLS 가 "본인 담당 회원"을 이 컬럼으로 판단한다.';
+
+create table if not exists public.payer_aliases (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text,
+  payer_name text not null,
+  relation text check (relation in ('본인', '배우자', '부모', '자녀', '법인', '기타')),
+  memo text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint payer_aliases_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id)
+);
+
+comment on table public.payer_aliases is '결제자 별칭 — 회원명과 카드/원장 결제자명이 다른 경우(가족·법인 대리결제)';
+
+create table if not exists public.family_groups (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  name text not null,
+  primary_member_id text,
+  primary_member_name text,
+  member_ids text[] not null default '{}',
+  shared_contract_id text,
+  total_sessions integer not null default 0,
+  remaining_sessions integer not null default 0,
+  created_at timestamptz not null default now(),
+  memo text,
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint family_groups_primary_member_fk
+    foreign key (center_id, primary_member_id)
+    references public.members (center_id, id)
+    on delete set null (primary_member_id)
+);
+
+comment on table public.family_groups is '가족 그룹 — 공유 수강권(shared_contract_id)과 가족 구성원 목록(member_ids)';
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint where conname = 'members_family_group_fk'
+  ) then
+    alter table public.members
+      add constraint members_family_group_fk
+      foreign key (center_id, family_group_id)
+      references public.family_groups (center_id, id)
+      on delete set null (family_group_id);
+  end if;
+end $$;
+
+-- -----------------------------------------------------------------------------
+-- 3. 계약 · 결제 원장 · 출결
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.contracts (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text,
+  member_name text,
+  trainer_id text,
+  trainer_name text,
+  product_code text,
+  product_name text,
+  contract_date date,
+  start_date date,
+  expire_date date,
+  total_sessions integer not null default 0,
+  remaining_sessions integer not null default 0,
+  -- 환불 시점에 실제로 소모된 회차 (앱 Contract.consumedSessions). 환불 계약만 값이 있다.
+  -- 003 에서 기존 프로젝트에도 추가한다(add column if not exists).
+  consumed_sessions integer,
+  unit_price bigint not null default 0,
+  total_amount bigint not null default 0,
+  paid_amount bigint,
+  is_renewal boolean not null default false,
+  status text not null default 'active'
+    check (status in ('active', 'completed', 'refunded', 'expired')),
+  is_family_shared boolean not null default false,
+  family_group_id text,
+  memo text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint contracts_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete cascade,
+  constraint contracts_trainer_fk
+    foreign key (center_id, trainer_id)
+    references public.staff (center_id, id)
+    on delete set null (trainer_id),
+  constraint contracts_family_group_fk
+    foreign key (center_id, family_group_id)
+    references public.family_groups (center_id, id)
+    on delete set null (family_group_id)
+);
+
+comment on table public.contracts is '계약(이용권). 잔여 세션·미수금·재등록률의 원천 (앱 Contract 타입 1:1)';
+comment on column public.contracts.remaining_sessions is
+  '잔여 세션. 선진행(수업 초과)이면 음수(-N)로 내려간다 — CHECK 로 0 이상을 강제하지 않는다.';
+comment on column public.contracts.paid_amount is
+  '납부 누계(원). NULL = CRM 이관·기존 계약으로 보고 전액 납부 간주(미수금 0). 0 = 전액 미수. 이 구분을 절대 잃지 않는다.';
+comment on column public.contracts.member_name is '표시용 이름 스냅샷 (회원 이름이 바뀌어도 계약서 표기 유지)';
+
+create table if not exists public.payments (
+  id bigint not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  payment_date date not null,
+  account text,
+  member_name text,
+  member_id text,
+  contract_id text,
+  total_amount bigint not null default 0,
+  supply_amount bigint not null default 0,
+  vat_amount bigint not null default 0,
+  payment_method text check (payment_method in ('신용카드', '현금영수증', '계좌이체', '기타')),
+  staff_name text,
+  trainer_id text,
+  payer_name text,
+  sale_type text check (sale_type in ('new', 'renewal', 'refund', 'partial', 'balance')),
+  ticket_info text,
+  notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint payments_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id),
+  constraint payments_contract_fk
+    foreign key (center_id, contract_id)
+    references public.contracts (center_id, id)
+    on delete set null (contract_id)
+);
+
+comment on table public.payments is '결제 원장 (앱 PaymentRecord 타입 1:1). 환불은 삭제가 아니라 sale_type=refund 음수 행.';
+comment on column public.payments.id is
+  '앱이 쓰는 숫자 원장 번호. (center_id, id) 복합 PK 라 센터끼리 겹쳐도 된다. 2단계 신규 번호는 센터별 max(id)+1.';
+comment on column public.payments.sale_type is
+  'new 신규 / renewal 재등록 / refund 환불(음수) / partial 분할결제 / balance 미수금 잔금';
+
+create table if not exists public.attendance_sessions (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text,
+  member_name text,
+  contract_id text,
+  family_group_id text,
+  is_shared_session boolean not null default false,
+  staff_id text,
+  staff_name text,
+  session_date date not null,
+  session_time text,
+  count integer not null default 1,
+  check_in_id text,
+  deduct_count integer not null default 1,
+  payroll_count integer not null default 1,
+  status text not null default 'attended' check (status in ('attended', 'cancelled', 'no_show')),
+  attendance_code text check (attendance_code in ('attended', 'no_show', 'late_cancel', 'excused')),
+  remaining_before integer,
+  remaining_after integer,
+  workout_log text,
+  calendar_event_id text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint attendance_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete cascade,
+  constraint attendance_contract_fk
+    foreign key (center_id, contract_id)
+    references public.contracts (center_id, id)
+    on delete set null (contract_id),
+  constraint attendance_staff_fk
+    foreign key (center_id, staff_id)
+    references public.staff (center_id, id)
+    on delete set null (staff_id),
+  constraint attendance_family_group_fk
+    foreign key (center_id, family_group_id)
+    references public.family_groups (center_id, id)
+    on delete set null (family_group_id)
+);
+
+comment on table public.attendance_sessions is
+  '출결·수업 원장 (앱 AttendanceSession 타입 1:1). 앱 필드 date/time 은 SQL 예약어·혼동을 피해 session_date/session_time 으로 둔다.';
+comment on column public.attendance_sessions.count is '차감 횟수 (기본 1, 서비스 수업 0) — 하위호환용. 새 코드는 deduct_count 를 읽는다.';
+comment on column public.attendance_sessions.check_in_id is
+  '짝지어진 출석(check_ins.id). 비어 있으면 출석 기록 없이 데스크에서 바로 차감한 수업 기록이다.';
+comment on column public.attendance_sessions.deduct_count is
+  '회원권에서 실제로 차감한 횟수 (앱 deductCount). 0 이면 서비스·보강 — 회원 잔여·계약 잔여·가족 풀이 변하지 않는다.';
+comment on column public.attendance_sessions.payroll_count is
+  '강사 급여로 인정하는 횟수 (앱 payrollCount). 0 이면 급여 제외 — 노쇼 확인 전·서비스 세션.';
+
+-- -----------------------------------------------------------------------------
+-- 3-1. 출석(체크인) — "회원이 왔다"는 사실만 남기는 기록
+--      · 수업 차감(attendance_sessions.deduct_count)·강사 급여(payroll_count)와 분리한다.
+--      · 같은 날 이미 출석했으면 새 행을 만들지 않는다(앱이 중복을 막고, 아래 unique 로도 확인).
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.check_ins (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text,
+  member_name text,
+  check_in_date date not null,
+  check_in_time text,
+  source text not null default 'kiosk' check (source in ('kiosk', 'desk')),
+  staff_id text,
+  staff_name text,
+  note text,
+  resolution text not null default 'pending'
+    check (resolution in ('pending', 'deducted', 'service_session', 'self_workout')),
+  resolved_at timestamptz,
+  -- 출석 시점의 회원권 경고 (정상이면 null). 정확한 사유는 데스크 화면에서만 보여 준다.
+  membership_warning text
+    check (membership_warning in ('expired', 'no_sessions', 'expiring')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint check_ins_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id),
+  constraint check_ins_staff_fk
+    foreign key (center_id, staff_id)
+    references public.staff (center_id, id)
+    on delete set null (staff_id),
+  constraint check_ins_member_day_unique unique (center_id, member_id, check_in_date)
+);
+
+comment on table public.check_ins is
+  '출석(체크인) 원장 (앱 CheckIn 타입 1:1). 키오스크·데스크가 출석만 기록하고, 차감·급여는 attendance_sessions 가 따로 정한다.';
+comment on column public.check_ins.resolution is
+  'pending 확인 전(오늘 정리 패널에서 차감/서비스/자율 운동 선택) / deducted 수업 기록과 짝지어 차감 / service_session 서비스·보강(차감 0·급여 인정) / self_workout 자율 운동(차감 0·급여 0).';
+
+-- -----------------------------------------------------------------------------
+-- 4. 급여 — 정산 전표(회원별 결산 jsonb) + 구형 요약 스냅샷
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.payroll_statements (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  period text not null check (period ~ '^[0-9]{4}-[0-9]{2}$'),
+  staff_id text,
+  staff_name text,
+  staff_role text,
+  employment_type text,
+  tax_type text,
+  settlement_method text
+    check (settlement_method in ('commission', 'tiered', 'base', 'perclass', 'percentage_share', 'fixed_rate')),
+  session_commission_rate numeric(6, 3),
+  tier_mode text check (tier_mode in ('bracket', 'progressive')),
+  tiers jsonb not null default '[]'::jsonb,
+  base_threshold bigint,
+  per_class_payout bigint,
+  base_salary bigint not null default 0,
+  default_session_rate bigint not null default 0,
+  sales_incentive_rate numeric(6, 3) not null default 0,
+  total_sales_revenue bigint not null default 0,
+  sales_incentive_amount bigint not null default 0,
+  extra_bonus bigint not null default 0,
+  extra_bonus_reason text,
+  tax_rate numeric(6, 3) not null default 0,
+  tax_amount bigint not null default 0,
+  extra_deduction bigint not null default 0,
+  extra_deduction_reason text,
+  custom_deductions jsonb not null default '[]'::jsonb,
+  insurance_breakdown jsonb,
+  insurance_base_amount bigint,
+  total_sessions_count integer not null default 0,
+  total_class_sales_revenue bigint,
+  total_session_earnings bigint not null default 0,
+  gross_salary bigint not null default 0,
+  total_deductions bigint not null default 0,
+  net_salary bigint not null default 0,
+  items jsonb not null default '[]'::jsonb,
+  status text not null default 'draft' check (status in ('draft', 'confirmed', 'paid')),
+  confirmed_at timestamptz,
+  paid_at timestamptz,
+  last_email_sent_at timestamptz,
+  last_email_sent_to text,
+  fifo_synced_manual_sessions jsonb not null default '{}'::jsonb,
+  memo text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint payroll_staff_fk
+    foreign key (center_id, staff_id)
+    references public.staff (center_id, id)
+    on delete set null (staff_id),
+  constraint payroll_period_unique unique (center_id, staff_id, period)
+);
+
+comment on table public.payroll_statements is
+  '강사별 월간 급여 정산 전표 (앱 TrainerPayrollSheet 타입 1:1). status draft→confirmed→paid 로만 진행.';
+comment on column public.payroll_statements.items is
+  '회원별 월간 결산 행 배열 (앱 PayrollMemberItem[]). 전표 1건의 부분 구조라 jsonb — 화면·계산이 전표 단위로만 읽고 쓴다.';
+comment on column public.payroll_statements.tiers is '누진 구간 규칙 (앱 TierRule[])';
+comment on column public.payroll_statements.custom_deductions is '사용자 정의 공제 항목 (앱 CustomDeductionItem[])';
+comment on column public.payroll_statements.insurance_breakdown is '4대보험 4종 세부 공제액 (앱 InsuranceBreakdown)';
+comment on column public.payroll_statements.fifo_synced_manual_sessions is
+  '출결 미기록 수기 확정분의 FIFO 차감 완료 기록 (이중 차감 방지). 키 형식 유지 필수.';
+comment on column public.payroll_statements.status is
+  'draft 작성중 / confirmed 확정 / paid 지급완료. trainer 역할은 draft 를 조회할 수 없다(002 RLS).';
+
+create table if not exists public.payroll_snapshots (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  trainer_id text,
+  trainer_name text,
+  period text not null check (period ~ '^[0-9]{4}-[0-9]{2}$'),
+  session_count integer not null default 0,
+  session_revenue bigint not null default 0,
+  applied_rate numeric(6, 3) not null default 0,
+  incentive bigint not null default 0,
+  base_salary bigint not null default 0,
+  gross_pay bigint not null default 0,
+  deduction bigint not null default 0,
+  net_pay bigint not null default 0,
+  locked_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint payroll_snapshots_staff_fk
+    foreign key (center_id, trainer_id)
+    references public.staff (center_id, id)
+    on delete set null (trainer_id)
+);
+
+comment on table public.payroll_snapshots is
+  '구형 급여 요약 스냅샷 (앱 PayrollSnapshot 타입). 현재 화면은 payroll_statements 를 쓰지만 이관 시 손실 없이 보존한다.';
+
+-- -----------------------------------------------------------------------------
+-- 5. 사물함 · 요금제
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.locker_plans (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  name text not null,
+  months integer not null default 1,
+  days integer not null default 30,
+  price bigint not null default 0,
+  deposit bigint not null default 0,
+  description text,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id)
+);
+
+comment on table public.locker_plans is '사물함 요금제 (앱 LockerPlan 타입 1:1)';
+
+create table if not exists public.lockers (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  locker_number integer not null,
+  zone text not null,
+  grid_row integer,
+  grid_col integer,
+  status text not null default 'available'
+    check (status in ('available', 'occupied', 'expiring', 'expired', 'maintenance')),
+  member_id text,
+  member_name text,
+  member_phone text,
+  plan_id text,
+  plan_name text,
+  start_date date,
+  expire_date date,
+  is_unlimited boolean not null default false,
+  price bigint,
+  deposit bigint,
+  payment_method text check (payment_method in ('신용카드', '현금영수증', '계좌이체', '기타')),
+  payment_record_id bigint,
+  lock_password text,
+  assigned_staff_id text,
+  assigned_staff_name text,
+  notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint lockers_zone_number_unique unique (center_id, zone, locker_number),
+  constraint lockers_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id),
+  constraint lockers_plan_fk
+    foreign key (center_id, plan_id)
+    references public.locker_plans (center_id, id)
+    on delete set null (plan_id),
+  constraint lockers_staff_fk
+    foreign key (center_id, assigned_staff_id)
+    references public.staff (center_id, id)
+    on delete set null (assigned_staff_id)
+);
+
+comment on table public.lockers is
+  '사물함 (앱 Locker 타입 1:1). 앱 필드 row/col 은 SQL 예약어라 grid_row/grid_col 로 둔다.';
+comment on column public.lockers.expire_date is 'VIP·무기한 배정(is_unlimited)은 만료일이 비어 있을 수 있다.';
+comment on column public.lockers.lock_password is '도어락/자물쇠 번호 — 2단계에서는 관리자만 조회(002 RLS)';
+
+-- -----------------------------------------------------------------------------
+-- 6. 예상 매출 · 월 목표 · 인센티브 구간
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.sales_forecasts (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  target_month text not null check (target_month ~ '^[0-9]{4}-[0-9]{2}$'),
+  staff_id text,
+  staff_name text,
+  member_id text,
+  member_name text,
+  type text not null check (type in ('renewal', 'new', 'upsell')),
+  product_name text,
+  expected_amount bigint not null default 0,
+  expected_sessions integer,
+  probability integer not null default 0 check (probability between 0 and 100),
+  expected_date text,
+  status text not null default 'planned'
+    check (status in ('planned', 'signed', 'deferred', 'dropped')),
+  trainer_incentive_rate numeric(6, 3),
+  expected_incentive bigint,
+  notes text,
+  remaining_sessions_snapshot integer,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint sales_forecasts_staff_fk
+    foreign key (center_id, staff_id)
+    references public.staff (center_id, id)
+    on delete set null (staff_id),
+  constraint sales_forecasts_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id)
+);
+
+comment on table public.sales_forecasts is '다음달 예상 매출 (앱 SalesForecastItem 타입 1:1)';
+comment on column public.sales_forecasts.expected_date is
+  '앱이 "2026-12-05" 같은 날짜 문자열 또는 설명("12월 2주차")을 함께 담는다 — date 가 아닌 text.';
+comment on column public.sales_forecasts.type is 'renewal 재등록 / new 신규유치 / upsell 추가등록';
+
+create table if not exists public.monthly_sales_targets (
+  center_id uuid not null references public.centers (id) on delete cascade,
+  target_month text not null check (target_month ~ '^[0-9]{4}-[0-9]{2}$'),
+  target_amount bigint not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, target_month)
+);
+
+comment on table public.monthly_sales_targets is '센터 전체 월 매출 목표 (앱 MonthlySalesTarget — 월이 키)';
+
+create table if not exists public.incentive_tiers (
+  center_id uuid not null references public.centers (id) on delete cascade,
+  scheme_id text not null,
+  tier_order integer not null,
+  min_amount bigint not null default 0,
+  max_amount bigint,
+  rate numeric(6, 3) not null default 0,
+  effective_from date not null default current_date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, scheme_id, tier_order, effective_from)
+);
+
+comment on table public.incentive_tiers is
+  '인센티브 구간 체계 (앱 IncentiveTier). effective_from 으로 과거 정산 소급을 막는다 — 과거 행을 고치지 않고 새 구간을 추가한다.';
+
+-- -----------------------------------------------------------------------------
+-- 7. 인바디 · 케어 상담 · 회원 상태 캐시
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.inbody_records (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  dedupe_key text not null,
+  member_id text,
+  member_name text not null,
+  member_phone text,
+  inbody_member_no text,
+  measured_at timestamptz not null,
+  birth_date date,
+  gender text check (gender in ('남자', '여자', '기타')),
+  age integer,
+  height numeric(5, 1),
+  weight numeric(5, 1),
+  skeletal_muscle_mass numeric(5, 1),
+  body_fat_mass numeric(5, 1),
+  body_fat_percent numeric(5, 1),
+  bmi numeric(5, 1),
+  ecw_ratio numeric(5, 3),
+  bmr integer,
+  visceral_fat_level integer,
+  inbody_score integer,
+  target_weight numeric(5, 1),
+  weight_control numeric(5, 1),
+  fat_control numeric(5, 1),
+  muscle_control numeric(5, 1),
+  match_method text check (match_method in ('phone', 'name', 'manual', 'none')),
+  unmatched_reason text check (unmatched_reason in ('no_member', 'ambiguous_name', 'no_identity')),
+  result_image_path text,
+  source_file_name text,
+  source_type text check (source_type in ('lb120-csv', 'lb120-xlsx', 'manual-csv', 'manual-xlsx')),
+  raw_payload jsonb,
+  imported_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint inbody_dedupe_unique unique (center_id, dedupe_key),
+  constraint inbody_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id)
+);
+
+comment on table public.inbody_records is
+  '인바디(LookinBody120) 측정 1건 (앱 InBodyRecord 타입 1:1). 결과지 이미지는 Google Drive 에 계속 둔다(파일은 DB 로 옮기지 않는다).';
+comment on column public.inbody_records.dedupe_key is
+  '중복 판별 원본 키 "{회원번호|휴대폰|성명}__{YYYYMMDDHHmmss}". 같은 측정을 두 번 넣지 않는다.';
+comment on column public.inbody_records.raw_payload is
+  'LB120 원본 166개 항목 (지금 앱은 핵심 지표만 쓰지만 원본은 버리지 않는다)';
+comment on column public.inbody_records.result_image_path is
+  '결과지 이미지 경로 — Supabase Storage 가 아니라 기기/드라이브 경로(무료 티어 1GB 보호)';
+
+create table if not exists public.care_consultations (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text,
+  member_name text,
+  consultation_date date not null,
+  channel text check (channel in ('전화', '카톡', '문자', '대면')),
+  outcome text check (outcome in ('재등록 예정', '고민 중', '보류', '연락 두절', '완료')),
+  memo text,
+  next_contact_date date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint care_consultations_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete cascade
+);
+
+comment on table public.care_consultations is
+  '회원 케어 상담 이력 (앱 CareConsultationRecord 1:1). 앱 필드 date 는 consultation_date 로 둔다.';
+comment on column public.care_consultations.next_contact_date is
+  '다음 연락 예정일 — 이 날짜가 도래한 회원을 케어 화면에서 바로 확인한다.';
+
+create table if not exists public.member_states (
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text not null,
+  active_contract_id text,
+  remaining_sessions integer not null default 0,
+  remaining_value bigint not null default 0,
+  last_session_date date,
+  days_since_last integer,
+  sessions_last_30d integer,
+  avg_weekly_sessions numeric(5, 2),
+  no_show_rate_90d numeric(5, 2),
+  ltv_to_date bigint default 0,
+  contract_count integer default 0,
+  churn_risk_score integer check (churn_risk_score between 0 and 100),
+  churn_risk_level text check (churn_risk_level in ('safe', 'caution', 'danger')),
+  churn_risk_factors text[] not null default '{}',
+  expected_expire_date date,
+  computed_at timestamptz,
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, member_id),
+  constraint member_states_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete cascade
+);
+
+comment on table public.member_states is
+  '파생 캐시 (앱 MemberState). 원본 계약·출결에서 언제든 다시 계산할 수 있다 — 이관 후 재계산으로 채우고, 값이 없어도 화면은 계산값을 쓴다.';
+
+-- -----------------------------------------------------------------------------
+-- 8. 센터 설정 — 백업의 설정 3영역(인바디 설정·소진임박 자동감지·급여 열람 잠금)
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.center_settings (
+  center_id uuid primary key references public.centers (id) on delete cascade,
+  inbody_settings jsonb not null default '{}'::jsonb,
+  auto_detect_expiring_members boolean not null default true,
+  payroll_privacy jsonb not null default '{}'::jsonb,
+  locker_grid jsonb not null default '[]'::jsonb,
+  ticket_presets jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1
+);
+
+comment on table public.center_settings is
+  '센터 공통 설정 1행. 백업의 inbodySettings / autoDetectExpiringMembers / payrollPrivacy 가 이 행의 컬럼으로 들어간다.';
+comment on column public.center_settings.payroll_privacy is
+  '급여 열람 잠금(관리자 PIN 해시·salt·자동 잠금 옵션). trainer 역할에는 이 컬럼을 노출하지 않는다(002 RLS: 테이블 자체를 admin 전용).';
+comment on column public.center_settings.locker_grid is '사물함 구역 배치 (앱 LockerGridConfig[])';
+comment on column public.center_settings.ticket_presets is '이용권 프리셋 (앱 TicketPreset[] — 지금은 기기 localStorage, 2단계에서 센터 공용)';
+
+-- -----------------------------------------------------------------------------
+-- 9. 낙관적 잠금 트리거 부착 (모든 테이블)
+-- -----------------------------------------------------------------------------
+
+do $$
+declare
+  t text;
+  tables text[] := array[
+    'centers', 'staff', 'center_members',
+    'members', 'payer_aliases', 'family_groups',
+    'contracts', 'payments', 'attendance_sessions', 'check_ins',
+    'payroll_statements', 'payroll_snapshots',
+    'locker_plans', 'lockers',
+    'sales_forecasts', 'monthly_sales_targets', 'incentive_tiers',
+    'inbody_records', 'care_consultations', 'member_states',
+    'center_settings'
+  ];
+begin
+  foreach t in array tables loop
+    execute format(
+      'create or replace trigger %I before update on public.%I for each row execute function public.touch_row()',
+      'trg_touch_' || t, t
+    );
+  end loop;
+end $$;
+
+-- -----------------------------------------------------------------------------
+-- 10. 인덱스 — RLS·화면이 실제로 거르는 컬럼
+-- -----------------------------------------------------------------------------
+
+do $$
+declare
+  t text;
+  tables text[] := array[
+    'staff', 'center_members', 'members', 'payer_aliases', 'family_groups',
+    'contracts', 'payments', 'attendance_sessions', 'check_ins', 'payroll_statements',
+    'payroll_snapshots', 'locker_plans', 'lockers', 'sales_forecasts',
+    'inbody_records', 'care_consultations', 'member_states'
+  ];
+begin
+  foreach t in array tables loop
+    execute format('create index if not exists %I on public.%I (center_id)', 'ix_' || t || '_center', t);
+  end loop;
+end $$;
+
+create index if not exists ix_members_trainer on public.members (center_id, assigned_trainer_id);
+create index if not exists ix_members_status on public.members (center_id, status);
+create index if not exists ix_contracts_member on public.contracts (center_id, member_id);
+create index if not exists ix_contracts_trainer on public.contracts (center_id, trainer_id);
+create index if not exists ix_contracts_status on public.contracts (center_id, status);
+create index if not exists ix_payments_contract on public.payments (center_id, contract_id);
+create index if not exists ix_payments_date on public.payments (center_id, payment_date);
+create index if not exists ix_attendance_member on public.attendance_sessions (center_id, member_id);
+create index if not exists ix_attendance_date on public.attendance_sessions (center_id, session_date);
+create index if not exists ix_attendance_staff on public.attendance_sessions (center_id, staff_id);
+create index if not exists ix_check_ins_member on public.check_ins (center_id, member_id, check_in_date);
+create index if not exists ix_check_ins_date on public.check_ins (center_id, check_in_date);
+create index if not exists ix_payroll_staff on public.payroll_statements (center_id, staff_id, period);
+create index if not exists ix_inbody_member on public.inbody_records (center_id, member_id, measured_at);
+create index if not exists ix_care_member on public.care_consultations (center_id, member_id, consultation_date);
+create index if not exists ix_care_next_contact on public.care_consultations (center_id, next_contact_date);
+create index if not exists ix_forecasts_month on public.sales_forecasts (center_id, target_month);
+create index if not exists ix_lockers_member on public.lockers (center_id, member_id);
+
+-- -----------------------------------------------------------------------------
+-- 11. 실시간(realtime) — 직원 화면이 즉시 갱신되어야 하는 테이블
+--     · DELETE 이벤트까지 온전히 받으려면 replica identity full 이 필요하다.
+--     · 이미 publication 에 들어 있으면 건너뛴다(반복 실행 안전).
+-- -----------------------------------------------------------------------------
+
+do $$
+begin
+  if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    create publication supabase_realtime;
+  end if;
+end $$;
+
+do $$
+declare
+  t text;
+  tables text[] := array[
+    'members', 'staff', 'contracts', 'payments', 'attendance_sessions', 'check_ins',
+    'family_groups', 'payer_aliases', 'payroll_statements', 'lockers',
+    'locker_plans', 'sales_forecasts', 'inbody_records', 'care_consultations',
+    'center_members', 'center_settings', 'monthly_sales_targets',
+    'incentive_tiers', 'member_states'
+  ];
+begin
+  foreach t in array tables loop
+    if not exists (
+      select 1 from pg_publication_tables
+      where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+    execute format('alter table public.%I replica identity full', t);
+  end loop;
+end $$;
+</code></pre>
+              </details>
+            </div>
+
+            <div class="sql-card">
+              <div class="sql-head">
+                <div class="sql-num">002</div>
+                <div class="sql-title">
+                  <h4>RLS 권한 정책 <span class="file">supabase/002_rls_policies.sql</span></h4>
+                  <p>“트레이너는 자기 담당 회원과 자기 급여만 본다” 같은 <b>행 단위 권한</b>과, 센터를 찾고 만드는 함수를 만듭니다.</p>
+                </div>
+                <div class="sql-actions">
+                  <label class="chk"><input type="checkbox" data-sql="2"> 실행 완료</label>
+                  <button type="button" class="btn-copy" data-copy="sql-002" data-label="002 SQL">📋 SQL 복사하기</button>
+                </div>
+              </div>
+              <details class="sql-preview">
+                <summary>SQL 펼쳐 보기 <span class="hint">전체 577줄 · 눈으로만 확인할 때</span></summary>
+                <pre><code id="sql-002">-- =============================================================================
+-- Remix Fitness CRM · Supabase RLS(행 단위 보안) 정책
+-- 파일: supabase/002_rls_policies.sql      (001_initial_schema.sql 다음에 실행)
+--
+-- 이 파일이 정하는 것
+--  · 로그인한 직원이 **자기 센터의, 자기 역할이 허용한 행만** 읽고 쓸 수 있게 한다.
+--  · 서버(RLS)가 막으므로, 앱을 고치거나 API 를 직접 불러도 남의 센터·남의 급여는 보이지 않는다.
+--
+-- 역할(center_members.role)
+--  ┌─────────┬───────────────────────────────────────────────────────────────┐
+--  │ owner   │ 센터 대표. 센터 전체 읽기·쓰기 + 구성원 초대/역할 변경         │
+--  │ admin   │ 관리자. owner 와 같은 데이터 권한(구성원 관리 포함)            │
+--  │ trainer │ 트레이너. 본인 담당 회원·본인 수업·본인 급여명세서만 조회      │
+--  └─────────┴───────────────────────────────────────────────────────────────┘
+--
+-- 트레이너(trainer) 권한 요약 — 이 표가 정책의 의도다
+--   · 회원        : assigned_trainer_id = 본인 staff_id 인 회원만 (또는 본인이 계약한 회원)
+--   · 계약        : trainer_id = 본인 또는 본인 담당 회원의 계약
+--   · 출결        : staff_id = 본인 수업을 조회, 본인 수업만 기록(insert/update)
+--   · 급여명세서  : staff_id = 본인 **그리고 status &lt;&gt; 'draft'** (작성중 전표는 관리자만)
+--   · 인바디·케어 : 본인 담당 회원 것만 조회·기록
+--   · 결제        : 본인이 담당한 회원·본인이 판매자로 기록된 건만 조회 (수정은 관리자만)
+--   · 사물함      : 본인이 배정 담당자인 사물함만 조회
+--   · 직원 마스터 : 본인 행만 조회
+--   · 센터 설정   : 접근 불가 (급여 열람 잠금 PIN 해시가 들어 있다)
+--
+-- 실행 성질
+--  · 반복 실행해도 안전하다(drop policy if exists → create policy).
+--  · 함수는 security definer 로 두어 RLS 재귀를 피한다(정책이 자기 테이블을 다시 조회하는 문제).
+--    그래서 FORCE ROW LEVEL SECURITY 는 쓰지 않는다 — 쓰면 helper 함수까지 막힌다.
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. 권한 판정 helper — 정책이 반복해서 쓰는 질문 4가지
+-- -----------------------------------------------------------------------------
+
+create or replace function public.center_role(p_center uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select m.role
+  from public.center_members m
+  where m.center_id = p_center
+    and m.user_id = auth.uid()
+    and m.status = 'active'
+  limit 1;
+$$;
+
+comment on function public.center_role(uuid) is '로그인 사용자의 해당 센터 역할(owner/admin/trainer). 소속이 아니면 null.';
+
+create or replace function public.is_center_member(p_center uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select public.center_role(p_center) is not null;
+$$;
+
+comment on function public.is_center_member(uuid) is '이 센터의 활성 구성원인가';
+
+create or replace function public.is_center_admin(p_center uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select public.center_role(p_center) in ('owner', 'admin');
+$$;
+
+comment on function public.is_center_admin(uuid) is 'owner 또는 admin — 센터 전체 데이터 권한';
+
+create or replace function public.current_staff_id(p_center uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select m.staff_id
+  from public.center_members m
+  where m.center_id = p_center
+    and m.user_id = auth.uid()
+    and m.status = 'active'
+  limit 1;
+$$;
+
+comment on function public.current_staff_id(uuid) is
+  '로그인 사용자와 연결된 직원 마스터 id. trainer 역할의 "본인 담당" 판정 기준.';
+
+create or replace function public.is_my_member(p_center uuid, p_member text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    exists (
+      select 1
+      from public.members m
+      where m.center_id = p_center
+        and m.id = p_member
+        and public.current_staff_id(p_center) is not null
+        and m.assigned_trainer_id = public.current_staff_id(p_center)
+    )
+    or exists (
+      select 1
+      from public.contracts c
+      where c.center_id = p_center
+        and c.member_id = p_member
+        and public.current_staff_id(p_center) is not null
+        and c.trainer_id = public.current_staff_id(p_center)
+    );
+$$;
+
+comment on function public.is_my_member(uuid, text) is
+  '트레이너 본인 담당 회원인가 (담당 배정 또는 본인이 계약한 회원)';
+
+-- -----------------------------------------------------------------------------
+-- 2. 모든 테이블에 RLS 켜기
+--    · 정책 검토가 쉬우도록 표 하나당 한 줄로 적는다(루프 대신 명시).
+-- -----------------------------------------------------------------------------
+
+alter table public.centers             enable row level security;
+alter table public.staff               enable row level security;
+alter table public.center_members      enable row level security;
+alter table public.members             enable row level security;
+alter table public.payer_aliases       enable row level security;
+alter table public.family_groups       enable row level security;
+alter table public.contracts           enable row level security;
+alter table public.payments            enable row level security;
+alter table public.attendance_sessions enable row level security;
+alter table public.check_ins           enable row level security;
+alter table public.payroll_statements  enable row level security;
+alter table public.payroll_snapshots   enable row level security;
+alter table public.locker_plans        enable row level security;
+alter table public.lockers             enable row level security;
+alter table public.sales_forecasts     enable row level security;
+alter table public.monthly_sales_targets enable row level security;
+alter table public.incentive_tiers     enable row level security;
+alter table public.inbody_records      enable row level security;
+alter table public.care_consultations  enable row level security;
+alter table public.member_states       enable row level security;
+alter table public.center_settings     enable row level security;
+
+-- -----------------------------------------------------------------------------
+-- 3. 롤 권한 — anon 은 아무것도 못 본다. authenticated 만, 그것도 RLS 통과분만.
+-- -----------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated;
+
+do $$
+declare
+  t text;
+  tables text[] := array[
+    'centers', 'staff', 'center_members',
+    'members', 'payer_aliases', 'family_groups',
+    'contracts', 'payments', 'attendance_sessions', 'check_ins',
+    'payroll_statements', 'payroll_snapshots',
+    'locker_plans', 'lockers',
+    'sales_forecasts', 'monthly_sales_targets', 'incentive_tiers',
+    'inbody_records', 'care_consultations', 'member_states',
+    'center_settings'
+  ];
+begin
+  foreach t in array tables loop
+    execute format('revoke all on public.%I from anon', t);
+    execute format('grant select, insert, update, delete on public.%I to authenticated', t);
+  end loop;
+end $$;
+
+-- -----------------------------------------------------------------------------
+-- 4. 센터 · 구성원
+-- -----------------------------------------------------------------------------
+
+drop policy if exists centers_select_member on public.centers;
+create policy centers_select_member on public.centers
+  for select to authenticated
+  using (public.is_center_member(id));
+
+drop policy if exists centers_insert_self on public.centers;
+create policy centers_insert_self on public.centers
+  for insert to authenticated
+  with check (owner_user_id = auth.uid());
+
+drop policy if exists centers_update_owner on public.centers;
+create policy centers_update_owner on public.centers
+  for update to authenticated
+  using (public.center_role(id) = 'owner')
+  with check (public.center_role(id) = 'owner');
+
+drop policy if exists center_members_select_member on public.center_members;
+create policy center_members_select_member on public.center_members
+  for select to authenticated
+  using (public.is_center_member(center_id));
+
+drop policy if exists center_members_admin_all on public.center_members;
+create policy center_members_admin_all on public.center_members
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+-- -----------------------------------------------------------------------------
+-- 5. 직원 마스터 — trainer 는 본인 행만
+-- -----------------------------------------------------------------------------
+
+drop policy if exists staff_admin_all on public.staff;
+create policy staff_admin_all on public.staff
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists staff_trainer_self on public.staff;
+create policy staff_trainer_self on public.staff
+  for select to authenticated
+  using (id = public.current_staff_id(center_id));
+
+-- -----------------------------------------------------------------------------
+-- 6. 회원 · 결제자 별칭 · 가족 그룹
+-- -----------------------------------------------------------------------------
+
+drop policy if exists members_admin_all on public.members;
+create policy members_admin_all on public.members
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists members_trainer_select on public.members;
+create policy members_trainer_select on public.members
+  for select to authenticated
+  using (public.is_my_member(center_id, id));
+
+drop policy if exists payer_aliases_admin_all on public.payer_aliases;
+create policy payer_aliases_admin_all on public.payer_aliases
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists payer_aliases_trainer_select on public.payer_aliases;
+create policy payer_aliases_trainer_select on public.payer_aliases
+  for select to authenticated
+  using (member_id is not null and public.is_my_member(center_id, member_id));
+
+drop policy if exists family_groups_admin_all on public.family_groups;
+create policy family_groups_admin_all on public.family_groups
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists family_groups_trainer_select on public.family_groups;
+create policy family_groups_trainer_select on public.family_groups
+  for select to authenticated
+  using (
+    (primary_member_id is not null and public.is_my_member(center_id, primary_member_id))
+    or exists (
+      select 1 from unnest(member_ids) as t(mid)
+      where public.is_my_member(center_id, t.mid)
+    )
+  );
+
+-- -----------------------------------------------------------------------------
+-- 7. 계약 · 결제 · 출결
+-- -----------------------------------------------------------------------------
+
+drop policy if exists contracts_admin_all on public.contracts;
+create policy contracts_admin_all on public.contracts
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists contracts_trainer_select on public.contracts;
+create policy contracts_trainer_select on public.contracts
+  for select to authenticated
+  using (
+    (trainer_id is not null and trainer_id = public.current_staff_id(center_id))
+    or (member_id is not null and public.is_my_member(center_id, member_id))
+  );
+
+drop policy if exists payments_admin_all on public.payments;
+create policy payments_admin_all on public.payments
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists payments_trainer_select on public.payments;
+create policy payments_trainer_select on public.payments
+  for select to authenticated
+  using (
+    (trainer_id is not null and trainer_id = public.current_staff_id(center_id))
+    or (member_id is not null and public.is_my_member(center_id, member_id))
+  );
+
+drop policy if exists attendance_admin_all on public.attendance_sessions;
+create policy attendance_admin_all on public.attendance_sessions
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists attendance_trainer_select on public.attendance_sessions;
+create policy attendance_trainer_select on public.attendance_sessions
+  for select to authenticated
+  using (
+    (staff_id is not null and staff_id = public.current_staff_id(center_id))
+    or (member_id is not null and public.is_my_member(center_id, member_id))
+  );
+
+-- 트레이너는 '본인 수업'만 기록·수정한다(출결 체크).
+drop policy if exists attendance_trainer_insert on public.attendance_sessions;
+create policy attendance_trainer_insert on public.attendance_sessions
+  for insert to authenticated
+  with check (
+    staff_id is not null
+    and staff_id = public.current_staff_id(center_id)
+    and public.is_center_member(center_id)
+  );
+
+drop policy if exists attendance_trainer_update on public.attendance_sessions;
+create policy attendance_trainer_update on public.attendance_sessions
+  for update to authenticated
+  using (staff_id is not null and staff_id = public.current_staff_id(center_id))
+  with check (staff_id is not null and staff_id = public.current_staff_id(center_id));
+
+-- 출석(체크인) — 관리자는 전부, 트레이너는 본인 담당 회원의 출석만 조회한다.
+--  · 키오스크 기록은 데스크(관리자) 권한으로 올리므로 insert 정책은 관리자 전용으로 둔다.
+drop policy if exists check_ins_admin_all on public.check_ins;
+create policy check_ins_admin_all on public.check_ins
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists check_ins_trainer_select on public.check_ins;
+create policy check_ins_trainer_select on public.check_ins
+  for select to authenticated
+  using (member_id is not null and public.is_my_member(center_id, member_id));
+
+-- -----------------------------------------------------------------------------
+-- 8. 급여 — trainer 는 '본인 + 확정 이상'만. 작성중(draft) 전표는 관리자 전용.
+-- -----------------------------------------------------------------------------
+
+drop policy if exists payroll_admin_all on public.payroll_statements;
+create policy payroll_admin_all on public.payroll_statements
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists payroll_trainer_select on public.payroll_statements;
+create policy payroll_trainer_select on public.payroll_statements
+  for select to authenticated
+  using (
+    staff_id is not null
+    and staff_id = public.current_staff_id(center_id)
+    and status in ('confirmed', 'paid')
+  );
+
+drop policy if exists payroll_snapshots_admin_all on public.payroll_snapshots;
+create policy payroll_snapshots_admin_all on public.payroll_snapshots
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists payroll_snapshots_trainer_select on public.payroll_snapshots;
+create policy payroll_snapshots_trainer_select on public.payroll_snapshots
+  for select to authenticated
+  using (trainer_id is not null and trainer_id = public.current_staff_id(center_id));
+
+-- -----------------------------------------------------------------------------
+-- 9. 사물함
+-- -----------------------------------------------------------------------------
+
+drop policy if exists locker_plans_admin_all on public.locker_plans;
+create policy locker_plans_admin_all on public.locker_plans
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists locker_plans_trainer_select on public.locker_plans;
+create policy locker_plans_trainer_select on public.locker_plans
+  for select to authenticated
+  using (public.is_center_member(center_id));
+
+drop policy if exists lockers_admin_all on public.lockers;
+create policy lockers_admin_all on public.lockers
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists lockers_trainer_select on public.lockers;
+create policy lockers_trainer_select on public.lockers
+  for select to authenticated
+  using (assigned_staff_id is not null and assigned_staff_id = public.current_staff_id(center_id));
+
+-- -----------------------------------------------------------------------------
+-- 10. 예상 매출 · 목표 · 인센티브 구간
+--     trainer 는 본인 예상 매출은 직접 입력·수정할 수 있다(상담 후 등록).
+-- -----------------------------------------------------------------------------
+
+drop policy if exists sales_forecasts_admin_all on public.sales_forecasts;
+create policy sales_forecasts_admin_all on public.sales_forecasts
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists sales_forecasts_trainer_select on public.sales_forecasts;
+create policy sales_forecasts_trainer_select on public.sales_forecasts
+  for select to authenticated
+  using (staff_id is not null and staff_id = public.current_staff_id(center_id));
+
+drop policy if exists sales_forecasts_trainer_insert on public.sales_forecasts;
+create policy sales_forecasts_trainer_insert on public.sales_forecasts
+  for insert to authenticated
+  with check (
+    staff_id is not null
+    and staff_id = public.current_staff_id(center_id)
+    and public.is_center_member(center_id)
+  );
+
+drop policy if exists sales_forecasts_trainer_update on public.sales_forecasts;
+create policy sales_forecasts_trainer_update on public.sales_forecasts
+  for update to authenticated
+  using (staff_id is not null and staff_id = public.current_staff_id(center_id))
+  with check (staff_id is not null and staff_id = public.current_staff_id(center_id));
+
+drop policy if exists monthly_sales_targets_admin_all on public.monthly_sales_targets;
+create policy monthly_sales_targets_admin_all on public.monthly_sales_targets
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists monthly_sales_targets_trainer_select on public.monthly_sales_targets;
+create policy monthly_sales_targets_trainer_select on public.monthly_sales_targets
+  for select to authenticated
+  using (public.is_center_member(center_id));
+
+drop policy if exists incentive_tiers_admin_all on public.incentive_tiers;
+create policy incentive_tiers_admin_all on public.incentive_tiers
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists incentive_tiers_trainer_select on public.incentive_tiers;
+create policy incentive_tiers_trainer_select on public.incentive_tiers
+  for select to authenticated
+  using (public.is_center_member(center_id));
+
+-- -----------------------------------------------------------------------------
+-- 11. 인바디 · 케어 상담 · 회원 상태 캐시 — trainer 는 본인 담당 회원 것만
+-- -----------------------------------------------------------------------------
+
+drop policy if exists inbody_admin_all on public.inbody_records;
+create policy inbody_admin_all on public.inbody_records
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists inbody_trainer_select on public.inbody_records;
+create policy inbody_trainer_select on public.inbody_records
+  for select to authenticated
+  using (member_id is not null and public.is_my_member(center_id, member_id));
+
+drop policy if exists inbody_trainer_write on public.inbody_records;
+create policy inbody_trainer_write on public.inbody_records
+  for insert to authenticated
+  with check (member_id is not null and public.is_my_member(center_id, member_id));
+
+drop policy if exists care_admin_all on public.care_consultations;
+create policy care_admin_all on public.care_consultations
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists care_trainer_select on public.care_consultations;
+create policy care_trainer_select on public.care_consultations
+  for select to authenticated
+  using (member_id is not null and public.is_my_member(center_id, member_id));
+
+drop policy if exists care_trainer_write on public.care_consultations;
+create policy care_trainer_write on public.care_consultations
+  for insert to authenticated
+  with check (member_id is not null and public.is_my_member(center_id, member_id));
+
+drop policy if exists care_trainer_update on public.care_consultations;
+create policy care_trainer_update on public.care_consultations
+  for update to authenticated
+  using (member_id is not null and public.is_my_member(center_id, member_id))
+  with check (member_id is not null and public.is_my_member(center_id, member_id));
+
+drop policy if exists member_states_admin_all on public.member_states;
+create policy member_states_admin_all on public.member_states
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists member_states_trainer_select on public.member_states;
+create policy member_states_trainer_select on public.member_states
+  for select to authenticated
+  using (public.is_my_member(center_id, member_id));
+
+-- -----------------------------------------------------------------------------
+-- 12. 센터 설정 — 관리자 전용 (급여 열람 잠금 PIN 해시가 들어 있다)
+-- -----------------------------------------------------------------------------
+
+drop policy if exists center_settings_admin_all on public.center_settings;
+create policy center_settings_admin_all on public.center_settings
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+-- -----------------------------------------------------------------------------
+-- 13. 2단계 앱이 부를 RPC — 센터 생성과 내 센터 목록
+-- -----------------------------------------------------------------------------
+
+create or replace function public.bootstrap_center(p_name text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_center uuid;
+begin
+  if v_user is null then
+    raise exception '로그인이 필요합니다.' using errcode = '28000';
+  end if;
+  if p_name is null or btrim(p_name) = '' then
+    raise exception '센터 이름이 필요합니다.' using errcode = '22023';
+  end if;
+
+  insert into public.centers (name, owner_user_id)
+  values (btrim(p_name), v_user)
+  returning id into v_center;
+
+  insert into public.center_members (center_id, user_id, role, status)
+  values (v_center, v_user, 'owner', 'active');
+
+  insert into public.center_settings (center_id)
+  values (v_center)
+  on conflict (center_id) do nothing;
+
+  return v_center;
+end;
+$$;
+
+comment on function public.bootstrap_center(text) is
+  '첫 로그인 사용자가 자기 센터를 만든다(센터 + owner 구성원 + 기본 설정 1행). 2단계 온보딩에서 호출.';
+
+create or replace function public.my_centers()
+returns table (center_id uuid, name text, role text, staff_id text)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select m.center_id, c.name, m.role, m.staff_id
+  from public.center_members m
+  join public.centers c on c.id = m.center_id
+  where m.user_id = auth.uid()
+    and m.status = 'active'
+  order by c.created_at;
+$$;
+
+comment on function public.my_centers() is
+  '로그인 사용자가 속한 센터·역할 목록 (2단계 로그인 직후 센터 선택 화면용)';
+
+grant execute on function public.bootstrap_center(text) to authenticated;
+grant execute on function public.my_centers() to authenticated;
+grant execute on function public.center_role(uuid) to authenticated;
+grant execute on function public.is_center_member(uuid) to authenticated;
+grant execute on function public.is_center_admin(uuid) to authenticated;
+grant execute on function public.current_staff_id(uuid) to authenticated;
+grant execute on function public.is_my_member(uuid, text) to authenticated;
+</code></pre>
+              </details>
+            </div>
+
+            <div class="sql-card">
+              <div class="sql-head">
+                <div class="sql-num">003</div>
+                <div class="sql-title">
+                  <h4>2단계 동기화 컬럼 <span class="file">supabase/003_stage2_sync_and_columns.sql</span></h4>
+                  <p>동기화에 필요한 컬럼 하나(<code>consumed_sessions</code>)와, “언제 바뀌었는지”를 한 번에 확인하는 함수를 보강합니다.</p>
+                </div>
+                <div class="sql-actions">
+                  <label class="chk"><input type="checkbox" data-sql="3"> 실행 완료</label>
+                  <button type="button" class="btn-copy" data-copy="sql-003" data-label="003 SQL">📋 SQL 복사하기</button>
+                </div>
+              </div>
+              <details class="sql-preview">
+                <summary>SQL 펼쳐 보기 <span class="hint">전체 92줄 · 눈으로만 확인할 때</span></summary>
+                <pre><code id="sql-003">-- =============================================================================
+-- Remix Fitness CRM · Supabase 2단계 보강 (클라우드 트랙 연동)
+-- 파일: supabase/003_stage2_sync_and_columns.sql
+--
+-- 실행 순서: 001 → 002 → **003**  (Supabase 대시보드 SQL Editor 에 붙여 실행)
+--  · 001·002 를 이미 실행한 프로젝트에도 안전하게 다시 실행할 수 있다(idempotent).
+--  · 데이터를 지우는 구문은 없다.
+--
+-- 이 파일이 하는 일
+--  1) 앱 타입에만 있고 001 스키마에 빠져 있던 컬럼을 채운다.
+--     · contracts.consumed_sessions — 환불 시 소모 회차(급여 FIFO·매출 역산의 근거).
+--       이 컬럼이 없으면 클라우드 upsert 가 PGRST204(unknown column)로 거부된다.
+--  2) 2단계 동기화가 쓰는 함수 `center_snapshot_head(center)` 를 만든다.
+--     · 앱의 readRemoteHead() 가 이 함수 하나로 '마지막 수정 시각 + 전체 행 수'를 받는다.
+--       (테이블 14개를 각각 조회하지 않아 폴링 비용이 1회 RPC 로 줄어든다)
+--  3) 앱이 처음 로그인했을 때 쓸 센터를 고를 수 있게 `my_centers()`·`bootstrap_center()`
+--     실행 권한을 다시 확인한다(002 에서 이미 부여 — 재실행 안전).
+--
+-- 보안
+--  · center_snapshot_head 는 `security invoker` 다. 호출자(로그인 사용자)의 RLS 가 그대로
+--    적용되어, 트레이너는 자기가 볼 수 있는 행만 세진다. anon 롤에는 실행 권한을 주지 않는다.
+--  · service_role 키는 앱에 넣지 않는다(RLS 우회 키).
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. 빠진 컬럼 보강 (001 을 이미 실행한 프로젝트용)
+-- -----------------------------------------------------------------------------
+alter table public.contracts
+  add column if not exists consumed_sessions integer;
+
+comment on column public.contracts.consumed_sessions is
+  '환불 시점에 실제로 소모된 회차 (앱 Contract.consumedSessions). remaining_sessions 를 0으로 회수해도 이용 회차를 잃지 않게 한다.';
+
+-- -----------------------------------------------------------------------------
+-- 2. 스냅샷 head — 마지막 수정 시각 + 행 수 + 데이터가 있는 테이블 수
+--    (앱 readRemoteHead: revision = "last_modified#row_count")
+-- -----------------------------------------------------------------------------
+create or replace function public.center_snapshot_head(p_center uuid)
+returns table (last_modified timestamptz, row_count bigint, table_count integer)
+language sql
+stable
+security invoker
+set search_path = public, pg_temp
+as $$
+  with snapshot as (
+    select 'staff'::text as table_name, updated_at from public.staff where center_id = p_center
+    union all
+    select 'members', updated_at from public.members where center_id = p_center
+    union all
+    select 'payer_aliases', updated_at from public.payer_aliases where center_id = p_center
+    union all
+    select 'family_groups', updated_at from public.family_groups where center_id = p_center
+    union all
+    select 'contracts', updated_at from public.contracts where center_id = p_center
+    union all
+    select 'payments', updated_at from public.payments where center_id = p_center
+    union all
+    select 'attendance_sessions', updated_at from public.attendance_sessions where center_id = p_center
+    union all
+    select 'payroll_statements', updated_at from public.payroll_statements where center_id = p_center
+    union all
+    select 'locker_plans', updated_at from public.locker_plans where center_id = p_center
+    union all
+    select 'lockers', updated_at from public.lockers where center_id = p_center
+    union all
+    select 'sales_forecasts', updated_at from public.sales_forecasts where center_id = p_center
+    union all
+    select 'inbody_records', updated_at from public.inbody_records where center_id = p_center
+    union all
+    select 'care_consultations', updated_at from public.care_consultations where center_id = p_center
+    union all
+    select 'center_settings', updated_at from public.center_settings where center_id = p_center
+  )
+  select max(updated_at) as last_modified,
+         count(*)::bigint as row_count,
+         count(distinct table_name)::integer as table_count
+  from snapshot;
+$$;
+
+comment on function public.center_snapshot_head(uuid) is
+  '센터의 클라우드 스냅샷 요약(마지막 수정·행 수). 앱의 readRemoteHead 가 1회 RPC 로 리비전을 만든다.';
+
+-- -----------------------------------------------------------------------------
+-- 3. 실행 권한 (재실행 안전)
+-- -----------------------------------------------------------------------------
+grant execute on function public.center_snapshot_head(uuid) to authenticated;
+revoke all on function public.center_snapshot_head(uuid) from anon;
+
+grant execute on function public.bootstrap_center(text) to authenticated;
+grant execute on function public.my_centers() to authenticated;
+revoke all on function public.bootstrap_center(text) from anon;
+revoke all on function public.my_centers() from anon;
+</code></pre>
+              </details>
+            </div>
+
+            <div class="sql-card">
+              <div class="sql-head">
+                <div class="sql-num">004</div>
+                <div class="sql-title">
+                  <h4>출석·차감 분리 <span class="file">supabase/004_stage3_attendance_separation.sql</span></h4>
+                  <p>출석 원장(<code>check_ins</code>) 표를 만들고, 수업 기록에 <b>차감 횟수·급여 인정 횟수</b>를 나눠 담는 칸을 더합니다.</p>
+                </div>
+                <div class="sql-actions">
+                  <label class="chk"><input type="checkbox" data-sql="4"> 실행 완료</label>
+                  <button type="button" class="btn-copy" data-copy="sql-004" data-label="004 SQL">📋 SQL 복사하기</button>
+                </div>
+              </div>
+              <details class="sql-preview">
+                <summary>SQL 펼쳐 보기 <span class="hint">전체 205줄 · 눈으로만 확인할 때</span></summary>
+                <pre><code id="sql-004">-- =============================================================================
+-- Remix Fitness CRM · 출석·차감 분리 (3단계 보강)
+-- 파일: supabase/004_stage3_attendance_separation.sql
+--
+-- 실행 순서: 001 → 002 → 003 → **004**  (Supabase 대시보드 SQL Editor 에 붙여 실행)
+--  · 이미 001~003 을 실행한 프로젝트에만 필요한 보강분이다. 001 을 새로 실행하는
+--    프로젝트에는 같은 내용이 이미 들어 있어 그대로 다시 실행해도 안전하다(idempotent).
+--  · 데이터를 지우는 구문은 없다. 실제 DB 실행 없이 앱 코드와 함께 리뷰한다.
+--
+-- 이 파일이 하는 일 (출석 · 차감 · 급여 세 축 분리)
+--  1) attendance_sessions 에 축을 나누는 컬럼 3개를 더한다.
+--     · check_in_id   — 짝지어진 출석(check_ins.id)
+--     · deduct_count  — 회원권에서 실제로 차감한 횟수 (0 = 서비스·보강)
+--     · payroll_count — 강사 급여로 인정하는 횟수 (0 = 급여 제외)
+--     기존 행은 기본값(deduct_count 1 / payroll_count 1)으로 채워지고, 앱은 값이 없는
+--     예전 백업도 읽기 기본값으로 해석하므로 급여·차감 수치가 달라지지 않는다.
+--  2) check_ins 테이블 — \"회원이 왔다\"는 사실만 남기는 출석 원장.
+--     · 같은 회원·같은 날짜 중복 금지(unique) — 키오스크가 두 번 찍혀도 1건만 남는다.
+--     · resolution: pending(확인 전) / deducted(수업 기록과 짝지어 차감) /
+--                   service_session(서비스·보강 — 차감 0·급여 인정) / self_workout(자율 운동)
+--  3) RLS·트리거·인덱스·realtime — 001·002 와 같은 규칙을 새 테이블에도 적용한다.
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. 수업 기록에 축 컬럼 추가
+-- -----------------------------------------------------------------------------
+alter table public.attendance_sessions
+  add column if not exists check_in_id text;
+alter table public.attendance_sessions
+  add column if not exists deduct_count integer not null default 1;
+alter table public.attendance_sessions
+  add column if not exists payroll_count integer not null default 1;
+
+comment on column public.attendance_sessions.check_in_id is
+  '짝지어진 출석(check_ins.id). 비어 있으면 출석 기록 없이 데스크에서 바로 차감한 수업 기록이다.';
+comment on column public.attendance_sessions.deduct_count is
+  '회원권에서 실제로 차감한 횟수 (앱 deductCount). 0 이면 서비스·보강 — 잔여·계약·가족 풀이 변하지 않는다.';
+comment on column public.attendance_sessions.payroll_count is
+  '강사 급여로 인정하는 횟수 (앱 payrollCount). 0 이면 급여 제외 — 노쇼 확인 전·서비스 세션.';
+
+-- 노쇼는 자동 차감하지 않는다: 이미 노쇼로 저장된 예전 행 중 차감이 걸린 행은 건드리지 않고
+-- 새 기록만 앱이 deduct_count 0 으로 만든다(운영 데이터 임의 변경 금지).
+
+-- -----------------------------------------------------------------------------
+-- 2. 출석(체크인) 테이블
+-- -----------------------------------------------------------------------------
+create table if not exists public.check_ins (
+  id text not null,
+  center_id uuid not null references public.centers (id) on delete cascade,
+  member_id text,
+  member_name text,
+  check_in_date date not null,
+  check_in_time text,
+  source text not null default 'kiosk' check (source in ('kiosk', 'desk')),
+  staff_id text,
+  staff_name text,
+  note text,
+  resolution text not null default 'pending'
+    check (resolution in ('pending', 'deducted', 'service_session', 'self_workout')),
+  resolved_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  version integer not null default 1,
+  primary key (center_id, id),
+  constraint check_ins_member_fk
+    foreign key (center_id, member_id)
+    references public.members (center_id, id)
+    on delete set null (member_id),
+  constraint check_ins_staff_fk
+    foreign key (center_id, staff_id)
+    references public.staff (center_id, id)
+    on delete set null (staff_id)
+);
+
+-- unique 제약은 이미 있는 프로젝트에서도 안전하게 붙인다(중복이 있으면 먼저 정리해야 한다).
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint where conname = 'check_ins_member_day_unique'
+  ) then
+    alter table public.check_ins
+      add constraint check_ins_member_day_unique unique (center_id, member_id, check_in_date);
+  end if;
+end $$;
+
+comment on table public.check_ins is
+  '출석(체크인) 원장 (앱 CheckIn 타입 1:1). 키오스크·데스크가 출석만 기록하고, 차감·급여는 attendance_sessions 가 따로 정한다.';
+
+-- 이미 004 를 한 번 실행한 프로젝트의 resolution 제약에는 service_session 이 빠져 있다.
+-- 제약만 바꾸고 데이터는 건드리지 않는다(기존 값은 모두 새 목록에 들어 있다).
+do $$
+begin
+  if exists (select 1 from pg_constraint where conname = 'check_ins_resolution_check') then
+    alter table public.check_ins drop constraint check_ins_resolution_check;
+  end if;
+  alter table public.check_ins
+    add constraint check_ins_resolution_check
+    check (resolution in ('pending', 'deducted', 'service_session', 'self_workout'));
+end $$;
+
+comment on column public.check_ins.resolution is
+  'pending 확인 전 / deducted 수업 기록과 짝지어 차감 / service_session 서비스·보강(차감 0·급여 인정) / self_workout 자율 운동(차감 0·급여 0).';
+
+-- -----------------------------------------------------------------------------
+-- 3. 낙관적 잠금 트리거 · 인덱스
+-- -----------------------------------------------------------------------------
+drop trigger if exists trg_touch_check_ins on public.check_ins;
+create trigger trg_touch_check_ins
+  before update on public.check_ins
+  for each row execute function public.touch_row();
+
+create index if not exists ix_check_ins_center on public.check_ins (center_id);
+create index if not exists ix_check_ins_member on public.check_ins (center_id, member_id, check_in_date);
+create index if not exists ix_check_ins_date on public.check_ins (center_id, check_in_date);
+
+-- -----------------------------------------------------------------------------
+-- 4. RLS — 관리자 전부 · 트레이너는 본인 담당 회원 출석만 조회
+-- -----------------------------------------------------------------------------
+alter table public.check_ins enable row level security;
+
+revoke all on public.check_ins from anon;
+grant select, insert, update, delete on public.check_ins to authenticated;
+
+drop policy if exists check_ins_admin_all on public.check_ins;
+create policy check_ins_admin_all on public.check_ins
+  for all to authenticated
+  using (public.is_center_admin(center_id))
+  with check (public.is_center_admin(center_id));
+
+drop policy if exists check_ins_trainer_select on public.check_ins;
+create policy check_ins_trainer_select on public.check_ins
+  for select to authenticated
+  using (member_id is not null and public.is_my_member(center_id, member_id));
+
+-- -----------------------------------------------------------------------------
+-- 5. 실시간(realtime) — 키오스크 출석이 데스크 화면에 바로 보이게
+-- -----------------------------------------------------------------------------
+do $$
+begin
+  if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    create publication supabase_realtime;
+  end if;
+end $$;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'check_ins'
+  ) then
+    alter publication supabase_realtime add table public.check_ins;
+  end if;
+  alter table public.check_ins replica identity full;
+end $$;
+
+-- -----------------------------------------------------------------------------
+-- 6. 스냅샷 head 함수에 새 테이블 반영 (003 의 함수를 같은 규칙으로 교체)
+--    · 앱 readRemoteHead 의 리비전에 출석 변경도 포함되게 한다.
+-- -----------------------------------------------------------------------------
+create or replace function public.center_snapshot_head(p_center uuid)
+returns table (last_modified timestamptz, row_count bigint, table_count integer)
+language sql
+stable
+security invoker
+set search_path = public, pg_temp
+as $$
+  with snapshot as (
+    select 'staff'::text as table_name, updated_at from public.staff where center_id = p_center
+    union all
+    select 'members', updated_at from public.members where center_id = p_center
+    union all
+    select 'payer_aliases', updated_at from public.payer_aliases where center_id = p_center
+    union all
+    select 'family_groups', updated_at from public.family_groups where center_id = p_center
+    union all
+    select 'contracts', updated_at from public.contracts where center_id = p_center
+    union all
+    select 'payments', updated_at from public.payments where center_id = p_center
+    union all
+    select 'attendance_sessions', updated_at from public.attendance_sessions where center_id = p_center
+    union all
+    select 'check_ins', updated_at from public.check_ins where center_id = p_center
+    union all
+    select 'payroll_statements', updated_at from public.payroll_statements where center_id = p_center
+    union all
+    select 'locker_plans', updated_at from public.locker_plans where center_id = p_center
+    union all
+    select 'lockers', updated_at from public.lockers where center_id = p_center
+    union all
+    select 'sales_forecasts', updated_at from public.sales_forecasts where center_id = p_center
+    union all
+    select 'inbody_records', updated_at from public.inbody_records where center_id = p_center
+    union all
+    select 'care_consultations', updated_at from public.care_consultations where center_id = p_center
+    union all
+    select 'center_settings', updated_at from public.center_settings where center_id = p_center
+  )
+  select max(updated_at) as last_modified,
+         count(*)::bigint as row_count,
+         count(distinct table_name)::integer as table_count
+  from snapshot;
+$$;
+
+grant execute on function public.center_snapshot_head(uuid) to authenticated;
+revoke all on function public.center_snapshot_head(uuid) from anon;
+</code></pre>
+              </details>
+            </div>
+
+            <div class="sql-card">
+              <div class="sql-head">
+                <div class="sql-num">005</div>
+                <div class="sql-title">
+                  <h4>회원권 만료 경고 <span class="file">supabase/005_stage4_membership_warning.sql</span></h4>
+                  <p>키오스크가 출석을 찍은 그 시점의 <b>회원권 상태(만료·잔여 없음·만료 임박)</b>를 남기는 칸 하나를 더합니다. 가장 짧습니다.</p>
+                </div>
+                <div class="sql-actions">
+                  <label class="chk"><input type="checkbox" data-sql="5"> 실행 완료</label>
+                  <button type="button" class="btn-copy" data-copy="sql-005" data-label="005 SQL">📋 SQL 복사하기</button>
+                </div>
+              </div>
+              <details class="sql-preview">
+                <summary>SQL 펼쳐 보기 <span class="hint">전체 33줄 · 눈으로만 확인할 때</span></summary>
+                <pre><code id="sql-005">-- =============================================================================
+-- Remix Fitness CRM · 회원권 만료 경고 (4단계 보강)
+-- 파일: supabase/005_stage4_membership_warning.sql
+--
+-- 실행 순서: 001 → 002 → 003 → 004 → **005**  (Supabase 대시보드 SQL Editor 에 붙여 실행)
+--  · 이미 001~004 를 실행한 프로젝트에만 필요한 보강분이다. 001 을 새로 실행하는
+--    프로젝트에는 같은 컬럼이 이미 들어 있어 그대로 다시 실행해도 안전하다(idempotent).
+--  · 데이터를 지우거나 바꾸는 구문은 없다. 컬럼 하나를 더할 뿐이다.
+--
+-- 이 파일이 하는 일
+--  · check_ins 에 membership_warning 컬럼 추가 — 키오스크가 출석을 찍은 그 시점의
+--    회원권 상태(만료 / 잔여 없음 / 만료 임박)를 남겨, 데스크가 [수업 &amp; 출결]에서
+--    정확한 사유(만료일·D+n·잔여 횟수)를 볼 수 있게 한다.
+--    - 값이 없으면(null) 정상 — 예전 기록·구버전 백업은 모두 정상으로 읽는다.
+--    - 키오스크 화면에는 이 값을 그대로 쓰지 않고 "데스크에 확인해 달라"는 문구만 보여 준다.
+-- =============================================================================
+
+alter table public.check_ins
+  add column if not exists membership_warning text;
+
+-- 이미 컬럼이 있는 프로젝트에도 같은 제약을 붙인다(값이 목록 밖이면 저장이 거부된다).
+do $$
+begin
+  if exists (select 1 from pg_constraint where conname = 'check_ins_membership_warning_check') then
+    alter table public.check_ins drop constraint check_ins_membership_warning_check;
+  end if;
+  alter table public.check_ins
+    add constraint check_ins_membership_warning_check
+    check (membership_warning in ('expired', 'no_sessions', 'expiring'));
+end $$;
+
+comment on column public.check_ins.membership_warning is
+  '출석 시점 회원권 경고 (앱 CheckIn.membershipWarning). expired 만료 / no_sessions 잔여 없음(선진행 포함) / expiring 만료 임박(D-7 이내). null 이면 정상.';
+</code></pre>
+              </details>
+            </div>
+
+          </div>
+
+          <p class="small muted">※ 위 SQL은 저장소의 <code>supabase/001~005</code> 파일과 글자 하나까지 같습니다. 저장소를 고치지 않았다면 여기서 복사한 것으로 충분합니다.</p>
+
+          <div class="warn">
+            <span class="ico" aria-hidden="true">⚠</span>
+            <span><b>자주 걸리는 곳</b> — ① Run을 눌렀는데 빨간 글씨가 나오면 <b>붙여넣기가 잘렸는지</b> 확인하세요(맨 위 <code>-- ====</code> 줄부터 맨 아래까지).
+            ② 이미 실행한 파일을 또 실행해도 괜찮습니다. ③ 창을 잘못 닫았으면 <b>SQL Editor</b> 를 다시 열고 그 파일만 다시 하면 됩니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 ================= -->
+  <section id="step3" style="padding-top:0">
+    <div class="wrap">
+      <div class="step">
+        <div class="step-head">
+          <div class="step-badge">3</div>
+          <div class="txt">
+            <div class="kicker">STEP 3 · 약 1분</div>
+            <h3>프로젝트 주소(URL)와 공개 키(anon/publishable) 복사하기</h3>
+            <p>앱에 넣을 값은 <b>딱 두 개</b>입니다. 그중 키 하나는 <b>공개되어도 되는 값</b>입니다 — 무엇이 안전하고 무엇이 위험한지 아래에 적었습니다.</p>
+          </div>
+          <label class="step-done"><input type="checkbox" data-step="3"> 이 단계 완료</label>
+        </div>
+
+        <div class="step-body">
+          <ol class="big">
+            <li><b>Project URL</b> — 프로젝트 화면 위쪽의 <b>Connect</b> 버튼을 누르면 <code>https://내프로젝트.supabase.co</code> 가 나옵니다. 옆의 복사 아이콘을 누르세요.
+              <ul><li><b>Settings → API Keys</b> 화면 위쪽에도 같은 주소가 있습니다.</li></ul>
+            </li>
+            <li><b>공개 키</b> — 왼쪽 아래 <b>Settings(⚙) → API Keys</b> 로 들어갑니다. (예전 안내에 나오는 “Settings → API”는 지금 없습니다.)
+              <ul>
+                <li><b>Publishable key</b> (<code>sb_publishable_…</code>) — 새 프로젝트의 기본 키. <b>이걸 쓰면 됩니다.</b> FitAware가 이 형식을 그대로 받습니다.</li>
+                <li><b>Legacy <code>anon</code> <code>public</code></b> (<code>eyJ…</code>) — 예전 프로젝트라면 이 키도 그대로 쓸 수 있습니다.</li>
+              </ul>
+            </li>
+            <li>두 값을 메모장에 잠깐 붙여 두세요. 다음 단계에서 앱에 넣습니다.</li>
+          </ol>
+
+          <div class="mock" role="img" aria-label="Supabase 대시보드에서 Project URL과 Publishable key를 찾는 위치를 간단히 그린 그림">
+            <div class="mock-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">supabase.com/dashboard/project/abcd…/settings/api-keys</span></div>
+            <div class="mock-body">
+              <div class="mock-side" aria-hidden="true">
+                <div class="mi">Table Editor</div>
+                <div class="mi">SQL Editor</div>
+                <div class="mi">Authentication</div>
+                <div class="mi">Database</div>
+                <div class="mi on">⚙ Settings <span class="b">2</span></div>
+              </div>
+              <div class="mock-main">
+                <div class="mock-tabs" aria-hidden="true"><span>General</span><span class="on">API Keys</span><span>Auth</span><span>Storage</span></div>
+                <div class="mock-row"><span class="k">Project URL</span><code>https://abcd.supabase.co</code><span class="b">1</span></div>
+                <div class="mock-row safe"><span class="k">Publishable key</span><code>sb_publishable_••••••</code><span class="b">2</span></div>
+                <div class="mock-row safe"><span class="k">Legacy anon</span><code>eyJhbGciOi…</code><span class="b">2</span></div>
+                <div class="mock-row bad"><span class="k">Secret key</span><code>sb_secret_••••••</code><span class="no">넣지 않음</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="mock-cap">화면 구성만 간단히 그린 그림입니다. 실제 대시보드와 글자 위치는 조금 다를 수 있습니다.</p>
+
+          <div class="danger">
+            <span class="ico" aria-hidden="true">⛔</span>
+            <span><b>Secret key(<code>sb_secret_…</code>) 와 Legacy <code>service_role</code> 키는 절대 넣지 마세요.</b>
+            둘은 권한 심사(RLS)를 통째로 건너뛰는 <b>마스터 키</b>입니다. 앱에 넣으면 직원 급여까지 전부 열립니다.
+            FitAware는 키의 <b>형식만</b> 보고 받아들이므로, 붙여넣기 전에 이름을 꼭 확인하세요.</span>
+          </div>
+
+          <div class="note">
+            <span class="ico" aria-hidden="true">🔎</span>
+            <span><b>왜 URL과 공개 키는 공개되어도 되나요?</b> 이 두 값은 “이 서버에 접속해도 된다”는 안내판일 뿐이고, 실제 데이터는
+            <b>로그인한 사람과 서버의 권한 규칙(STEP 2의 002)</b>이 결정합니다. 반대로 <b>DB 비밀번호·Secret key</b>는 절대 공유하지 마세요.</span>
+          </div>
+
+          <div class="ok">
+            <span class="ico" aria-hidden="true">📌</span>
+            <span>Supabase는 <b>2027년 초에 anon 키를 정리</b>할 예정이라 <b>Publishable key</b>를 권합니다. 지금 둘 다 동작합니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 4 ================= -->
+  <section id="step4" style="padding-top:0">
+    <div class="wrap">
+      <div class="step">
+        <div class="step-head">
+          <div class="step-badge">4</div>
+          <div class="txt">
+            <div class="kicker">STEP 4 · 약 2분</div>
+            <h3>FitAware 앱에서 연결하고, 데이터를 올리기</h3>
+            <p>여기서부터는 앱 안에서만 하면 됩니다. 버튼 이름을 그대로 따라 누르세요.</p>
+          </div>
+          <label class="step-done"><input type="checkbox" data-step="4"> 이 단계 완료</label>
+        </div>
+
+        <div class="step-body">
+          <h4>준비 — 로그인용 계정 하나 만들기 (앱이 아니라 Supabase에서)</h4>
+          <ol class="big">
+            <li>Supabase 왼쪽 메뉴 <b>Authentication → Users</b> → 오른쪽 위 <b>Add user</b> → <b>Create new user</b>.</li>
+            <li>이메일과 비밀번호를 넣고 <b>Auto Confirm User</b> 를 체크합니다.
+              <ul><li>체크하지 않으면 “이메일 확인”을 기다리게 되어 앱에서 로그인이 안 됩니다. 체크하면 바로 로그인됩니다.</li>
+              <li>이 이메일·비밀번호가 <b>앱 로그인 계정</b>입니다. 센터 공용 이메일을 권합니다(예: <code>studio@내도메인</code> 또는 사장님 메일).</li></ul>
+            </li>
+          </ol>
+
+          <h4>앱에서 — 누르는 순서</h4>
+          <p class="small muted" style="margin:-6px 0 10px">왼쪽 번호는 <b>누르는 순서</b>, 동그라미 숫자(①~⑤)는 <b>앱 창 안의 구역 번호</b>입니다.</p>
+          <ol class="big">
+            <li>앱 위쪽 메뉴 <b>설정</b> → <b>센터 환경 및 데이터 설정</b> 을 엽니다. (오른쪽 위 프로필 메뉴의 <b>센터 환경설정</b> 도 같은 화면입니다.)</li>
+            <li><b>센터·운영</b> 탭에서 <b>저장소 트랙 — 데이터를 어디에 둘까요</b> 카드의 <b>[저장소 트랙 설정]</b> 버튼을 누릅니다.</li>
+            <li>열린 창에서 <b>Supabase (실시간 DB · 베타)</b> 카드를 선택합니다.
+              <ul><li>설정이 다 끝나기 전까지는 안전하게 <b>Google Drive로 자동 동작</b>합니다. 빈 화면이 되거나 데이터를 잃지 않습니다.</li></ul>
+            </li>
+            <li><b>① 프로젝트 URL · anon public key</b> 두 칸에 STEP 3에서 복사한 값을 붙여넣고 <b>[이 기기에 저장]</b>.</li>
+            <li><b>② 로그인</b> 에 방금 만든 이메일·비밀번호를 넣고 <b>[로그인]</b>.</li>
+            <li><b>③ 연결 테스트</b> 에서 <b>[연결 테스트]</b> → <b>도달 · 로그인/권한 · 스키마(001~005)</b> 세 칸이 모두 체크되는지 봅니다. 이어서 <b>[스키마 확인]</b> 을 누르면 <b>SQL 진행률 5 / 5</b> 가 됩니다.
+              <ul><li>3/5 처럼 덜 되어 있으면, 버튼 아래 잠금 안내가 <b>“다음: supabase/004_…”</b> 처럼 빠진 파일을 알려 줍니다. STEP 2로 돌아가 그 파일만 실행하세요.</li></ul>
+            </li>
+            <li>같은 ③ 영역에서 <b>[+ 첫 센터 만들기]</b> 를 눌러 센터 이름(예: 에이블 PT)을 넣습니다. 이미 만든 센터가 있으면 <b>[내 센터 목록]</b> 에서 고릅니다.</li>
+            <li><b>④ 데이터 이관 · 복원</b> 에서 <b>[현재 데이터를 Supabase로 이관]</b>.
+              <ul><li>먼저 <b>설정 → 백업·구글 연동 → 지금 백업</b> 으로 백업 JSON 한 부를 남겨 두세요.</li>
+              <li>확인 창이 뜨면 내용을 읽고 계속. 이관은 <b>덮어쓰기만 하고 삭제는 하지 않습니다.</b></li></ul>
+            </li>
+            <li>다른 기기(태블릿·직원 PC)는 <b>같은 URL·키 + 같은 계정으로 로그인 + 센터 선택</b> 후 <b>[클라우드에서 내려받기]</b> 로 시작합니다.</li>
+            <li>(선택) <b>⑤ 자동 동기화 · 충돌 감지</b> 를 켭니다. 켜면 변경이 4초 조용해질 때 올라가고 45초마다 다른 기기 변경을 확인합니다. 양쪽이 모두 바뀌면 <b>덮어쓰지 않고 멈춰</b> 어느 쪽을 남길지 물어봅니다.</li>
+          </ol>
+
+          <div class="mm" role="img" aria-label="앱의 저장소 트랙 설정 창 구성을 간단히 그린 그림">
+            <div class="mm-card">
+              <div class="mm-head">
+                <div class="ic" aria-hidden="true">🗄</div>
+                <div>
+                  <b>저장소 트랙 설정</b>
+                  <span>기본은 Google Drive(무서버). Supabase 는 직원 계정·권한이 필요한 스튜디오용 베타입니다.</span>
+                </div>
+              </div>
+              <div class="mm-body">
+                <div class="mm-tracks" aria-hidden="true">
+                  <div class="mm-track"><b>Google Drive (무서버 기본)</b>IndexedDB 작업본 + 드라이브 JSON 백업</div>
+                  <div class="mm-track on"><b>Supabase (실시간 DB · 베타)</b>Postgres + RLS 로 직원별 계정·권한</div>
+                </div>
+                <div class="mm-badges" aria-hidden="true">
+                  <span class="mm-badge on">✓ 연결 정보</span><span class="mm-badge on">✓ 로그인</span><span class="mm-badge on">✓ 센터</span><span class="mm-badge on">✓ 스키마</span>
+                </div>
+                <div class="mm-sec">
+                  <div class="mm-lab"><span class="n">1</span> 프로젝트 URL · anon public key</div>
+                  <div class="mm-in">https://abcd.supabase.co</div>
+                  <div class="mm-in">anon public key (eyJ… 또는 sb_publishable_…)</div>
+                  <div class="mm-btns"><span class="mm-btn dark">이 기기에 저장</span></div>
+                  <div class="mm-hint">service_role 키는 절대 넣지 마세요</div>
+                </div>
+                <div class="mm-sec">
+                  <div class="mm-lab"><span class="n">2</span> 로그인 (Supabase Authentication 계정)</div>
+                  <div class="mm-btns"><span class="mm-btn">이메일</span><span class="mm-btn">비밀번호</span><span class="mm-btn blue">로그인</span></div>
+                </div>
+                <div class="mm-sec">
+                  <div class="mm-lab"><span class="n">3</span> 연결 테스트 · 센터 선택</div>
+                  <div class="mm-btns"><span class="mm-btn">연결 테스트</span><span class="mm-btn">스키마 확인</span><span class="mm-btn">내 센터 목록</span><span class="mm-btn">+ 첫 센터 만들기</span></div>
+                  <div class="mm-3" style="margin-top:6px" aria-hidden="true"><span>✓ 도달</span><span>✓ 로그인·권한</span><span>✓ 스키마(001~005)</span></div>
+                </div>
+                <div class="mm-sec">
+                  <div class="mm-lab"><span class="n">4</span> 데이터 이관 · 복원</div>
+                  <div class="mm-btns"><span class="mm-btn green">현재 데이터를 Supabase로 이관</span><span class="mm-btn">클라우드에서 내려받기</span></div>
+                </div>
+                <div class="mm-sec">
+                  <div class="mm-lab"><span class="n">5</span> 자동 동기화 · 충돌 감지</div>
+                  <div class="mm-btns"><span class="mm-btn">☑ 켜짐</span><span style="font-size:10.4px;color:#64748b">4초 뒤 업로드 · 45초마다 확인</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mock-cap">앱 화면을 간단히 그린 그림입니다. 실제 화면과 같은 순서·같은 버튼 이름입니다.</p>
+
+          <div class="note">
+            <span class="ico" aria-hidden="true">👥</span>
+            <span><b>직원 계정 분리 — 지금 되는 것과 안 되는 것.</b> 서버 권한 규칙(대표/관리자/트레이너)은 이미 준비되어 있어
+            트레이너 계정은 담당 회원과 본인 급여만 볼 수 있습니다. 다만 <b>앱 안에서 직원을 초대하는 화면은 아직 없습니다.</b>
+            당장은 <b>센터 계정 하나(같은 이메일)로 각자 자기 기기에서 로그인</b>하는 방식이 가장 간단합니다.
+            직원별로 꼭 다른 이메일을 써야 한다면 Supabase <b>Table Editor</b> 의 <code>center_members</code> 표에 행을 하나 더 넣어야 하니, 그때는 도움을 받으세요.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 5 ================= -->
+  <section id="step5" style="padding-top:0">
+    <div class="wrap">
+      <div class="step">
+        <div class="step-head">
+          <div class="step-badge">5</div>
+          <div class="txt">
+            <div class="kicker">STEP 5 · 평소 관리</div>
+            <h3>0원으로 오래 쓰는 법 — 멈췄을 때 되살리기</h3>
+            <p>무료 티어에서 딱 하나 신경 쓸 것이 <b>7일 저활동 일시정지</b>입니다. 정지돼도 데이터는 그대로이고, 버튼 한 번으로 되살아납니다.</p>
+          </div>
+          <label class="step-done"><input type="checkbox" data-step="5"> 이 단계 완료</label>
+        </div>
+
+        <div class="step-body">
+          <div class="kv">
+            <div class="kv-row"><span class="k">정지 조건</span><span class="v"><b>7일 동안 프로젝트에 접근이 없을 때.</b> 앱을 그냥 열어 두기만 해도 대부분의 날은 접근이 생깁니다. 정지 전에 안내 메일이 옵니다.</span></div>
+            <div class="kv-row"><span class="k">정지되면</span><span class="v">클라우드 읽기·쓰기가 멈춥니다. <b>데이터는 삭제되지 않고 보존</b>됩니다. 앱은 기기(로컬) 데이터로 계속 동작합니다.</span></div>
+            <div class="kv-row"><span class="k">되살리기</span><span class="v">supabase.com 대시보드에 들어가면 위쪽에 <b>[Restore project]</b> 버튼이 보입니다. 누르고 1~2분 기다리면 다시 연결됩니다. <b>정지 후 1년 안</b>이면 언제든 복원됩니다.</span></div>
+            <div class="kv-row"><span class="k">데이터 양</span><span class="v">DB <b>500MB</b> 무료. 회원·수업·결제 <b>글자 데이터만</b> 쌓으면 스튜디오 규모로 <b>연 1~4MB</b> 수준이라 수년 써도 여유가 큽니다.</span></div>
+            <div class="kv-row"><span class="k">사진</span><span class="v">파일 Storage는 <b>1GB</b>지만, 영수증·사인지·인바디 결과지는 <b>지금처럼 구글 드라이브</b>에 두고 DB에는 경로만 남깁니다. 그래서 1GB를 쓰지 않습니다.</span></div>
+            <div class="kv-row"><span class="k">그 밖의 한도</span><span class="v">월 활성 사용자 5만 · 트래픽 5GB/월 · Realtime 동시 200 — 직원 몇 명이 매일 쓰는 규모에는 닿지 않습니다.</span></div>
+            <div class="kv-row"><span class="k">정지가 잦다면</span><span class="v">Pro(<b>$25/월</b>)로 올리면 정지가 없습니다. 그 전까지는 <b>Google Drive 백업을 계속 켜 두는 것</b>이 가장 좋은 보험입니다.</span></div>
+          </div>
+
+          <div class="ok">
+            <span class="ico" aria-hidden="true">📷</span>
+            <span><b>사진을 드라이브에 두는 이유</b> — ① 1GB는 사진 몇 천 장이면 찹니다. ② 사인지·영수증 판독(OCR)은 드라이브 흐름을 그대로 씁니다.
+            ③ 클라우드에는 “어느 파일인지”만 남겨 백업·복원이 가볍습니다. 하나도 손해가 없습니다.</span>
+          </div>
+
+          <div class="warn">
+            <span class="ico" aria-hidden="true">↩</span>
+            <span><b>마음에 안 들면 그 자리에서 되돌리면 됩니다.</b> 저장소 트랙 창에서 <b>Google Drive (무서버 기본)</b> 카드를 누르면 즉시 원래대로 돌아갑니다.
+            기기 데이터는 그대로라 잃는 것이 없고, 나중에 다시 켜도 됩니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 인수인계 ================= -->
+  <section id="handover">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">인수인계</span>
+        <h2>다른 사람에게 넘길 때 — 무엇을 주면 되나요?</h2>
+        <p>Supabase를 한 번 세팅해 두면, 이후 쓰는 사람은 <b>Supabase 사이트를 몰라도</b> 됩니다. 앱 화면만 쓰면 되니까요.
+        넘겨줄 것은 아래 여섯 가지입니다.</p>
+      </div>
+      <div class="hand-grid">
+        <div class="hand"><div class="n">01</div><h4>Supabase 계정</h4><p>이메일 + 비밀번호. <b>센터 공용 계정</b>으로 만들어 두면 나중에 담당자가 바뀌어도 그대로 씁니다.</p></div>
+        <div class="hand"><div class="n">02</div><h4>프로젝트 URL</h4><p><code>https://내프로젝트.supabase.co</code>. 앱의 ① 칸에 넣는 값입니다.</p></div>
+        <div class="hand"><div class="n">03</div><h4>공개 키</h4><p><code>sb_publishable_…</code> 또는 <code>anon</code> 키. 앱의 ① 칸 두 번째 값.</p></div>
+        <div class="hand"><div class="n">04</div><h4>앱 로그인 계정</h4><p>Authentication에 만든 이메일·비밀번호. 앱의 ② 로그인에 쓰는 값입니다(02·03과 다릅니다).</p></div>
+        <div class="hand"><div class="n">05</div><h4>이 가이드 + 앱 설치</h4><p>Setup.exe·APK·웹 주소와 이 페이지. SQL은 이미 실행돼 있어 <b>다시 할 필요가 없습니다.</b></p></div>
+        <div class="hand"><div class="n">06</div><h4>드라이브 백업</h4><p>구글 계정과 백업 폴더. 클라우드가 멈춰도 백업은 계속 돕니다.</p></div>
+      </div>
+      <div class="danger" style="margin-top:16px">
+        <span class="ico" aria-hidden="true">🔐</span>
+        <span><b>넘기지 말 것 — DB 비밀번호와 Secret/service_role 키.</b> 앱을 쓰는 데 필요 없고, 넘기면 서버 전체를 열 수 있습니다.
+        공개 키(03)는 “공개되어도 되는 값”이라 메신저로 보내도 되지만, 그때도 <b>Secret 키와 헷갈리지 않게 이름을 함께</b> 적어 주세요.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2>막혔을 때 여기만 보세요</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>돈이 정말 안 드나요?</summary>
+          <div class="a"><p>네. 무료 티어로 충분합니다. 카드 등록도 하지 않습니다. 정지가 잦아 불편하면 그때 Pro($25/월)를 검토하면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>SQL을 잘못 실행하면 데이터가 날아가나요?</summary>
+          <div class="a"><p>아니요. 5개 파일에는 <b>데이터를 지우는 구문이 없습니다.</b> 표·칸을 “없으면 만든다” 방식이라 여러 번 실행해도 결과가 같습니다.
+          이미 있던 데이터는 그대로 남습니다.</p></div>
+        </details>
+        <details>
+          <summary>[연결 테스트]에서 “스키마”가 체크되지 않아요.</summary>
+          <div class="a"><p>STEP 2의 SQL이 일부만 실행된 상태입니다. 버튼 아래 안내가 <b>“003까지 적용됨 · 다음: supabase/004…”</b> 처럼 빠진 파일을 알려 줍니다.
+          그 파일만 SQL Editor에서 실행하고 <b>[스키마 확인]</b> 을 다시 누르면 됩니다. 그 전까지 이관 버튼은 잠겨 있습니다(사고 방지).</p></div>
+        </details>
+        <details>
+          <summary>키를 잃어버렸어요. 새로 만들어야 하나요?</summary>
+          <div class="a"><p>아니요, <b>Settings → API Keys</b> 에 다시 들어가면 같은 값을 복사할 수 있습니다. 앱의 ① 칸에 다시 붙여 넣고 <b>[이 기기에 저장]</b> 만 누르면 됩니다.</p>
+          <p>DB 비밀번호와 API 키는 <b>서로 다른 값</b>입니다. 앱에는 API 키(공개 키)만 넣습니다.</p></div>
+        </details>
+        <details>
+          <summary>7일 뒤에 멈췄다고 메일이 왔어요. 데이터는요?</summary>
+          <div class="a"><p>그대로 있습니다. 대시보드 위쪽 <b>[Restore project]</b> 를 누르고 1~2분 기다린 뒤, 앱에서 <b>[지금 동기화]</b> 를 누르거나 앱을 다시 열면 이어집니다.
+          그동안 앱은 기기 데이터로 계속 동작했기 때문에 입력한 내용도 남아 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>인터넷이 끊기면 기록이 사라지나요?</summary>
+          <div class="a"><p>아니요. 입력은 항상 <b>기기에 먼저</b> 저장됩니다. 연결이 돌아오면 자동으로 올라가고, 그동안 앱 위에 “연결 끊김 · 대기 n건”이 표시됩니다.</p></div>
+        </details>
+        <details>
+          <summary>두 기기에서 동시에 고치면 어떻게 되나요?</summary>
+          <div class="a"><p>자동 동기화를 켠 상태에서 양쪽이 모두 바뀌면, 앱이 <b>덮어쓰지 않고 멈춥니다.</b> 그리고 <b>[클라우드 최신본 불러오기]</b> 또는 <b>[이 기기 내용 올리기]</b> 중 하나를 고르게 합니다.
+          그 전까지 어느 쪽 데이터도 지워지지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>직원마다 계정을 따로 주고 싶어요.</summary>
+          <div class="a"><p>서버 권한은 준비되어 있지만(대표/관리자/트레이너), <b>앱 안에서 직원을 추가하는 화면은 아직 없습니다.</b>
+          지금은 같은 센터 계정으로 각자 기기에서 로그인하는 방식을 권합니다. 꼭 나눠야 한다면 Supabase의 <code>center_members</code> 표에 직원 계정을 등록해야 하니 개발 담당자에게 요청하세요.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
+      </span>
+      FitAware <span style="color:#64748b; font-weight:500">v1.0.63 · Supabase 설정 가이드</span>
+    </div>
+    <div class="links">
+      <a href="intro.html">소개 페이지</a>
+      <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
+      <a href="https://github.com/fitkts" target="_blank" rel="noopener">GitHub @fitkts</a>
+      <a href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">웹 버전</a>
+    </div>
+    <p style="flex-basis:100%; margin:2px 0 0; font-size:12px; color:#7b8aa3">
+      © 2026 FitAware · FitAware (Kevin · fitkts) · <a href="mailto:dora2ba@gmail.com">dora2ba@gmail.com</a> · MIT License
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'fitaware_supabase_guide_progress_v1';
+  var steps = [1, 2, 3, 4, 5];
+  var sqlIds = [1, 2, 3, 4, 5];
+
+  var state = { steps: {}, sql: {} };
+
+  function read() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.steps = parsed.steps && typeof parsed.steps === 'object' ? parsed.steps : {};
+        state.sql = parsed.sql && typeof parsed.sql === 'object' ? parsed.sql : {};
+      }
+    } catch (error) {
+      /* 저장소를 쓸 수 없는 환경(일부 file://, 시크릿 창)에서는 체크를 기억하지 않는다 */
+    }
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (error) {
+      /* 위와 같다 — 저장 실패가 화면 동작을 막지 않는다 */
+    }
+  }
+
+  var stepBoxes = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+  var sqlBoxes = Array.prototype.slice.call(document.querySelectorAll('[data-sql]'));
+  var barFill = document.getElementById('bar-fill');
+  var bar = document.getElementById('bar');
+  var ppCount = document.getElementById('pp-count');
+  var topProgress = document.getElementById('top-progress');
+  var step2Main = document.getElementById('step2-main');
+
+  function paint() {
+    var done = 0;
+    stepBoxes.forEach(function (box) {
+      var id = box.getAttribute('data-step');
+      box.checked = Boolean(state.steps[id]);
+      if (box.checked) done += 1;
+    });
+    sqlBoxes.forEach(function (box) {
+      var id = box.getAttribute('data-sql');
+      box.checked = Boolean(state.sql[id]);
+    });
+    var sqlDone = sqlIds.filter(function (id) { return state.sql[String(id)]; }).length;
+
+    var percent = Math.round((done / steps.length) * 100);
+    if (barFill) barFill.style.width = percent + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(done));
+    if (ppCount) ppCount.textContent = done + ' / ' + steps.length + (sqlDone > 0 && sqlDone < 5 ? ' 완료 · SQL ' + sqlDone + '/5' : ' 완료');
+    if (topProgress) topProgress.textContent = done + ' / ' + steps.length;
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-step-link]')).forEach(function (link) {
+      var id = link.getAttribute('data-step-link');
+      link.classList.toggle('done', Boolean(state.steps[id]));
+    });
+  }
+
+  stepBoxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      var id = box.getAttribute('data-step');
+      state.steps[id] = box.checked;
+      /* STEP 2 의 큰 체크는 SQL 5개 체크와 함께 움직인다 */
+      if (id === '2') {
+        sqlIds.forEach(function (n) { state.sql[String(n)] = box.checked; });
+      }
+      save();
+      paint();
+    });
+  });
+
+  sqlBoxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      var id = box.getAttribute('data-sql');
+      state.sql[id] = box.checked;
+      var all = sqlIds.every(function (n) { return state.sql[String(n)]; });
+      state.steps['2'] = all;
+      if (all) state.steps['2'] = true;
+      save();
+      paint();
+    });
+  });
+
+  /* ---------- SQL 복사 ---------- */
+  var live = document.createElement('p');
+  live.className = 'sr';
+  live.setAttribute('role', 'status');
+  live.setAttribute('aria-live', 'polite');
+  document.body.appendChild(live);
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copy(text, onDone, onFail) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onDone, function () {
+        if (fallbackCopy(text)) onDone(); else onFail();
+      });
+      return;
+    }
+    if (fallbackCopy(text)) onDone(); else onFail();
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(function (button) {
+    button.addEventListener('click', function () {
+      var target = document.getElementById(button.getAttribute('data-copy'));
+      var label = button.getAttribute('data-label') || 'SQL';
+      if (!target) return;
+      var original = button.textContent;
+      copy(
+        target.textContent,
+        function () {
+          button.classList.add('done');
+          button.textContent = '✔ 복사됨 — 붙여넣기';
+          live.textContent = label + ' 을(를) 복사했습니다. SQL Editor 에 붙여넣고 Run 을 누르세요.';
+          window.setTimeout(function () {
+            button.classList.remove('done');
+            button.textContent = original;
+          }, 2600);
+        },
+        function () {
+          button.textContent = '복사 안 됨 — 직접 선택';
+          live.textContent = '자동 복사가 막혔습니다. 아래에서 SQL 을 펼쳐 전체 선택(Ctrl+A) 후 복사해 주세요.';
+          var details = button.closest('.sql-card') && button.closest('.sql-card').querySelector('details');
+          if (details) details.open = true;
+          window.setTimeout(function () { button.textContent = original; }, 3200);
+        }
+      );
+    });
+  });
+
+  /* ---------- 초기화 · 인쇄 ---------- */
+  var resetBtn = document.getElementById('reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state = { steps: {}, sql: {} };
+      save();
+      paint();
+      live.textContent = '진행률 체크를 모두 지웠습니다.';
+    });
+  }
+  var printBtn = document.getElementById('print-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  /* SQL 실행 체크가 5개 모두 되면 STEP 2 도 완료로 */
+  read();
+  if (sqlIds.every(function (n) { return state.sql[String(n)]; })) state.steps['2'] = true;
+  paint();
+})();
+</script>
+</body>
+</html>
