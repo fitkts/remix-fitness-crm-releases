@@ -2742,6 +2742,7 @@ comment on column public.check_ins.membership_warning is
             <div class="kv-row"><span class="k">데이터 양</span><span class="v">DB <b>500MB</b> 무료. 회원·수업·결제 <b>글자 데이터만</b> 쌓으면 스튜디오 규모로 <b>연 1~4MB</b> 수준이라 수년 써도 여유가 큽니다.</span></div>
             <div class="kv-row"><span class="k">사진</span><span class="v">파일 Storage는 <b>1GB</b>지만, 영수증·사인지·인바디 결과지는 <b>지금처럼 구글 드라이브</b>에 두고 DB에는 경로만 남깁니다. 그래서 1GB를 쓰지 않습니다.</span></div>
             <div class="kv-row"><span class="k">그 밖의 한도</span><span class="v">월 활성 사용자 5만 · 트래픽 5GB/월 · Realtime 동시 200 — 직원 몇 명이 매일 쓰는 규모에는 닿지 않습니다.</span></div>
+            <div class="kv-row"><span class="k">자동으로 안 멈추게</span><span class="v">저장소에 들어 있는 <b>GitHub Actions 핑</b>(<code>.github/workflows/supabase-keepalive.yml</code>)이 매주 <b>일·수·금 13:00</b> 에 프로젝트 REST 주소를 한 번 두드려 7일 시계를 되돌립니다. GitHub 저장소 <b>Settings → Secrets and variables → Actions</b> 에 <code>SUPABASE_URL</code>·<code>SUPABASE_ANON_KEY</code> 두 개만 등록하면 끝이고, 아직 등록하지 않았으면 <b>아무 것도 하지 않고 조용히 건너뜁니다</b>(빨간 실패 없음).</span></div>
             <div class="kv-row"><span class="k">정지가 잦다면</span><span class="v">Pro(<b>$25/월</b>)로 올리면 정지가 없습니다. 그 전까지는 <b>Google Drive 백업을 계속 켜 두는 것</b>이 가장 좋은 보험입니다.</span></div>
           </div>
 
@@ -2812,6 +2813,12 @@ comment on column public.check_ins.membership_warning is
           <summary>키를 잃어버렸어요. 새로 만들어야 하나요?</summary>
           <div class="a"><p>아니요, <b>Settings → API Keys</b> 에 다시 들어가면 같은 값을 복사할 수 있습니다. 앱의 ① 칸에 다시 붙여 넣고 <b>[이 기기에 저장]</b> 만 누르면 됩니다.</p>
           <p>DB 비밀번호와 API 키는 <b>서로 다른 값</b>입니다. 앱에는 API 키(공개 키)만 넣습니다.</p></div>
+        </details>
+        <details>
+          <summary>7일 정지를 아예 막을 수는 없나요?</summary>
+          <div class="a"><p>저장소에 들어 있는 <b>GitHub Actions 핑</b>을 켜면 됩니다. <code>.github/workflows/supabase-keepalive.yml</code> 이 매주 <b>일·수·금 13:00</b> 에 프로젝트 REST 주소를 한 번 두드려 7일 시계를 되돌립니다(월 12회 · 1회 10초 남짓이라 GitHub 무료 한도 안).</p>
+          <p>설정은 두 단계뿐입니다. GitHub 저장소 <b>Settings → Secrets and variables → Actions → New repository secret</b> 에 <code>SUPABASE_URL</code>, 이어서 <code>SUPABASE_ANON_KEY</code>(공개 키 — <code>sb_publishable_…</code> 또는 예전 <code>anon</code>)를 넣습니다. <b>DB 비밀번호와 service_role 키는 넣지 않습니다.</b> 그다음 Actions 탭 → <b>Supabase Keepalive (Ping)</b> → <b>Run workflow</b> 로 한 번 돌려 초록불을 확인하면 끝입니다.</p>
+          <p>Secrets 를 아직 넣지 않았을 때는 실패하지 않고 안내 한 줄만 남기고 끝납니다. 앱을 매일 쓰는 동안에는 어차피 접근이 생기므로, 이 핑은 <b>연휴·방학처럼 앱을 며칠 안 열 때</b>를 위한 보험입니다.</p></div>
         </details>
         <details>
           <summary>7일 뒤에 멈췄다고 메일이 왔어요. 데이터는요?</summary>
