@@ -453,6 +453,12 @@
         <span>끝까지 하면 <b>직원마다 계정·권한을 나누고, 여러 기기에서 같은 데이터를 동시에</b> 쓸 수 있습니다.
         표 20개와 권한 규칙이 서버(Supabase)에 만들어지고, 영수증·사인지 사진은 지금처럼 <b>구글 드라이브</b>에 그대로 둡니다.</span>
       </div>
+      <div class="ok" style="margin-top:10px">
+        <span class="ico" aria-hidden="true">🚀</span>
+        <span><b>이 가이드가 필요 없는 경우가 더 많습니다.</b> FitAware에는 <b>기본 제공 프로젝트(DB)</b>가 이미 내장되어 있어,
+        앱의 <b>회원가입</b> 탭에서 계정을 만들고 <b>[새 센터 만들기]</b>로 센터를 열면 바로 시작됩니다 — 주소·키 입력도, 이 5단계도 필요 없습니다(0분).
+        이 가이드는 <b>내 Supabase 프로젝트를 따로 만들어 쓰려는 경우</b>(용량·백업을 직접 관리하거나, 이미 쓰는 프로젝트에 붙일 때)에만 따라오세요.</span>
+      </div>
     </div>
   </div>
 
@@ -463,7 +469,8 @@
         <span class="eyebrow">먼저 이것만</span>
         <h2>어떤 모드를 쓸까요?</h2>
         <p>FitAware는 저장 방식이 두 가지입니다. <b>혼자 쓰거나 직원이 한두 명</b>이면 위쪽(Google Drive)으로 충분하고,
-        <b>직원 계정을 나누거나 여러 기기에서 동시에 입력</b>하려면 아래쪽(Supabase)이 필요합니다.</p>
+        <b>직원 계정을 나누거나 여러 기기에서 동시에 입력</b>하려면 아래쪽(Supabase)이 필요합니다.
+        아래쪽도 <b>기본 제공 프로젝트</b>로 앱에서 바로 시작할 수 있으니, <b>내 프로젝트를 따로 만들 때만</b> 이 가이드를 따라오세요.</p>
       </div>
 
       <div class="modes">
@@ -2631,10 +2638,20 @@ comment on column public.check_ins.membership_warning is
         </div>
 
         <div class="step-body">
-          <h4>준비 — 로그인용 계정 하나 만들기 (앱이 아니라 Supabase에서)</h4>
+          <h4>준비 — 로그인할 계정 하나 만들기</h4>
+          <div class="note" style="margin:0 0 12px">
+            <span class="ico" aria-hidden="true">🔑</span>
+            <span><b>기본 제공 프로젝트를 쓸 때는 이 준비가 필요 없습니다.</b> 앱의 <b>회원가입</b> 탭에서 이메일·비밀번호로 가입하면 그 계정이 곧 로그인 계정이고,
+            아래 Supabase 화면을 열 일이 없습니다. 아래는 <b>본인 Supabase 프로젝트를 새로 만든 경우</b>에만 해당합니다.</span>
+          </div>
           <ol class="big">
-            <li>Supabase 왼쪽 메뉴 <b>Authentication → Users</b> → 오른쪽 위 <b>Add user</b> → <b>Create new user</b>.</li>
-            <li>이메일과 비밀번호를 넣고 <b>Auto Confirm User</b> 를 체크합니다.
+            <li>본인 프로젝트라면 계정을 둘 중 하나로 만듭니다.
+              <ul>
+                <li><b>(권장) 앱의 회원가입 탭</b>에서 이메일·비밀번호로 가입 — 바로 로그인되는 계정이 생깁니다.</li>
+                <li>또는 Supabase 왼쪽 메뉴 <b>Authentication → Users</b> → 오른쪽 위 <b>Add user</b> → <b>Create new user</b>.</li>
+              </ul>
+            </li>
+            <li>Supabase에서 직접 만들었다면 <b>Auto Confirm User</b> 를 체크합니다.
               <ul><li>체크하지 않으면 “이메일 확인”을 기다리게 되어 앱에서 로그인이 안 됩니다. 체크하면 바로 로그인됩니다.</li>
               <li>이 이메일·비밀번호가 <b>앱 로그인 계정</b>입니다. 센터 공용 이메일을 권합니다(예: <code>studio@내도메인</code> 또는 사장님 메일).</li></ul>
             </li>
@@ -2692,7 +2709,7 @@ comment on column public.check_ins.membership_warning is
                   <div class="mm-hint">service_role 키는 절대 넣지 마세요</div>
                 </div>
                 <div class="mm-sec">
-                  <div class="mm-lab"><span class="n">2</span> 로그인 (Supabase Authentication 계정)</div>
+                  <div class="mm-lab"><span class="n">2</span> 로그인 (앱에서 만든 계정 · 기본 제공이면 바로)</div>
                   <div class="mm-btns"><span class="mm-btn">이메일</span><span class="mm-btn">비밀번호</span><span class="mm-btn blue">로그인</span></div>
                 </div>
                 <div class="mm-sec">
@@ -2715,9 +2732,9 @@ comment on column public.check_ins.membership_warning is
 
           <div class="note">
             <span class="ico" aria-hidden="true">👥</span>
-            <span><b>직원 계정 분리 — 이제 앱 안에서 초대합니다.</b> 직원이 앱에서 먼저 회원가입·로그인한 뒤
-            <b>직원 관리 → 관리 도구 → 센터 계정 · 직원 초대</b>에서 <b>[내 계정 ID 복사]</b> 값을 대표에게 전달하면,
-            대표가 직원 마스터와 역할(트레이너/관리자)을 골라 등록합니다. 그 순간부터 트레이너 계정은
+            <span><b>직원 계정 분리 — 이제 앱 안에서 초대합니다.</b> 직원이 앱의 <b>회원가입</b> 탭에서 본인 이메일로 가입하고 로그인하면,
+            <b>소속 센터 0곳</b> 화면에 <b>내 계정 ID</b>와 <b>[내 계정 ID 복사]</b>가 나옵니다. 그 값을 대표에게 보내면,
+            대표가 <b>직원 관리 → 관리 도구 → 센터 계정 · 직원 초대</b>에서 <b>직원 마스터</b>와 역할(트레이너/관리자)을 골라 <b>[직원 초대 · 등록]</b>을 누릅니다. 그 순간부터 트레이너 계정은
             담당 회원과 본인 급여만 보입니다. 대표·관리자 역할은 앱의 <b>저장소 트랙 설정</b>에서 센터를 추가·전환할 수 있고,
             한 사람이 두 센터(분점)를 함께 볼 수도 있습니다(센터를 2개 이상 두면 무료 플랜의 용량을 함께 씁니다).</span>
           </div>
@@ -2781,7 +2798,7 @@ comment on column public.check_ins.membership_warning is
         <div class="hand"><div class="n">01</div><h4>Supabase 계정</h4><p>이메일 + 비밀번호. <b>센터 공용 계정</b>으로 만들어 두면 나중에 담당자가 바뀌어도 그대로 씁니다.</p></div>
         <div class="hand"><div class="n">02</div><h4>프로젝트 URL</h4><p><code>https://내프로젝트.supabase.co</code>. 앱의 ① 칸에 넣는 값입니다.</p></div>
         <div class="hand"><div class="n">03</div><h4>공개 키</h4><p><code>sb_publishable_…</code> 또는 <code>anon</code> 키. 앱의 ① 칸 두 번째 값.</p></div>
-        <div class="hand"><div class="n">04</div><h4>앱 로그인 계정</h4><p>Authentication에 만든 이메일·비밀번호. 앱의 ② 로그인에 쓰는 값입니다(02·03과 다릅니다).</p></div>
+        <div class="hand"><div class="n">04</div><h4>앱 로그인 계정</h4><p>앱의 회원가입 탭(또는 Supabase Authentication → Users)에서 만든 이메일·비밀번호. 앱의 ② 로그인에 쓰는 값입니다(02·03과 다릅니다).</p></div>
         <div class="hand"><div class="n">05</div><h4>이 가이드 + 앱 설치</h4><p>Setup.exe·APK·웹 주소와 이 페이지. SQL은 이미 실행돼 있어 <b>다시 할 필요가 없습니다.</b></p></div>
         <div class="hand"><div class="n">06</div><h4>드라이브 백업</h4><p>구글 계정과 백업 폴더. 클라우드가 멈춰도 백업은 계속 돕니다.</p></div>
       </div>
@@ -2802,6 +2819,12 @@ comment on column public.check_ins.membership_warning is
       </div>
       <div class="faq">
         <details open>
+          <summary>이 가이드를 꼭 해야 하나요?</summary>
+          <div class="a"><p>아니요. FitAware에는 <b>기본 제공 프로젝트(DB)</b>가 이미 내장되어 있습니다. 앱의 <b>회원가입</b> 탭에서 계정을 만들고 로그인 직후 <b>[새 센터 만들기]</b>를 누르면 끝입니다(주소·키 입력 없음).
+          이 가이드는 <b>내 Supabase 프로젝트를 따로 만들어</b> 용량·백업을 직접 관리하려거나, 이미 쓰는 프로젝트에 붙일 때만 있으면 됩니다.</p>
+          <p>지금 기본 제공 프로젝트를 쓰고 있는지는 앱의 <b>설정 → 저장소 트랙 설정 → ① 프로젝트 URL · anon public key</b> 칸 아래 안내에서 확인할 수 있습니다.</p></div>
+        </details>
+        <details>
           <summary>돈이 정말 안 드나요?</summary>
           <div class="a"><p>네. 무료 티어로 충분합니다. 카드 등록도 하지 않습니다. 정지가 잦아 불편하면 그때 Pro($25/월)를 검토하면 됩니다.</p></div>
         </details>
@@ -2842,8 +2865,14 @@ comment on column public.check_ins.membership_warning is
         </details>
         <details>
           <summary>직원마다 계정을 따로 주고 싶어요.</summary>
-          <div class="a"><p>서버 권한은 준비되어 있지만(대표/관리자/트레이너), <b>앱 안에서 직원을 추가하는 화면은 아직 없습니다.</b>
-          지금은 같은 센터 계정으로 각자 기기에서 로그인하는 방식을 권합니다. 꼭 나눠야 한다면 Supabase의 <code>center_members</code> 표에 직원 계정을 등록해야 하니 개발 담당자에게 요청하세요.</p></div>
+          <div class="a">
+            <p><b>앱 안에서 그대로 됩니다.</b></p>
+            <p>① 직원이 앱의 <b>회원가입</b> 탭에서 <b>본인 이메일</b>로 계정을 만들고 로그인하면, <b>소속 센터 0곳</b> 화면에 <b>내 계정 ID</b>가 보입니다 — <b>[내 계정 ID 복사]</b>로 복사해 대표에게 보냅니다.<br>
+            ② 대표는 <b>직원 관리 → 관리 도구 → 센터 계정 · 직원 초대</b>에서 <b>직원 마스터</b>와 <b>역할</b>(트레이너 <code>trainer</code> / 관리자 <code>admin</code>)을 고르고, 받은 계정 ID를 붙여 <b>[직원 초대 · 등록]</b>을 누릅니다.<br>
+            ③ 직원이 <b>[센터 목록 새로고침]</b>을 누르거나 다시 로그인하면 그 센터가 생기고, 트레이너는 <b>본인 담당 회원과 본인 급여만</b> 봅니다.</p>
+            <p>대표(owner) 역할은 이 화면에서 바뀌지 않고, 한 사람이 두 센터(분점)에 함께 속할 수도 있습니다.
+            <b>이메일만으로는 등록되지 않습니다</b> — 직원이 먼저 가입해 계정 ID(8-4-4-4-12 형식)를 받아야 합니다.</p>
+          </div>
         </details>
       </div>
     </div>
