@@ -499,7 +499,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.64 · Windows + Android + Web(PWA)
+          v1.0.65 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -510,7 +510,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.64)
+            PC 설치 파일 (v1.0.65)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -680,7 +680,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.64</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.65</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -915,75 +915,62 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.64) -->
+  <!-- WHAT'S NEW (v1.0.65) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.64 · 이번에 먼저 알려 주는 것</span>
-        <h2>이제 설치하고 바로 로그인합니다 — 기본 DB 연결, 여러 센터, 직원 초대</h2>
+        <span class="eyebrow">v1.0.65 · 이번에 먼저 알려 주는 것</span>
+        <h2>앱을 켜면 로그인부터 — 내 센터·권한으로 바로 들어갑니다</h2>
         <p>
-          v1.0.64는 <b>&ldquo;정말 SaaS 같은 느낌&rdquo;</b>을 위해 앱 안에서 끝내야 했던 세 가지를 정리한 릴리즈입니다.
-          앱을 처음 켠 사람이 <b>Supabase 주소·키를 복사해 붙여 넣지 않아도</b> 이메일·비밀번호로 바로 로그인되고,
-          센터는 <b>언제든 새로 만들고 전환</b>할 수 있으며, 직원 계정은 <b>앱 안에서 초대</b>해 직원 마스터와 연결합니다.
+          v1.0.65는 <b>실행 흐름</b>을 바꾼 릴리즈입니다. 그동안은 앱이 먼저 열리고 Supabase 로그인은
+          <b>설정 → 저장소 트랙</b>까지 들어가야 했는데, 이제 실행하면 <b>FitAware 로그인 시작 화면</b>이 뜨고
+          로그인하면 <b>내 소속 센터의 권한으로 바로</b> 들어갑니다.
         </p>
         <p>
-          지난 <b>v1.0.63</b>의 <b>FitAware</b> 브랜드·개발자 정보·라이선스와,
-          <b>인바디 기간 비교 카드</b>·<b>Supabase 5분 설정 가이드</b>·<b>무료 티어 7일 일시정지 방지 크론</b>도 이번 설치본에 함께 들어 있습니다.
-          백업 파일과 데이터 형식은 그대로이고, 새로 실행할 SQL도 없습니다(001~005 그대로).
+          계정 없이 <b>로컬·구글 드라이브</b>로 쓰던 기기는 화면 아래 <b>[로컬·구글 드라이브로 계속하기]</b> 한 번이면
+          예전과 똑같이 이어집니다. 지난 <b>v1.0.64</b>의 기본 DB 연결·다중 센터·직원 초대·인바디 기간 비교도 그대로이고,
+          <b>데이터 형식과 백업 파일은 바뀌지 않습니다</b>(새 SQL 없음, 001~005 그대로).
         </p>
       </div>
 
       <div class="grid-3">
         <article class="card" style="grid-column:1/-1; background:linear-gradient(120deg,#f4f8ff,#ffffff 65%)">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></svg>
           </div>
-          <h3>주소·키를 넣지 않아도 로그인됩니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">기본 DB 연결 내장 · v1.0.64</span></h3>
+          <h3>실행하면 로그인 시작 화면이 뜹니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">FitAware 로그인 시작 화면 · v1.0.65</span></h3>
           <ul class="ticks">
-            <li><strong>설정 → 저장소 트랙 → Supabase</strong> 를 고르면 <strong>[기본 제공 프로젝트]</strong> 안내와 함께 바로 로그인 화면이 뜹니다 — 긴 URL·anon key를 복사할 일이 없습니다</li>
-            <li>연결 정보 우선순위는 <strong>내가 저장한 값 &gt; 빌드 환경변수 &gt; 내장 기본값</strong> — 직접 넣은 프로젝트가 있으면 그대로 쓰고, <strong>[기본값으로]</strong> 로 되돌릴 수 있습니다</li>
-            <li><strong>service_role 키는 어디에도 넣지 않습니다</strong> — 기본값도 공개 publishable 키이고, 데이터 접근은 로그인 세션 + RLS 로만 이뤄집니다</li>
+            <li>데스크톱은 <strong>왼쪽 브랜드 패널 + 오른쪽 로그인 카드</strong>, 휴대폰·태블릿은 <strong>한 칸 카드</strong> — 위쪽 <strong>로그인 / 회원가입</strong> 탭으로 오갑니다</li>
+            <li>브라우저 기본 말풍선 대신 <strong>한국어 검증 문구</strong>로 이메일 형식·비밀번호 확인 불일치를 그 자리에서 알려 줍니다</li>
+            <li>다른 Supabase 프로젝트를 쓰는 경우만 <strong>고급 — 다른 Supabase 프로젝트 연결</strong>을 펼쳐 주소·anon key를 넣으면 됩니다 <span class="small muted">(평소에는 내장 기본 프로젝트)</span></li>
           </ul>
-          <p class="card-note">여러 사람이 기본 프로젝트를 함께 쓰면 무료 티어(DB 500MB)를 나눠 씁니다 — 내 프로젝트가 필요하면 설정에서 덮어쓰면 됩니다</p>
+          <p class="card-note">회원가입은 프로젝트의 이메일 확인 설정에 맞춰 &ldquo;확인 메일을 보냈습니다&rdquo; 안내 또는 곧바로 센터 단계로 이어집니다</p>
         </article>
 
         <article class="card">
           <div class="ico green">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 10.5V20h14v-9.5"/><path d="M10 20v-5.5h4V20"/></svg>
           </div>
-          <h3>센터를 여러 개 만들고 오갑니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">다중 센터 생성·전환 · v1.0.64</span></h3>
+          <h3>센터와 권한은 알아서 맞춰집니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">센터 자동 진입 · 역할 저장 · v1.0.65</span></h3>
           <ul class="ticks">
-            <li>한 번 센터가 생기면 잠겨 있던 <strong>+ 첫 센터 만들기</strong> 를 <strong>센터 이름 입력 + [새 센터 만들기]</strong> 로 바꿔 <strong>언제든</strong> 분점·추가 센터를 만들 수 있습니다</li>
-            <li>만들면 <strong>새 센터가 자동으로 현재 센터</strong>가 되고, <strong>내 센터 목록</strong>에서 역할 배지 <strong>대표(owner) · 관리자(admin) · 트레이너(trainer)</strong> 를 보며 클릭으로 전환합니다</li>
-            <li>로그인 상태면 창을 열 때 목록을 <strong>자동으로 읽고</strong>, 소속 센터가 없으면 <strong>&ldquo;소속된 센터가 없습니다 — 새 센터를 만들거나 관리자에게 계정 초대를 요청하세요&rdquo;</strong> 를 크게 보여 줍니다</li>
+            <li>소속 센터가 <strong>1곳</strong>이면 그 센터로 <strong>자동 진입</strong>(역할까지 저장) — 설정에서 로그인해도 센터를 한 번 더 고를 필요가 없습니다</li>
+            <li><strong>2곳 이상</strong>이면 역할 배지가 붙은 <strong>센터 선택 카드</strong>, 직전에 쓰던 센터가 목록에 있으면 그곳으로 들어갑니다</li>
+            <li>소속이 <strong>0곳</strong>(새 계정)이면 <strong>[새 센터 만들기]</strong>로 바로 만들고 대표(owner)가 됩니다 — 관리자 초대를 기다리는 안내도 함께</li>
           </ul>
-          <p class="card-note">센터를 전환해도 이 기기의 작업본(IndexedDB)은 그대로이고, 이관·복원은 기존 잠금 규칙(SQL 001~005 확인 전 잠금)을 그대로 따릅니다</p>
+          <p class="card-note">저장된 세션이 살아 있으면 입력 없이 바로 메인, 만료됐으면 갱신을 시도한 뒤 안내와 함께 로그인 화면 · 키오스크(태블릿 셀프 출석)는 예전처럼 바로 출석 화면</p>
         </article>
 
         <article class="card">
           <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M18 8v6"/><path d="M15 11h6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
           </div>
-          <h3>직원은 앱 안에서 초대합니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">직원 초대 · 계정 ↔ 직원 매핑 · v1.0.64</span></h3>
+          <h3>계정 없이 쓰던 방식도 그대로 <span class="tag" style="display:block;width:max-content;margin-top:8px">로컬·구글 드라이브 우회 · v1.0.65</span></h3>
           <ul class="ticks">
-            <li><strong>직원 관리 → 관리 도구 → 센터 계정 · 직원 초대</strong> — 트레이너는 <strong>[내 계정 ID 복사]</strong> 로 대표에게 전달하고, 대표(owner)·관리자(admin)는 그 값을 붙여 넣어 <strong>직원 마스터 + 역할(trainer·admin)</strong> 로 초대합니다</li>
-            <li>같은 계정을 다시 등록하면 <strong>행이 늘지 않고 역할·직원 연결만 갱신</strong>되고, 초대한 사람이 기록됩니다</li>
-            <li>가입 전 계정·권한 없음·스키마 누락은 각각 다른 한국어 안내로 풀어 말해 줍니다 <span class="small muted">(이메일만으로는 초대할 수 없습니다 — 직원이 먼저 Supabase에 가입해 계정 ID를 받아야 합니다)</span></li>
+            <li>시작 화면 아래 <strong>[로컬·구글 드라이브로 계속하기]</strong> — 누르면 무료 트랙으로 바로 메인</li>
+            <li>그 선택은 <strong>기기에 저장</strong>되어 다음 실행부터는 시작 화면을 거치지 않습니다</li>
+            <li>나중에 계정을 쓰고 싶으면 <strong>설정 → 저장소 트랙</strong>에서 로그인, 되돌아가려면 모달 아래 <strong>[로그인 시작 화면으로]</strong>. <strong>로그아웃</strong>은 로컬 모드가 아니라 시작 화면으로 돌아갑니다</li>
           </ul>
-          <p class="card-note">계정 생성은 여전히 Supabase Authentication → Users 의 몫입니다 — 앱이 대신 만들지 않습니다</p>
-        </article>
-
-        <article class="card">
-          <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V9"/><path d="M10 18V5"/><path d="M16 18v-6"/><path d="M3 20.5h18"/><path d="M19.5 5.5l2 2-2 2"/></svg>
-          </div>
-          <h3>인바디는 기간으로 비교합니다 <span class="tag" style="display:block;width:max-content;margin-top:8px">기간 비교 카드 · 상담 문구 복사 · v1.0.64</span></h3>
-          <ul class="ticks">
-            <li>회원 카드의 인바디 영역에 <strong>최초 → 최근</strong>, <strong>직전 → 최근</strong>, <strong>최근 3개월 Δ</strong>, <strong>월 평균</strong>을 한 번에 정리</li>
-            <li>체중·골격근량·체지방률·체지방량·BMI 변화를 <strong>방향(▲▼)과 함께</strong> 보여 주고, 좋아진 항목은 색으로 구분합니다</li>
-            <li>그대로 읽어 줄 <strong>상담 문구 복사</strong> — 카톡·상담 자리에서 숫자를 다시 계산하지 않습니다</li>
-          </ul>
-          <p class="card-note">기록이 1건뿐이면 비교 대신 최신값만, 기간이 비어 있으면 그 사실을 그대로 알려 줍니다</p>
+          <p class="card-note">클라우드 트랙으로 들어가면 구글 드라이브 자동 동기화는 멈춥니다(기존 트랙 규칙) — 계속 백업하려면 설정에서 이관·자동 동기화를 확인하세요</p>
         </article>
       </div>
 
@@ -991,10 +978,12 @@
         <article class="card" style="grid-column:1/-1; background:linear-gradient(180deg,#fbfdff,#f6f9ff)">
           <h3 style="margin-top:0; font-size:16px">그 밖에 이번 설치본에 함께 들어간 것</h3>
           <p style="margin-top:6px">
-            <b>비개발자용 Supabase 5분 설정 가이드</b>(<a href="supabase-setup-guide.html" style="color:#2563eb; text-decoration:underline">전용 페이지</a>) — 프로젝트 만들기부터 SQL 001~005 실행·로그인까지 화면 순서대로.
-            <b>Supabase 무료 티어 7일 일시정지 방지</b> — 주 3회 도는 keepalive 크론 워크플로와 가이드.
-            <b>배포 하위 경로 /favicon.ico 404 보완</b> — 가이드·소개·로드맵·인쇄 창의 아이콘 선언을 배포 경로 기준으로 고쳤습니다.
-            <b>대시보드 정리</b> — 오늘 챙길 회원(만료·미출석·수업 초과)을 모은 <b>액션 큐</b> 카드와 <b>최근 결제</b> 카드로 다시 짰습니다.
+            <b>기본 DB 연결 내장·다중 센터·직원 초대·인바디 기간 비교</b>(v1.0.64)와
+            <b>FitAware 브랜드·개발자 정보·라이선스</b>(v1.0.63)가 이번 설치본에 그대로 들어 있습니다.
+            <b>비개발자용 Supabase 5분 설정 가이드</b>(<a href="supabase-setup-guide.html" style="color:#2563eb; text-decoration:underline">전용 페이지</a>),
+            <b>Supabase 무료 티어 7일 일시정지 방지</b> keepalive 크론,
+            <b>대시보드 액션 큐·최근 결제 카드</b>도 함께입니다.
+            이번 릴리즈는 <b>로그인 게이트 검증 117건</b>을 더해 <b>자동 검증 68종 전체</b>가 통과합니다.
           </p>
         </article>
       </div>
@@ -1250,6 +1239,14 @@
             <h3>기본 DB 연결 내장 · 다중 센터 · 직원 초대 · 인바디 기간 비교</h3>
             <p>앱을 처음 켠 사람이 Supabase 주소·키를 붙여 넣지 않아도 <b>기본 제공 프로젝트</b>로 바로 로그인되고(내 프로젝트로 덮어쓰기·<b>[기본값으로]</b> 복귀), 센터는 <b>언제든 새로 만들어 전환</b>할 수 있습니다(역할 배지 <b>대표·관리자·트레이너</b>, 소속 0곳 안내). 직원 계정은 <b>[내 계정 ID 복사]</b> → 대표가 <b>직원 마스터·역할</b>과 함께 초대하는 화면에서 연결합니다. 회원 카드에는 인바디 <b>최초→최근 · 직전→최근 · 최근 3개월 Δ · 월 평균</b>과 <b>상담 문구 복사</b>가 붙었고, 비개발자용 <b>Supabase 5분 설정 가이드</b> 페이지와 <b>7일 일시정지 방지 keepalive 크론</b>(주 3회)도 함께 들어갔습니다.</p>
             <span class="up-tag">완료 · v1.0.64</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">25</div>
+          <div>
+            <h3>실행 시 FitAware 로그인 시작 화면 · 센터·권한 자동 진입</h3>
+            <p>앱을 켜면 대시보드가 먼저 열리고 로그인은 <b>설정 → 저장소 트랙</b>까지 들어가야 하던 흐름을 바꿨습니다. 이제 실행하면 <b>FitAware 로그인 시작 화면</b>(로그인 / 회원가입 탭, 한국어 검증 문구, 접힌 <b>고급 — 다른 Supabase 프로젝트 연결</b>)이 뜨고, 로그인하면 <b>소속 센터의 권한으로 바로</b> 들어갑니다 — 센터 <b>1곳은 자동 진입</b>, <b>2곳 이상은 역할 배지가 붙은 선택 카드</b>(직전 센터 우선), <b>0곳은 [새 센터 만들기]</b>로 대표(owner)가 됩니다. 저장된 세션은 입력 없이 메인으로, 만료된 세션은 <b>갱신을 시도한 뒤 실패하면 안내와 함께 재로그인</b>합니다. 계정 없이 쓰던 기기는 화면 아래 <b>[로컬·구글 드라이브로 계속하기]</b> 한 번으로 예전처럼 이어지고, 그 선택은 기기에 저장됩니다. <b>로그아웃</b>은 로컬 모드가 아니라 시작 화면으로 돌아가고, 설정 모달 아래 <b>[로그인 시작 화면으로]</b>로 언제든 되돌아갈 수 있습니다. 키오스크(태블릿 셀프 출석)는 게이트를 건너뜁니다. 데이터 형식·SQL 변경은 없습니다.</p>
+            <span class="up-tag">완료 · v1.0.65</span>
           </div>
         </div>
       </div>
@@ -1539,7 +1536,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.64 · 개인 프로젝트</span>
+      Remix Fitness CRM <span style="color:#64748b; font-weight:500">v1.0.65 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
