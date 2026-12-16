@@ -732,16 +732,17 @@
             <div class="num" aria-hidden="true">03</div>
             <div>
               <h3>복사·붙여넣기 없이, 문자·카톡 창이 바로 — sms: + 공유 시트</h3>
-              <p class="sub">알림톡 대행사도, 건당 요금도 없이 버튼 몇 번으로 전송.</p>
+              <p class="sub">알림톡 대행사도, 건당 요금도 없이 버튼 몇 번으로 전송. <b>v1.0.68 구현 · PR 검증 중</b>.</p>
             </div>
           </div>
           <div class="idea-body">
             <div>
               <ul class="flow">
-                <li>케어 대상 목록이나 회원 상세에서 <b>[문자로 보내기]</b>를 누릅니다.</li>
-                <li>문자 앱이 열리면서 <b>회원 번호와 맞춤 문구</b>가 이미 채워져 있습니다. 전송만 누르면 끝.</li>
-                <li><b>[카톡으로 보내기]</b>는 공유 시트를 열어 카카오톡 → 대화방을 고르면 됩니다.</li>
-                <li>단체 안내는 한 명씩 처리하고 <b>[다음 회원]</b>으로 넘어가는 연속 모드를 씁니다.</li>
+                <li>케어 대상 목록이나 회원 상세에서 <b>[문자·카톡]</b>을 누릅니다.</li>
+                <li>상황(만료 임박 · 잔여 부족 · 수업 확인 · 노쇼 · 미수금 · 자유)을 고르면 <b>회원명·센터명·잔여 횟수·만료일·미수금</b>이 문구에 채워집니다. 문구는 그 자리에서 고칠 수 있습니다.</li>
+                <li><b>[문자 열기]</b>를 누르면 문자 앱이 열리면서 <b>회원 번호와 맞춤 문구</b>가 이미 채워져 있습니다. 전송만 누르면 끝. (iOS는 <code>&amp;body=</code>, Android는 <code>?body=</code> 로 자동 분기)</li>
+                <li><b>[카톡으로 보내기]</b>는 문구를 복사한 뒤 공유 시트(또는 카톡 앱)를 열어 대화방을 고르면 됩니다. PC는 복사 + Ctrl+V 안내로 대체합니다.</li>
+                <li>단체 안내는 한 명씩 처리하고 <b>[다음 회원]</b>으로 넘어가는 연속 모드를 쓰며, 보낸 뒤에는 회원별 <b>최근 안내 일시·상황</b>이 남습니다.</li>
               </ul>
               <div class="gain">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3-.5L3 21l1.7-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
@@ -753,11 +754,11 @@
               <p class="small">내 폰에 이미 설치된 <b>문자 앱과 카카오톡</b>을 호출합니다. 알림톡 채널 심사, 대행사 계약, API 키를 숨길 중계 서버가 모두 필요 없습니다.</p>
               <div class="side-box">
                 <h4>구현 메모</h4>
-                <p><code>MemberBatchActionModal</code>의 '단체 문자/알림' 탭은 지금 <b>발송한 것처럼 토스트만 띄우는 시뮬레이션</b>입니다. 이걸 <code>sms:</code> 호출과 <code>navigator.share()</code>로 바꾸고, <code>MemberCareModal</code>의 '케어 문자 복사' 옆에 [바로 보내기]를 붙입니다. PC는 복사 + 카톡 PC 붙여넣기 안내로 대체합니다.</p>
+                <p><code>src/components/member/QuickMessageModal.tsx</code> 한 창을 회원 상세 · 대시보드 '오늘 챙길 회원' · 재등록 알림 허브 · 이탈 위험 케어 · 일괄 관리가 함께 씁니다. 문구·<code>sms:</code> URI 규칙은 <code>src/utils/quickMessage.ts</code>(순수 함수, <code>npm run verify:quick-message</code>)에 있고, 잔여·만료는 키오스크·데스크와 같은 <code>membershipWarning</code>, 미수금은 <code>contractBilling</code> 계산값을 그대로 씁니다. PC·웹 PWA·안드로이드 APK·Electron 모두에서 복사는 <code>navigator.clipboard</code> → <code>execCommand</code> 대체 경로로 동작합니다.</p>
               </div>
               <div class="side-box limit">
                 <h4>한계 · 주의</h4>
-                <p>카카오톡은 <b>대화방 선택 1~2번</b>이 필요합니다(개인 카톡 자동 발송은 카카오 정책상 불가). 사진·이모지가 섞인 문구는 공유 시트로만 보낼 수 있고, 문자 본문의 줄바꿈은 기기별 인코딩을 확인해야 합니다.</p>
+                <p>카카오톡은 <b>대화방 선택 1~2번</b>이 필요합니다(개인 카톡 자동 발송은 카카오 정책상 불가). 문자 본문의 줄바꿈·한글은 기기별 인코딩을 확인해야 하고, PC(Windows·Mac)는 운영체제에 문자 앱이 없으면 열리지 않아 <b>복사 + 붙여넣기</b>로 안내합니다. 최근 안내 이력(<code>messageGuides</code>)은 회원 데이터·드라이브 백업에 남지만 Supabase 표에는 컬럼이 없어 <b>다른 기기로 동기화되지는 않습니다</b>.</p>
               </div>
             </div>
           </div>
@@ -928,7 +929,7 @@
             <p>영수증 OCR은 v1.0.42~.43에서 먼저 끝냈고, 남은 두 가지를 붙입니다. 모두 새 서버·새 계약이 없는 작업입니다.</p>
             <ul class="phase-list">
               <li><span class="badge">1</span><span><b>매장 QR 결제판</b> — 설정에 QR 등록, 결제 모달에 금액과 함께 크게 표시</span><span class="dot-status">1~2일</span></li>
-              <li><span class="badge">2</span><span><b>문자·카톡 1초 열기</b> — <code>MemberBatchActionModal</code> 시뮬레이션을 실제 호출로, <code>MemberCareModal</code>에 [바로 보내기]</span><span class="dot-status">0.5~1일</span></li>
+              <li><span class="badge">2</span><span><b>문자·카톡 1초 열기</b>(v1.0.68) — 상황 6종 자동 문구(만료·잔여·수업·노쇼·미수금·자유) · <code>sms:</code> 기기별 분기 · 카톡 복사+공유 · 최근 안내 이력 · <b>회원 상세·대시보드·알림 허브·케어·일괄 관리</b> 연결 · 단체 연속 모드</span><span class="dot-status">PR 검증 중</span></li>
             </ul>
             <p class="foot">순서 이유: <b>1번(QR)</b>은 결제 순간 체감이 가장 크고, <b>2번(문자·카톡)</b>은 화면 문구와 호출만 바꾸면 되는 수준입니다. 영수증 OCR은 v1.0.42~.43에서 끝나 이 목록에서 빠졌습니다.</p>
           </div>
