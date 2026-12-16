@@ -1,5 +1,5 @@
 /* public/sw.js
- * Remix Fitness CRM — 태블릿(안드로이드/갤럭시 탭) PWA 설치를 위한 최소 서비스 워커.
+ * FitAware — 태블릿(안드로이드/갤럭시 탭) PWA 설치를 위한 최소 서비스 워커.
  *
  *  · 목적: 홈 화면 설치(standalone) 요건 충족 + 오프라인에서도 앱 껍데기(index.html)는 열리게.
  *  · 캐시 정책: 앱 문서(index.html)만 네트워크 우선 + 실패 시 캐시 폴백.

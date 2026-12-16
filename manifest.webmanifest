@@ -1,6 +1,6 @@
 {
-  "name": "Remix Fitness CRM",
-  "short_name": "Remix CRM",
+  "name": "FitAware",
+  "short_name": "FitAware",
   "description": "피트니스 회원 관리, 매출 분석 및 트레이너 직원 관리 CRM 시스템",
   "lang": "ko",
   "start_url": "./",
