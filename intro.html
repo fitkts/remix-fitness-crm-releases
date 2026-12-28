@@ -499,7 +499,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.71 · Windows + Android + Web(PWA)
+          v1.0.72 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -510,7 +510,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.71)
+            PC 설치 파일 (v1.0.72)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -680,7 +680,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.71</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.72</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -915,85 +915,60 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.71) -->
+  <!-- WHAT'S NEW (v1.0.72) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.71 · 이번에 먼저 알려 주는 것</span>
-        <h2>드라이브는 끊기는 순간 바로 알리고, 잔여수업 현행화는 기준일 뒤 변동을 지킵니다</h2>
+        <span class="eyebrow">v1.0.72 · 이번에 먼저 알려 주는 것</span>
+        <h2>드라이브 백업은 고르기 쉽게, 매출 합계는 한눈에, 급여는 알아서 임시저장</h2>
         <p>
-          v1.0.71은 <b>Google Drive 연결 관리</b>와 <b>잔여 수업수 일괄 맞추기(현행화)</b>의 안전장치를 손본 릴리즈입니다.
-          PC 데스크톱 앱의 테스트 모드 토큰은 <b>7일마다 만료</b>되는데, 그때마다 화면이 '연결됨'으로 남아 있던 문제를 없앴습니다 —
-          만료를 감지하면 <b>토큰을 즉시 지우고 상단·사이드바·설정·드라이브 창 전체를 [재연결 필요]</b>로 바꾸며,
-          <b>[다시 로그인] 한 번</b>으로 같은 계정에 바로 연결됩니다.
+          v1.0.72는 매일 쓰는 세 화면을 손본 사용성 릴리즈입니다. 설정의 <b>Google Drive 백업 목록</b>을
+          최신 백업 요약 카드 · 백업 시점 선택 드롭다운 · 선택한 백업의 복원·삭제 버튼으로 다시 정리해
+          어느 시점으로 되돌릴지 한눈에 고르게 했습니다.
         </p>
         <p>
-          잔여수업 현행화는 통합마스터 스냅샷(<b>예: 11월 말 기준</b>)을 그대로 덮어쓰면 그 뒤에 쌓인 출석 차감·신규 등록이 사라지던 일을 막습니다.
-          파일에서 <b>기준일</b>을 자동으로 읽고, 기준일 이후 변동이 있는 회원은 <b>기본 선택에서 빼며</b>,
-          <b>롤포워드(권장)</b>·<b>충돌 경고</b>·<b>적용 전 스냅샷</b>으로 되돌릴 수 있게 했습니다. 새 SQL·데이터 형식 변경은 없습니다.
+          <b>매출 원장 관리</b>의 합계 금액은 <b>노란 배경</b>으로 강조했고, <b>급여 편집기</b>는 작성중 전표를 고치면
+          <b>5초 뒤 조용히 임시저장(전표 draft)</b>됩니다. 새 SQL·데이터 형식 변경은 없습니다.
         </p>
       </div>
 
       <div class="grid-3">
         <article class="card" style="grid-column:1/-1; background:linear-gradient(120deg,#f4f8ff,#ffffff 65%)">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.7 8a4.6 4.6 0 0 1 1.3 9H7z"/><path d="M12 11v5"/><path d="M9.5 13.5L12 11l2.5 2.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2h5A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9z"/><path d="M8 13h8"/><path d="M8 16h5"/></svg>
           </div>
-          <h3>Google Drive 7일 만료 — 끊김을 바로 알리고 한 번에 다시 연결 <span class="tag" style="display:block;width:max-content;margin-top:8px">PC 데스크톱 · 실시간 상태 푸시 · v1.0.71</span></h3>
+          <h3>Google Drive 백업 목록 — 최신 요약과 시점 선택 <span class="tag" style="display:block;width:max-content;margin-top:8px">설정 → 백업·복원 · v1.0.72</span></h3>
           <ul class="ticks">
-            <li>refresh token이 만료·회수(<code>invalid_grant</code> 등)되면 <strong>토큰과 암호화 금고를 즉시 삭제</strong>하고, 상단·사이드바·설정·드라이브 창을 모두 <strong>[재연결 필요]</strong>(호박색 배지)로 바꿉니다 — '연결됨'으로 남지 않습니다</li>
-            <li>만료 상태에서도 <strong>마지막 연결 계정의 이메일·이름·사진</strong>만 남겨 두고, <strong>[다시 로그인]</strong>을 누르면 같은 계정으로 바로 로그인(<code>loginHint</code>)되게 합니다</li>
-            <li>앱을 켤 때 · 창으로 돌아올 때(focus) · 네트워크가 복구될 때(online) 저장된 토큰을 <strong>조용히 백그라운드 점검</strong>(5분 쿨다운) — <strong>오프라인·일시적 오류로는 연결을 끊지 않습니다</strong></li>
+            <li>맨 위 <strong>최신 백업 요약 카드</strong> — 저장 시각·용량·파일명과 “이전 시점 백업 N개 보관 중” 한 줄로 지금 최신이 언제인지 먼저 보여 줍니다</li>
+            <li><strong>복원·관리할 백업 시점 선택</strong> 드롭다운 — <code>[최신] 2026.12.28 15:20 · 파일명 · 123 KB</code> 처럼 최신순으로 고르고, 고른 백업은 아래 상세 상자에서 <strong>[이 시점으로 복원]</strong>·<strong>[삭제]</strong> 합니다</li>
+            <li>최신이 아닌 시점을 고르면 <strong>선택된 백업 · 이전 시점</strong>(호박색) 배지와 <strong>[최신 백업 선택]</strong> 링크가 함께 보입니다</li>
           </ul>
-          <p class="card-note">데스크톱 안내 문구는 <strong>7일 만료</strong>에 맞춘 문장으로 따로 보여 주고(웹·모바일은 약 60분 기준), 동시에 몰린 토큰 갱신 요청은 하나로 합쳐 중복 알림을 막습니다</p>
-        </article>
-
-        <article class="card">
-          <div class="ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="0.9"/></svg>
-          </div>
-          <h3>7일 만료를 없애는 2분 절차 <span class="tag" style="display:block;width:max-content;margin-top:8px">설정에 접이식 가이드 · v1.0.71</span></h3>
-          <ul class="ticks">
-            <li>설정 → Google Drive에 <strong>'7일마다 구글 로그인이 자동으로 풀리지 않게 설정하는 방법'</strong> 접이식 안내가 생겼습니다</li>
-            <li><strong>OAuth 동의 화면을 테스트 → 프로덕션으로 [앱 게시]</strong> → 앱에서 <strong>[Google 다시 로그인] 1회</strong> — 이 순서면 7일 만료가 사라집니다</li>
-            <li><strong>[OAuth 동의 화면 열기]</strong> 버튼으로 Google Cloud Console의 해당 화면을 바로 엽니다</li>
-          </ul>
-          <p class="card-note">만료 상태가 되면 이 안내가 자동으로 펼쳐집니다. 본인·센터 소수 인원 사용 시 별도 Google 심사 없이 유지됩니다</p>
+          <p class="card-note">시각은 수정 시각 우선(없으면 생성 시각), 용량은 KB로 반올림해 표시하고 정보가 없으면 <strong>시간 정보 없음</strong>으로 적습니다</p>
         </article>
 
         <article class="card">
           <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2.4"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 15l2 2 4-4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.4"/><path d="M8 9h8M8 13h4"/><path d="M15 12.5l1.6 1.5 2.4-2.4"/></svg>
           </div>
-          <h3>잔여수업 현행화 — 기준일 자동 감지 <span class="tag" style="display:block;width:max-content;margin-top:8px">파일명·머리말·열·헤더 · v1.0.71</span></h3>
+          <h3>매출 원장 관리 — 조회 합계 노란 강조 <span class="tag" style="display:block;width:max-content;margin-top:8px">합계 ₩… · v1.0.72</span></h3>
           <ul class="ticks">
-            <li>파일 이름(<code>..._2026_11.csv</code> → <code>2026-11-30</code>), 머리말(<code>기준일: 2026-11-30</code>), 기준일 열, 헤더(<code>2026년 11월말_잔여</code>)에서 <strong>기준일을 자동으로 읽습니다</strong></li>
-            <li>화면의 <strong>기준일 입력칸</strong>에서 직접 고칠 수 있고, 파일에서 알 수 없으면 <strong>경고</strong>를 띄웁니다</li>
-            <li>기준일 <strong>당일</strong> 기록은 스냅샷에 이미 반영된 것으로 보고, <strong>그 뒤(날짜 &gt; 기준일)</strong> 기록만 변동으로 셉니다</li>
+            <li><code>전체 N건 · 조회 n건 · 합계 ₩…</code> 줄에서 <strong>합계 금액을 노란 배경·굵은 글씨</strong>로 강조해 지금 조회 중인 매출 합계가 바로 눈에 들어옵니다</li>
+            <li><strong>음수 합계</strong>(환불·취소가 더 많은 경우)는 빨간 글자로 표시합니다</li>
           </ul>
-          <p class="card-note">회원 관리 → 관리 도구 → <strong>잔여 횟수 일괄 맞추기</strong>에서 씁니다</p>
+          <p class="card-note">고급 필터로 좁힌 결과의 합계에 그대로 적용됩니다</p>
         </article>
 
         <article class="card">
-          <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div class="ico green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
           </div>
-          <h3>기준일 이후 변동 보호 — 기본 미선택 · 롤포워드 · 충돌 경고 <span class="tag" style="display:block;width:max-content;margin-top:8px">덮어쓰기 방지 · v1.0.71</span></h3>
+          <h3>급여 편집기 — 5초 자동 임시저장 카운트다운 <span class="tag" style="display:block;width:max-content;margin-top:8px">작성중 전표 · v1.0.72</span></h3>
           <ul class="ticks">
-            <li>기준일 이후 <strong>출석 차감·신규 등록·결제·신규 회원</strong>이 있는 회원은 <code>post_baseline_change</code> 배지가 붙고 <strong>CSV 스냅샷 기준 기본 체크에서 빠집니다</strong></li>
-            <li><strong>롤포워드(권장)</strong> — <code>CSV 스냅샷 + 신규 등록 − 출석 차감</code>으로 계산한 권장 잔여를 반영합니다. 취소 출석·환불 계약은 빼고 셉니다</li>
-            <li>CSV 값으로 덮어쓰려고 하면 미리보기에 <strong>충돌 경고</strong>(회원명·CSV 값·권장 값·변동 내역)를 띄우고 적용 직전에 한 번 더 확인합니다</li>
+            <li>작성중(<code>draft</code>) 전표를 편집하면 상단 버튼이 <strong>5초 후 저장</strong>(호박색)으로 바뀌어 1초씩 줄어듭니다</li>
+            <li>0이 되면 <strong>조용히 임시저장 전표(<code>draft</code>)</strong> 를 저장하고 <strong>임시저장됨</strong>(초록색)을 2.5초 보여 줍니다</li>
+            <li>카운트다운 중 버튼을 누르면 <strong>기다리지 않고 즉시 임시저장</strong>, 평상시에는 <strong>자동저장</strong> 버튼으로 언제든 바로 저장합니다</li>
           </ul>
-          <p class="card-note">CSV에 없는 신규 회원은 건드리지 않고, 출결·페이롤·결제 원장은 그대로 둡니다</p>
-        </article>
-
-        <article class="card" style="grid-column:1/-1; background:linear-gradient(180deg,#fbfdff,#f6f9ff)">
-          <h3 style="margin-top:0; font-size:16px">적용 직전 자동 스냅샷 — 되돌리기</h3>
-          <ul class="ticks" style="margin-top:6px">
-            <li>일괄 적용 직전 CRM 데이터 14개 영역을 <strong>복원 직전 스냅샷</strong>으로 자동 보관합니다(<code>session-sync:기준일</code> 출처)</li>
-            <li>설정 → 백업·복원의 <strong>[이 상태로 되돌리기]</strong>로 적용 전 상태로 돌아갈 수 있습니다</li>
-            <li>스냅샷 저장에 실패해도 적용 자체는 막지 않고 토스트로 알려 줍니다</li>
-          </ul>
+          <p class="card-note">최종 확정·잠금 상태에서는 돌지 않고, 강사·월을 바꾸면 카운트다운이 즉시 정리됩니다</p>
         </article>
       </div>
 
@@ -1002,9 +977,9 @@
           <h3 style="margin-top:0; font-size:16px">업데이트 전에 한 번만 확인해 주세요</h3>
           <p style="margin-top:6px">
             이번 버전은 <b>새 SQL 파일이 없습니다</b> — 이미 실행한 <b>001~007</b> 그대로 동작하고, <b>006·007은 여전히 선택(권장)</b>입니다(필수는 001~005).
-            데이터 형식·백업 형식도 그대로이며, 드라이브 만료 안내는 <b>PC 데스크톱 전용</b>(웹·모바일은 기존 60분 안내 그대로)입니다.
-            기존 <b>태블릿 전용 모드</b>(v1.0.70) · <b>회원 이메일·서명본 메일</b>(v1.0.69) · <b>가입문서 전자서명</b>(v1.0.67)도 이번 설치본에 그대로 들어 있습니다.
-            이번 릴리즈로 <b>자동 검증 78종 전체</b>가 통과하고(잔여수업 현행화 27건 · 드라이브 만료 판정 확장), <b>npm audit 취약점 0건</b>입니다.
+            데이터 형식·백업 파일 형식도 그대로이며, 급여 자동 임시저장은 <b>작성중(draft) 전표에서만</b> 돕니다(최종 확정·잠금 상태 제외).
+            기존 <b>드라이브 7일 만료 처리·잔여수업 현행화 기준일 가드</b>(v1.0.71) · <b>태블릿 전용 모드</b>(v1.0.70) · <b>회원 이메일·서명본 메일</b>(v1.0.69)도 이번 설치본에 그대로 들어 있습니다.
+            이번 릴리즈로 <b>자동 검증 78종 전체</b>가 통과하고, <b>npm audit 취약점 0건</b>입니다.
           </p>
         </article>
       </div>
@@ -1316,6 +1291,14 @@
             <h3>드라이브 7일 토큰 만료 실시간 처리 · 7일 만료 해제 가이드 · 잔여수업 현행화 기준일 가드</h3>
             <p>PC 데스크톱에서 Google Drive refresh token이 만료(<b>테스트 모드 7일 만료</b> 등)되면 <b>토큰을 즉시 삭제</b>하고 상단·사이드바·설정·드라이브 창을 <b>[재연결 필요]</b>로 바로 바꾸며, <b>[다시 로그인]</b> 한 번으로 같은 계정(<code>loginHint</code>)에 연결합니다. 창 복귀·네트워크 복구 때 저장된 토큰을 조용히 재점검(5분 쿨다운, 오프라인은 유지)하고, 설정에 <b>OAuth 동의 화면을 프로덕션으로 게시</b>하는 2분 절차(콘솔 바로 열기 버튼)를 넣었습니다. 잔여수업 현행화는 파일명·머리말·기준일 열·헤더에서 <b>기준일</b>을 자동으로 읽어, 기준일 이후 출석 차감·신규 등록·결제·신규 회원이 있는 회원을 <b>기본 미선택</b>으로 두고 <b>롤포워드(권장)</b>·<b>충돌 경고</b>·<b>적용 전 스냅샷</b>으로 덮어쓰기를 막습니다.</p>
             <span class="up-tag">완료 · v1.0.71</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">32</div>
+          <div>
+            <h3>Google Drive 백업 목록 정리 · 매출 합계 노란 강조 · 급여 5초 자동 임시저장 카운트다운</h3>
+            <p>설정의 Google Drive 백업을 <b>최신 백업 요약 카드</b> → <b>복원·관리할 백업 시점 선택</b> 드롭다운(<code>[최신] 2026.12.28 15:20 · 파일명 · 123 KB</code>) → 선택한 백업의 <b>[이 시점으로 복원]·[삭제]</b> 순서로 정리했습니다. 매출 원장 관리의 <b>합계 ₩…</b> 는 노란 배경으로 강조(음수는 빨간 글자)하고, 급여 편집기는 작성중 전표를 고치면 상단에 <b>5초 후 저장</b> 카운트다운이 돌며 5초 뒤 <b>조용히 임시저장 전표(<code>draft</code>)</b> 로 저장합니다 — 버튼을 누르면 즉시 저장합니다.</p>
+            <span class="up-tag">완료 · v1.0.72</span>
           </div>
         </div>
       </div>
@@ -1660,7 +1643,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      FitAware <span style="color:#64748b; font-weight:500">v1.0.71 · 개인 프로젝트</span>
+      FitAware <span style="color:#64748b; font-weight:500">v1.0.72 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>

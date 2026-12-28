@@ -425,7 +425,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          개발 로드맵 · v1.0.71 기준
+          개발 로드맵 · v1.0.72 기준
         </span>
         <h1>0원으로,<br><span class="grad">유료 SaaS만큼</span> 편하게.</h1>
         <p class="lead">
@@ -438,7 +438,7 @@
           <span>단말기 약정 <b>0원</b></span>
           <span>데이터는 <b>내 드라이브</b></span>
         </div>
-        <p class="fine">2026-12-28 갱신 · <b>fitkts/remix-fitness-crm</b> · 내부 기획 문서</p>
+        <p class="fine">2026-12-29 갱신 · <b>fitkts/remix-fitness-crm</b> · 내부 기획 문서</p>
       </div>
 
       <div>
@@ -894,7 +894,7 @@
           <div class="side">
             <div class="pnum">PHASE 1</div>
             <h3>기반 다지기</h3>
-            <div class="when">완료 · v1.0.0 → v1.0.71 (+ 순차 보완 #90~#99 · Supabase RLS 2026-12-23)</div>
+            <div class="when">완료 · v1.0.0 → v1.0.72 (+ 순차 보완 #90~#100 · Supabase RLS 2026-12-23)</div>
             <span class="chip done">● 배포 완료</span>
           </div>
           <div class="body">
@@ -917,6 +917,7 @@
               <li><span class="badge">15</span><span><b>v1.0.70 — 태블릿 전용 모드·가입문서 자동 등록</b> · [태블릿 모드]에서 PC 관리 메뉴를 숨기고 <b>회원 목록·신규 가입문서</b>에 집중 · 글자 큰 회원 카드의 <b>서명 진행 배지</b>에서 가입문서 탭 바로 열기 · <b>[+ 신규 가입·문서 작성]</b>으로 F-01에 직접 입력 → <b>첫 서명 저장 순간 회원 자동 등록</b>(F-02~F-05 이어 붙임, 중복 없음) · <b>건네주기(개인정보 가림) 화면</b>에서 방금 등록된 회원만 표시하고 관리자 PIN/간단 확인 후 목록으로(Esc 잠금) · 저장된 서명 <b>보기 모드·이미지·해시 확인·재서명</b></span><span class="dot-status">완료 · v1.0.70</span></li>
               <li><span class="badge">16</span><span><b>v1.0.71 — 드라이브 7일 만료 처리 · 잔여수업 현행화 기준일 가드</b> · PC 데스크톱 refresh token 만료(<code>invalid_grant</code>) 시 토큰 삭제 + 상단·사이드바·설정·드라이브 창 <b>[재연결 필요]</b> 실시간 전환 + <b>[다시 로그인]</b> 원클릭(<code>loginHint</code>) · 창 복귀·네트워크 복구 때 조용한 토큰 재점검(5분 쿨다운, 오프라인 유지) · 설정에 <b>OAuth 동의 화면 프로덕션 게시</b> 2분 가이드 · 잔여수업 현행화 <b>기준일 자동 감지</b>(파일명·머리말·열·헤더) · 기준일 이후 변동 회원 <b>기본 미선택</b>·<b>롤포워드</b>·<b>충돌 경고</b>·<b>적용 전 스냅샷</b></span><span class="dot-status">완료 · v1.0.71</span></li>
               <li><span class="badge">17</span><span><b>운영 보안 — Supabase RLS 전체 활성화 (2026-12-23)</b> · <code>public</code> 스키마 <b>30개 테이블 전부 Row Level Security ON</b> — FitAware 테이블 22개(이미 켜짐) + 레거시 PascalCase 8개(<code>Event</code>·<code>Locker</code>·<code>LockerHistory</code>·<code>Member</code>·<code>PaymentHistory</code>·<code>Payroll</code>·<code>Product</code>·<code>Staff</code>)를 <b>데이터 삭제 없이</b> 잠금 · <b>Security Advisor Errors 0</b>(Critical 8건 소멸), Warnings 14·Info 8건은 기존 상태 유지 · 앱의 SQL 파일 변경 없음(프로젝트 DB 설정)</span><span class="dot-status">완료 · 2026-12-23</span></li>
+              <li><span class="badge">18</span><span><b>v1.0.72 — 사용성 세 가지</b> · 설정의 <b>Google Drive 백업 목록</b>을 최신 백업 요약 카드 · <b>시점 선택 드롭다운</b>(<code>[최신] 날짜 · 파일명 · 용량 KB</code>) · 선택한 백업의 <b>[이 시점으로 복원]·[삭제]</b>로 정리(수정 시각 우선·KB 반올림) · <b>매출 원장 관리 합계 노란 강조</b>(음수는 빨간 글자) · <b>급여 편집기 5초 자동 임시저장 카운트다운</b>(5초 뒤 조용히 <code>draft</code> 전표 저장 · 즉시 저장 버튼 · 확정·잠금 상태 제외) · Supabase Keepalive 매일 RPC 보완(문서·검증)</span><span class="dot-status">완료 · v1.0.72</span></li>
             </ul>
             <p class="foot">이 단계의 목표는 기능이 아니라 <b>"돈 안 드는 배포 경로"</b>를 완성하는 것이었습니다. 설치 파일·웹·APK가 모두 같은 코드에서 나옵니다.</p>
           </div>
@@ -1046,7 +1047,7 @@
         </a>
         <a class="btn btn-ghost" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-          최신 설치본 (v1.0.71)
+          최신 설치본 (v1.0.72)
         </a>
       </div>
     </div>
@@ -1060,7 +1061,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5h7A2.5 2.5 0 0 1 18 7.5V19"/><path d="M6 12h12"/><path d="M9 19v-3.5h6V19"/></svg>
       </span>
-      FitAware <span style="color:#64748b; font-weight:500">개발 로드맵 · 2026-12-28</span>
+      FitAware <span style="color:#64748b; font-weight:500">개발 로드맵 · 2026-12-29</span>
     </div>
     <div class="links">
       <a href="intro.html">소개 페이지</a>
