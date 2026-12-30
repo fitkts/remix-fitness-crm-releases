@@ -499,7 +499,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.72 · Windows + Android + Web(PWA)
+          v1.0.73 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -510,7 +510,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.72)
+            PC 설치 파일 (v1.0.73)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -680,7 +680,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.72</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.73</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -915,60 +915,76 @@
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.72) -->
+  <!-- WHAT'S NEW (v1.0.73) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.72 · 이번에 먼저 알려 주는 것</span>
-        <h2>드라이브 백업은 고르기 쉽게, 매출 합계는 한눈에, 급여는 알아서 임시저장</h2>
+        <span class="eyebrow">v1.0.73 · 이번에 먼저 알려 주는 것</span>
+        <h2>모니터가 작아도, 글씨가 작아 보여도 — 화면 글씨 크기를 세 단계로 고릅니다</h2>
         <p>
-          v1.0.72는 매일 쓰는 세 화면을 손본 사용성 릴리즈입니다. 설정의 <b>Google Drive 백업 목록</b>을
-          최신 백업 요약 카드 · 백업 시점 선택 드롭다운 · 선택한 백업의 복원·삭제 버튼으로 다시 정리해
-          어느 시점으로 되돌릴지 한눈에 고르게 했습니다.
+          v1.0.73은 화면 가독성 릴리즈입니다. 설정 → <b>화면 글씨 크기 (큰 글씨 모드)</b> 에서
+          <b>기본(100%)</b> · <b>크게(109%)</b> · <b>아주 크게(119%)</b> 중 하나를 고르면
+          글씨뿐 아니라 버튼·여백·입력칸이 <b>같은 비율로 함께 커져</b> 레이아웃이 깨지지 않습니다.
+          선택은 <b>이 기기에 자동 저장</b>되고 앱을 다시 열어도 깜빡임 없이 그대로 적용됩니다.
         </p>
         <p>
-          <b>매출 원장 관리</b>의 합계 금액은 <b>노란 배경</b>으로 강조했고, <b>급여 편집기</b>는 작성중 전표를 고치면
-          <b>5초 뒤 조용히 임시저장(전표 draft)</b>됩니다. 새 SQL·데이터 형식 변경은 없습니다.
+          함께 <b>Supabase Keepalive</b> 핑을 매일 1회 <b>실제 DB 쿼리(RPC)</b>로 바꿨고, 새로 공시된
+          개발 도구 전용 의존성 공지(tar·minimatch)를 패치 버전으로 올려 <b>npm audit 0건</b>을 유지했습니다.
+          새 SQL·데이터 형식 변경은 없습니다.
         </p>
       </div>
 
       <div class="grid-3">
         <article class="card" style="grid-column:1/-1; background:linear-gradient(120deg,#f4f8ff,#ffffff 65%)">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2h5A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9z"/><path d="M8 13h8"/><path d="M8 16h5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/><path d="M19.5 11.5l1.5 1.5 2.5-2.5"/></svg>
           </div>
-          <h3>Google Drive 백업 목록 — 최신 요약과 시점 선택 <span class="tag" style="display:block;width:max-content;margin-top:8px">설정 → 백업·복원 · v1.0.72</span></h3>
+          <h3>화면 글씨 크기 3단계 — 기본 · 크게 · 아주 크게 <span class="tag" style="display:block;width:max-content;margin-top:8px">설정 → 화면 글씨 크기 · v1.0.73</span></h3>
           <ul class="ticks">
-            <li>맨 위 <strong>최신 백업 요약 카드</strong> — 저장 시각·용량·파일명과 “이전 시점 백업 N개 보관 중” 한 줄로 지금 최신이 언제인지 먼저 보여 줍니다</li>
-            <li><strong>복원·관리할 백업 시점 선택</strong> 드롭다운 — <code>[최신] 2026.12.28 15:20 · 파일명 · 123 KB</code> 처럼 최신순으로 고르고, 고른 백업은 아래 상세 상자에서 <strong>[이 시점으로 복원]</strong>·<strong>[삭제]</strong> 합니다</li>
-            <li>최신이 아닌 시점을 고르면 <strong>선택된 백업 · 이전 시점</strong>(호박색) 배지와 <strong>[최신 백업 선택]</strong> 링크가 함께 보입니다</li>
+            <li><strong>기본(100% · 16px)</strong> · <strong>크게(109% · 17.5px)</strong> · <strong>아주 크게(119% · 19px)</strong> 카드 3장 중 하나를 누르면 즉시 적용됩니다</li>
+            <li><strong>실시간 적용 미리보기</strong>(회원명 · 수업권 · 금액)와 <code>가나다 123</code> 크기 견본으로 고르기 전에 체감할 수 있습니다</li>
+            <li>큰 글씨 상태에서는 <strong>[기본 크기로 복원]</strong> 버튼이 함께 보이고, 선택한 기기의 <strong>브라우저 저장소(localStorage)</strong>에만 저장됩니다</li>
           </ul>
-          <p class="card-note">시각은 수정 시각 우선(없으면 생성 시각), 용량은 KB로 반올림해 표시하고 정보가 없으면 <strong>시간 정보 없음</strong>으로 적습니다</p>
+          <p class="card-note">10px·10.5px·11px 고정 픽셀 보조 글씨는 큰 글씨 모드에서 한 단계씩 키워(예: 11px → 12.5px / 13.5px) 읽기 어려운 작은 글씨를 보정합니다</p>
         </article>
 
         <article class="card">
           <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.4"/><path d="M8 9h8M8 13h4"/><path d="M15 12.5l1.6 1.5 2.4-2.4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13h7M9 17h7"/></svg>
           </div>
-          <h3>매출 원장 관리 — 조회 합계 노란 강조 <span class="tag" style="display:block;width:max-content;margin-top:8px">합계 ₩… · v1.0.72</span></h3>
+          <h3>비율 동시 확대 · A4는 원본 100% <span class="tag" style="display:block;width:max-content;margin-top:8px">인쇄·급여명세서 · v1.0.73</span></h3>
           <ul class="ticks">
-            <li><code>전체 N건 · 조회 n건 · 합계 ₩…</code> 줄에서 <strong>합계 금액을 노란 배경·굵은 글씨</strong>로 강조해 지금 조회 중인 매출 합계가 바로 눈에 들어옵니다</li>
-            <li><strong>음수 합계</strong>(환불·취소가 더 많은 경우)는 빨간 글자로 표시합니다</li>
+            <li>루트 글꼴 크기를 키워 Tailwind 의 <code>rem</code> 토큰(글씨·간격·버튼 높이·입력칸)이 <strong>같은 비율로 커집니다</strong></li>
+            <li><strong>급여 정산서·월별 리포트·가입문서 전자서명 A4 미리보기</strong>와 폭 실측 영역은 설정과 무관하게 <strong>16px 기준 원치수</strong>를 유지합니다</li>
+            <li><strong>인쇄는 항상 기본 규격(16px)</strong> 으로 출력합니다</li>
           </ul>
-          <p class="card-note">고급 필터로 좁힌 결과의 합계에 그대로 적용됩니다</p>
+          <p class="card-note">큰 글씨 모드에서도 헤더 높이(64px)는 고정하고 메뉴 글씨만 완만하게 키워 7개 메뉴가 겹치지 않게 했습니다</p>
         </article>
 
         <article class="card">
           <div class="ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M6 21v-4h4"/></svg>
           </div>
-          <h3>급여 편집기 — 5초 자동 임시저장 카운트다운 <span class="tag" style="display:block;width:max-content;margin-top:8px">작성중 전표 · v1.0.72</span></h3>
+          <h3>기기별 자동 저장 · 깜빡임 없이 복원 <span class="tag" style="display:block;width:max-content;margin-top:8px">localStorage · v1.0.73</span></h3>
           <ul class="ticks">
-            <li>작성중(<code>draft</code>) 전표를 편집하면 상단 버튼이 <strong>5초 후 저장</strong>(호박색)으로 바뀌어 1초씩 줄어듭니다</li>
-            <li>0이 되면 <strong>조용히 임시저장 전표(<code>draft</code>)</strong> 를 저장하고 <strong>임시저장됨</strong>(초록색)을 2.5초 보여 줍니다</li>
-            <li>카운트다운 중 버튼을 누르면 <strong>기다리지 않고 즉시 임시저장</strong>, 평상시에는 <strong>자동저장</strong> 버튼으로 언제든 바로 저장합니다</li>
+            <li>앱을 다시 열어도 <strong>첫 화면 전에 저장된 크기를 즉시 적용</strong>해, 크기가 달라졌다 돌아오는 깜빡임이 없습니다</li>
+            <li>같은 브라우저의 <strong>다른 탭에서 바꾸면 열린 탭에도 바로 반영</strong>됩니다</li>
+            <li>PC 데스크톱·웹(PWA)·APK 각각 따로 고르면 됩니다. 저장소를 못 쓰는 환경에서도 화면 적용만은 유지합니다</li>
           </ul>
-          <p class="card-note">최종 확정·잠금 상태에서는 돌지 않고, 강사·월을 바꾸면 카운트다운이 즉시 정리됩니다</p>
+          <p class="card-note">기본값은 <strong>기본(100%)</strong> — 아무것도 바꾸지 않으면 화면은 이전과 같습니다</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Supabase Keepalive — 매일 실제 DB 쿼리 핑 <span class="tag" style="display:block;width:max-content;margin-top:8px">일시정지 방지 · v1.0.73</span></h3>
+          <ul class="ticks">
+            <li>주 3회 스키마 문서 요청 대신 <strong>매일 13:00 KST(04:00 UTC) 1회</strong> PostgREST RPC(<code>is_center_member</code>, 보조 <code>center_role</code>)로 <strong>실제 PostgreSQL 조회</strong>를 실행합니다</li>
+            <li>공개 키(<code>sb_publishable_…</code>) 환경에서도 동작하고, 2xx = 성공 · 401/403 = 키·권한 경고 · 5xx = 실패로 판정합니다</li>
+            <li>워크플로 파일만 바뀌며 <strong>Secrets(<code>SUPABASE_URL</code>·<code>SUPABASE_ANON_KEY</code>) 추가 설정은 없습니다</strong></li>
+          </ul>
+          <p class="card-note">개발 도구 전용 의존성 tar 8.2.3 · minimatch 11.0.31 로 올려 <strong>npm audit 0건</strong>을 유지합니다</p>
         </article>
       </div>
 
@@ -977,8 +993,9 @@
           <h3 style="margin-top:0; font-size:16px">업데이트 전에 한 번만 확인해 주세요</h3>
           <p style="margin-top:6px">
             이번 버전은 <b>새 SQL 파일이 없습니다</b> — 이미 실행한 <b>001~007</b> 그대로 동작하고, <b>006·007은 여전히 선택(권장)</b>입니다(필수는 001~005).
-            데이터 형식·백업 파일 형식도 그대로이며, 급여 자동 임시저장은 <b>작성중(draft) 전표에서만</b> 돕니다(최종 확정·잠금 상태 제외).
-            기존 <b>드라이브 7일 만료 처리·잔여수업 현행화 기준일 가드</b>(v1.0.71) · <b>태블릿 전용 모드</b>(v1.0.70) · <b>회원 이메일·서명본 메일</b>(v1.0.69)도 이번 설치본에 그대로 들어 있습니다.
+            데이터 형식·백업 파일 형식도 그대로이며, 글씨 크기 설정은 계정이 아니라 <b>그 기기의 브라우저에만</b> 저장됩니다.
+            글씨가 커진 만큼 좁은 노트북·태블릿 화면에서는 넓은 화면용 레이아웃이 <b>좁은 화면용(햄버거 메뉴) 레이아웃으로 미리 전환</b>될 수 있습니다.
+            기존 <b>드라이브 백업 목록 정리·매출 합계 노란 강조·급여 5초 자동 임시저장</b>(v1.0.72) · <b>드라이브 7일 만료 처리·잔여수업 현행화 기준일 가드</b>(v1.0.71)도 이번 설치본에 그대로 들어 있습니다.
             이번 릴리즈로 <b>자동 검증 78종 전체</b>가 통과하고, <b>npm audit 취약점 0건</b>입니다.
           </p>
         </article>
@@ -1299,6 +1316,14 @@
             <h3>Google Drive 백업 목록 정리 · 매출 합계 노란 강조 · 급여 5초 자동 임시저장 카운트다운</h3>
             <p>설정의 Google Drive 백업을 <b>최신 백업 요약 카드</b> → <b>복원·관리할 백업 시점 선택</b> 드롭다운(<code>[최신] 2026.12.28 15:20 · 파일명 · 123 KB</code>) → 선택한 백업의 <b>[이 시점으로 복원]·[삭제]</b> 순서로 정리했습니다. 매출 원장 관리의 <b>합계 ₩…</b> 는 노란 배경으로 강조(음수는 빨간 글자)하고, 급여 편집기는 작성중 전표를 고치면 상단에 <b>5초 후 저장</b> 카운트다운이 돌며 5초 뒤 <b>조용히 임시저장 전표(<code>draft</code>)</b> 로 저장합니다 — 버튼을 누르면 즉시 저장합니다.</p>
             <span class="up-tag">완료 · v1.0.72</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">33</div>
+          <div>
+            <h3>화면 글씨 크기 3단계 (기본 · 크게 · 아주 크게) · Supabase Keepalive 매일 DB 쿼리 핑</h3>
+            <p>설정 → <b>화면 글씨 크기 (큰 글씨 모드)</b> 에서 <b>기본(100% · 16px)</b> · <b>크게(109% · 17.5px)</b> · <b>아주 크게(119% · 19px)</b> 중 하나를 고르면 글씨·버튼·여백이 같은 비율로 커집니다. 10·10.5·11px 고정 픽셀 보조 글씨는 큰 글씨 모드에서 한 단계씩 키워 보정하고, <b>급여 정산서·가입문서 A4 미리보기와 인쇄는 항상 16px 원본</b>을 유지합니다. 선택은 <b>localStorage 에 기기별 자동 저장</b>되고 첫 렌더 전에 적용해 깜빡임이 없으며, 다른 탭에도 바로 반영됩니다. 함께 <b>Supabase Keepalive</b> 핑을 매일 13:00 KST PostgREST RPC(<code>is_center_member</code>) 실제 DB 쿼리로 바꾸고, 개발 도구 전용 의존성 tar·minimatch 를 패치 버전으로 올려 <b>npm audit 0건</b>을 유지했습니다.</p>
+            <span class="up-tag">완료 · v1.0.73</span>
           </div>
         </div>
       </div>
@@ -1643,7 +1668,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      FitAware <span style="color:#64748b; font-weight:500">v1.0.72 · 개인 프로젝트</span>
+      FitAware <span style="color:#64748b; font-weight:500">v1.0.73 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
