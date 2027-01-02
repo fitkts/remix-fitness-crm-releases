@@ -499,7 +499,7 @@
       <div>
         <span class="eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6z"/></svg>
-          v1.0.74 · Windows + Android + Web(PWA)
+          v1.0.75 · Windows + Android + Web(PWA)
         </span>
         <h1>스튜디오 운영을,<br><span class="grad">한 화면</span>에.</h1>
         <p class="lead">
@@ -510,7 +510,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="https://github.com/fitkts/remix-fitness-crm-releases/releases/latest" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19h14"/></svg>
-            PC 설치 파일 (v1.0.74)
+            PC 설치 파일 (v1.0.75)
           </a>
           <a class="btn btn-ghost" href="https://fitkts.github.io/remix-fitness-crm-releases/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-7.5 7.5"/><path d="M18 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4"/></svg>
@@ -680,7 +680,7 @@
           <div class="ico slate">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.74</span></h3>
+          <h3>안드로이드 휴대폰 · 태블릿 <span class="tag">APK · v1.0.75</span></h3>
           <ul class="ticks">
             <li><strong>.apk</strong> 파일을 내려받아 직접 설치 — 플레이 스토어를 거치지 않음</li>
             <li>앱 안의 <strong>설정 → 앱 정보·업데이트</strong>에서 새 APK를 확인하고 바로 내려받기 <span class="small muted">(v1.0.45부터)</span></li>
@@ -909,83 +909,82 @@
         </article>
         <article class="card" style="background:linear-gradient(180deg,#fbfdff,#f6f9ff)">
           <h3 style="margin-top:0; font-size:16px">급여명세서 메일</h3>
-          <p style="margin-top:6px">명세서를 <strong>AES-256-GCM</strong>으로 암호화한 HTML 첨부로 보내고, 메일 본문에는 금액을 쓰지 않습니다. 발송은 지메일 발송 권한만 사용합니다.</p>
+          <p style="margin-top:6px">명세서와 인쇄 미리보기(매출 대조·다음 달 목표)를 <strong>AES-256</strong>으로 잠근 <strong>PDF 2종</strong>으로 첨부해 보내고, 메일 본문에는 금액을 쓰지 않습니다. 발송은 지메일 발송 권한만 사용합니다.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- WHAT'S NEW (v1.0.74) -->
+  <!-- WHAT'S NEW (v1.0.75) -->
   <section id="new">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">v1.0.74 · 이번에 먼저 알려 주는 것</span>
-        <h2>누가·언제·얼마나 바꿨는지 남습니다 — 잔여 횟수 일괄 변경 감사 이력</h2>
+        <span class="eyebrow">v1.0.75 · 이번에 먼저 알려 주는 것</span>
+        <h2>급여 메일 첨부를, 비밀번호로 잠긴 PDF 2종으로 — 급여명세서 · 인쇄 미리보기</h2>
         <p>
-          v1.0.74는 “기록” 릴리즈입니다. 회원 관리의 <b>잔여 횟수 일괄 맞추기</b>로 잔여 수업을 바꾸면
-          실행 일시·기준·파일명·회원별 <b>전/후 횟수와 증감</b>이 <b>감사 로그</b>로 남고,
-          설정 → <b>백업·구글 연동</b>의 <b>잔여 횟수 일괄 변경 이력 (감사 로그)</b> 카드에서 검색하고 펼쳐 볼 수 있습니다.
-          적용 전에는 무엇을 바꾸는지 보여 주는 <b>확인 모달</b>이 먼저 뜹니다.
+          v1.0.75는 <b>급여명세서 메일</b> 릴리즈입니다. 급여명세서를 보내면 이제
+          <b>AES-256 암호 PDF 2종</b>이 첨부됩니다 — ① <b>급여명세서 PDF</b>(지급·공제·회원별 수업 정산),
+          ② <b>인쇄 미리보기 PDF</b>(가로 A4 2페이지: 급여 정산서 + <b>매출 대조·다음 달 목표</b>).
+          두 PDF 모두 <b>같은 직원 비밀번호</b>로 열립니다.
         </p>
         <p>
-          함께 <b>급여 편집기</b>의 강사 수당 컬럼이 <b>건당·고정단가</b> 방식에서도 보이고 정렬되며,
-          인쇄·PDF 미리보기·급여명세서 이메일·CSV 도 <b>화면에 정렬된 순서 그대로</b> 나갑니다.
-          v1.0.73 큰 글씨 모드 후속 보완(키오스크 16px 고정 · 브레이크포인트 px 고정 · 헤더 라벨)과
-          의존성 보안 패치(<b>npm audit 0건</b>)가 함께 들어갔고, 새 SQL·데이터 형식 변경은 없습니다.
+          iPhone 파일 앱 <b>Quick Look</b> 이 JavaScript 를 실행하지 않아 열리지 않던 <b>보안 HTML 첨부</b>는 없앴습니다.
+          발송 모달에는 <b>미리보기 탭 3개</b>(발송 메일 본문 · 급여명세서 PDF · 인쇄 미리보기 PDF)와 <b>개별 PDF 저장</b>이 생겼고,
+          <b>전표 목록에서 발송할 때도 매출 대조·다음 달 목표</b>가 함께 들어갑니다.
+          새 SQL·데이터 형식 변경은 없습니다.
         </p>
       </div>
 
       <div class="grid-3">
         <article class="card" style="grid-column:1/-1; background:linear-gradient(120deg,#fffbeb,#ffffff 65%)">
           <div class="ico amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4z"/><path d="M8 3v4M16 3v4"/><path d="M8 11h8M8 15h5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg>
           </div>
-          <h3>잔여 횟수 일괄 변경 이력 (감사 로그) — 언제·누가·얼마나 <span class="tag" style="display:block;width:max-content;margin-top:8px">설정 → 백업·구글 연동 · v1.0.74</span></h3>
+          <h3>비밀번호로 잠긴 PDF 2종 첨부 — 급여명세서 · 인쇄 미리보기 <span class="tag" style="display:block;width:max-content;margin-top:8px">급여명세서 메일 · v1.0.75</span></h3>
           <ul class="ticks">
-            <li><strong>실행 시각 · 방식(직접 입력 / 파일 불러오기) · 파일명 · 기준일 · 반영 기준(CSV / 기준일 이후 변동 반영) · 실행자 · 변경 회원 수 · 계약 동기화 건수 · 잔여 합계 증감</strong>을 한 줄로 기록합니다</li>
-            <li>항목을 누르면 <strong>회원별 변경 전 → 변경 후 · 증감 · 적용 범위</strong>(회원만 보정 / 회원 + 활성 계약) 표가 펼쳐집니다. 회원명은 변경 당시 스냅샷이라 이후 회원이 수정·삭제돼도 그대로 남습니다</li>
-            <li><strong>회원명 · 파일명 · 날짜 · 실행자</strong>로 검색하고, 읽기 전용으로 <strong>최근 500건</strong>을 보관합니다(개별 삭제 없음)</li>
+            <li>① <strong>급여명세서</strong> — <code>2026-12_김하연_급여명세서_보안.pdf</code>. 지급·공제 내역, 회원별 수업 정산 내역, 메모(기존 이메일 명세서 그대로)</li>
+            <li>② <strong>인쇄 미리보기</strong> — <code>2026-12_김하연_급여정산서_인쇄미리보기_보안.pdf</code>. 가로 A4 2페이지 — ① 급여 정산서 ② <strong>매출 대조 + 다음 달 목표·가망 회원</strong></li>
+            <li>두 파일 모두 <strong>같은 직원 비밀번호 규칙</strong>(임시 비밀번호 &gt; 전용 비밀번호 &gt; 휴대폰 뒤 4자리)으로 <strong>AES-256(PDF V5/R6)</strong> 잠금 — 파일마다 다른 암호문으로 생성됩니다</li>
           </ul>
-          <p class="card-note">감사 이력은 <strong>로컬 자동 백업 · 내 PC JSON 저장 · Google Drive 백업</strong>에 함께 담기고 복원됩니다 — 구버전 백업을 복원해도 기존 이력은 보존됩니다</p>
-        </article>
-
-        <article class="card">
-          <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.2h.01"/></svg>
-          </div>
-          <h3>적용 전 확인 모달 — 덮어쓰기 전에 한 번 더 <span class="tag" style="display:block;width:max-content;margin-top:8px">잔여 횟수 일괄 맞추기 · v1.0.74</span></h3>
-          <ul class="ticks">
-            <li>일괄 적용을 누르면 <strong>변경 회원 수 · 계약 동기화 건수 · 잔여 합계 증감</strong>과 <strong>주요 변경 회원</strong>(최대 5명, 전 → 후 · 증감)을 미리 보여 줍니다</li>
-            <li>기준일 이후 변동이 있는 회원을 CSV 값으로 덮어쓰려면 <strong>빨간 경고</strong>와 함께 <strong>[기준일 이후 변동 반영으로 전환]</strong> 버튼이 나옵니다</li>
-            <li>브라우저 기본 확인창 대신 <strong>앱 안 확인 모달</strong>로 바뀌어 어떤 변경인지 보면서 확인할 수 있습니다</li>
-          </ul>
-          <p class="card-note">실제로 잔여가 바뀐 회원이 있을 때만 감사 이력이 남습니다</p>
+          <p class="card-note">서버·유료 API 없이 브라우저에서만 생성합니다 — 발송 모듈은 이메일 보낼 때만 로드되는 별도 청크라 평소 앱 크기·속도는 그대로입니다</p>
         </article>
 
         <article class="card">
           <div class="ico green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12M4 16h12"/><path d="M16 5v6M20 13v6"/><path d="M12 3v10M8 11v10"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M12 6.5v7"/><path d="M9 10.5l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
           </div>
-          <h3>급여 편집기 — 강사 수당 컬럼이 건당·고정단가에서도 <span class="tag" style="display:block;width:max-content;margin-top:8px">정렬 · 인쇄·이메일·CSV · v1.0.74</span></h3>
+          <h3>보안 HTML 첨부는 없앴습니다 — iPhone 파일 앱에서도 열리는 PDF <span class="tag" style="display:block;width:max-content;margin-top:8px">첨부 형식 통일 · v1.0.75</span></h3>
           <ul class="ticks">
-            <li>다중 정렬 창의 <strong>강사 수당 컬럼</strong>이 비율·누진뿐 아니라 <strong>건당(perclass)·고정단가(fixed_rate)</strong> 방식에서도 보이고 <strong>수당 금액 순 정렬</strong>됩니다(완료 수업수 × 건당 수업료)</li>
-            <li><strong>인쇄 · PDF 미리보기 · 급여명세서 이메일 · CSV</strong> 가 화면에 정렬된 순서 그대로 나갑니다</li>
-            <li>행별 강사 수당은 원본 항목 기준으로 <strong>1원 오차 없이 배분</strong>한 뒤 매칭해, 순서를 바꿔도 화면 표·인쇄물·총액이 정확히 일치합니다. 최종 확정 저장 뒤에는 임시 정렬 규칙을 비워 순서가 두 번 뒤집히지 않습니다</li>
+            <li>기존 <strong>AES-256-GCM HTML 첨부</strong>는 iPhone <strong>파일 앱 Quick Look</strong> 이 JavaScript 를 실행하지 않아 비밀번호를 넣어도 열리지 않았습니다 → 표준 <strong>암호화 PDF</strong> 로 교체</li>
+            <li>“보안 HTML 파일 암호화 발송” 체크 토글 제거 — <strong>항상 보안 PDF 2종</strong>으로 발송합니다</li>
+            <li>발송 중 <strong>① 급여명세서 PDF 생성 중… → ② 인쇄 미리보기 PDF 생성 중… → 메일 발송 중…</strong> 단계 문구가 표시됩니다</li>
           </ul>
-          <p class="card-note">정렬은 표시·인쇄 순서에만 쓰이고 저장되는 금액·수당 계산은 그대로입니다</p>
+          <p class="card-note">안내 메일도 첨부 2종 파일명·설명·“두 PDF 모두 같은 비밀번호”·iPhone 파일 앱 안내로 갱신했습니다 · PDF 본문은 이미지 캡처(약 192dpi)라 텍스트 선택·검색은 되지 않습니다</p>
         </article>
 
         <article class="card">
           <div class="ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/><path d="M19.5 11.5l1.5 1.5 2.5-2.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
           </div>
-          <h3>큰 글씨 모드 후속 보완 3건 · 의존성 보안 패치 <span class="tag" style="display:block;width:max-content;margin-top:8px">v1.0.73 후속 · v1.0.74</span></h3>
+          <h3>미리보기 탭 3개 · 개별 PDF 저장 <span class="tag" style="display:block;width:max-content;margin-top:8px">단건 · 일괄 발송 모달 · v1.0.75</span></h3>
           <ul class="ticks">
-            <li><strong>키오스크(1024×768)는 큰 글씨 모드에서도 16px 고정</strong> — 출석 키오스크는 글씨 크기 설정과 무관하게 화면·버튼 위치를 그대로 유지합니다</li>
-            <li><strong>반응형 브레이크포인트를 px 로 고정</strong>(640·768·1024·1280·1536) — 1024 태블릿·1280 노트북 레이아웃 경계가 브라우저 글꼴 설정과 무관하게 유지됩니다</li>
-            <li>헤더 <strong>[태블릿 모드] 라벨</strong>을 좁은 태블릿(640~1023px)·넓은 화면(1360px~)에서 표시하고, 탭이 빽빽한 1024~1359px 에서는 아이콘만 보여 줍니다</li>
+            <li>우측 미리보기가 <strong>발송 메일 본문</strong> / <strong>급여명세서 PDF</strong> / <strong>인쇄 미리보기 PDF</strong>(실제 A4 문서를 축소 렌더) 3개 탭으로 확장됩니다</li>
+            <li>첨부 2종의 라벨·파일명·설명을 좌측 패널에 명시하고, <strong>급여명세서 PDF 저장</strong> · <strong>인쇄 미리보기 PDF 저장</strong>으로 암호화된 PDF 를 내려받아 테스트·수동 전달할 수 있습니다</li>
+            <li>메일 본문에는 금액을 쓰지 않는 원칙 그대로 — 발송은 지메일 발송 권한만 사용합니다</li>
           </ul>
-          <p class="card-note">의존성 보안 패치 — <strong>glob 15.0.20 · js-yaml 4.3.3 · ws 8.23.4</strong> 로 올려 <strong>npm audit 0건</strong>(수정 전 high 2 · moderate 4)</p>
+          <p class="card-note">두 PDF 모두 같은 비밀번호로 열립니다</p>
+        </article>
+
+        <article class="card">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l2 2 3-3"/></svg>
+          </div>
+          <h3>전표 목록에서 발송해도 매출 대조·다음 달 목표까지 <span class="tag" style="display:block;width:max-content;margin-top:8px">인쇄 미리보기 PDF · v1.0.75</span></h3>
+          <ul class="ticks">
+            <li>편집기에서 여는 메일은 매출 대조·다음 달 목표·골든타임 회원이 이미 있었지만, <strong>전표 목록(단건/일괄)</strong>에서 여는 메일은 전표만으로 만든 데이터라 비어 있었습니다</li>
+            <li>편집기와 같은 기준(<strong>담당 강사·당월·락커 제외 / 다음 달 예상 매출 / 활성 회원 잔여 5회 이하</strong>)으로 채워 인쇄 미리보기 PDF 에 포함합니다</li>
+          </ul>
+          <p class="card-note">의존성 추가 — <strong>pdf-lib 1.17.1 · @pdfsmaller/pdf-encrypt 1.2.0 · html2canvas-pro 2.8.1</strong>(devDependencies·MIT) · <strong>npm audit 0건</strong></p>
         </article>
       </div>
 
@@ -994,16 +993,15 @@
           <h3 style="margin-top:0; font-size:16px">업데이트 전에 한 번만 확인해 주세요</h3>
           <p style="margin-top:6px">
             이번 버전은 <b>새 SQL 파일이 없습니다</b> — 이미 실행한 <b>001~007</b> 그대로 동작하고, <b>006·007은 여전히 선택(권장)</b>입니다(필수는 001~005).
-            데이터 형식도 그대로이며, 저장소에 <b>감사 이력(<code>sessionAdjustmentLogs</code>) 키만 새로 추가</b>됩니다(없던 기기는 빈 이력으로 시작).
-            감사 이력은 <b>로컬 자동 백업 · 내 PC JSON 저장 · Google Drive 백업</b>에 포함되고, <b>Supabase 클라우드 동기화 17개 영역에는 아직 포함되지 않습니다</b>.
-            기존 <b>화면 글씨 크기 3단계·Keepalive 매일 DB 쿼리</b>(v1.0.73) · <b>드라이브 백업 목록 정리·매출 합계 노란 강조·급여 5초 자동 임시저장</b>(v1.0.72)도 이번 설치본에 그대로 들어 있습니다.
-            이번 릴리즈로 <b>자동 검증 78종 전체</b>가 통과하고, <b>npm audit 취약점 0건</b>입니다.
+            데이터 형식·저장소 키 변경도 없으며, 첨부 PDF 는 <b>메일 발송 시점에 브라우저에서 그때그때 생성</b>합니다(서버·유료 API 호출 없음).
+            기존 급여명세서 메일의 <b>HTML 첨부는 폐지</b>되고 암호 PDF 2종으로 대체되며, 직원 비밀번호 규칙은 그대로입니다.
+            기존 <b>잔여 횟수 일괄 변경 감사 이력·급여 편집기 정렬·큰 글씨 후속 보완</b>(v1.0.74)과 <b>화면 글씨 크기 3단계</b>(v1.0.73)도 이번 설치본에 그대로 들어 있습니다.
+            이번 릴리즈로 <b>자동 검증 79종 전체</b>가 통과하고, <b>npm audit 취약점 0건</b>입니다.
           </p>
         </article>
       </div>
     </div>
   </section>
-
   <!-- SHOTS -->
   <section id="shots" class="alt">
     <div class="wrap">
@@ -1333,6 +1331,14 @@
             <h3>잔여 횟수 일괄 변경 감사 이력 · 급여 편집기 정렬·강사 수당 · 큰 글씨 후속 보완 · 의존성 보안 패치</h3>
             <p>회원 관리의 <b>잔여 횟수 일괄 맞추기</b>로 잔여 수업을 바꾸면 실행 일시·방식·파일명·기준일·반영 기준·실행자·회원별 전/후 횟수·증감·계약 동기화 여부가 <b>추가 전용 감사 로그</b>로 남고, 설정 → 백업·구글 연동의 <b>잔여 횟수 일괄 변경 이력 (감사 로그)</b> 카드에서 검색·펼침으로 확인합니다(최근 500건, 로컬·드라이브 JSON 백업에 포함 · Supabase 트랙은 아직 미포함). 일괄 적용 전에는 변경 회원 수·계약 동기화·잔여 합계 증감·주요 회원 미리보기와 기준일 이후 변동 충돌 경고를 담은 <b>확인 모달</b>이 뜹니다. 급여 편집기는 <b>건당(perclass)·고정단가</b> 정산에서도 <b>강사 수당 컬럼</b>이 보이고 정렬되며, <b>인쇄·PDF 미리보기·이메일·CSV</b> 가 화면 정렬 순서 그대로 나갑니다. 함께 v1.0.73 큰 글씨 모드 후속 보완(<b>키오스크 16px 고정 · 브레이크포인트 px 고정 · 헤더 [태블릿 모드] 라벨 범위</b>)과 의존성 보안 패치(glob 15.0.20 · js-yaml 4.3.3 · ws 8.23.4, <b>npm audit 0건</b>)가 들어갔습니다.</p>
             <span class="up-tag">완료 · v1.0.74</span>
+          </div>
+        </div>
+        <div class="up">
+          <div class="n" aria-hidden="true">35</div>
+          <div>
+            <h3>급여 메일 첨부를 AES-256 암호 PDF 2종으로 통일 — 급여명세서 · 인쇄 미리보기(매출 대조·다음 달 목표)</h3>
+            <p>급여명세서 메일 첨부가 <b>비밀번호로 잠긴 AES-256(PDF V5/R6) PDF 2종</b>으로 통일됩니다 — ① <b>급여명세서 PDF</b>(<code>기간_이름_급여명세서_보안.pdf</code>: 지급·공제·회원별 수업 정산), ② <b>인쇄 미리보기 PDF</b>(<code>기간_이름_급여정산서_인쇄미리보기_보안.pdf</code>: 가로 A4 2페이지 — 급여 정산서 + 매출 대조·다음 달 목표·가망 회원). 두 파일 모두 같은 직원 비밀번호 규칙으로 열리고, 서버·유료 API 없이 브라우저에서만 생성합니다. iPhone 파일 앱 Quick Look 이 JavaScript 를 실행하지 않아 열리지 않던 <b>보안 HTML 첨부 경로는 제거</b>했고 “보안 HTML 파일 암호화 발송” 토글도 없앴습니다. 단건·일괄 발송 모달은 미리보기 탭이 <b>발송 메일 본문 · 급여명세서 PDF · 인쇄 미리보기 PDF</b> 3개로 늘고 <b>개별 PDF 저장</b>과 발송 단계 문구가 생겼으며, <b>전표 목록에서 발송할 때도</b> 매출 대조·다음 달 목표·골든타임 회원을 편집기와 같은 기준으로 채워 넣습니다. 의존성 <b>pdf-lib·@pdfsmaller/pdf-encrypt·html2canvas-pro</b> 추가(<b>npm audit 0건</b>), 새 SQL·데이터 형식 변경은 없습니다.</p>
+            <span class="up-tag">완료 · v1.0.75</span>
           </div>
         </div>
       </div>
@@ -1677,7 +1683,7 @@
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 19V7.5A2.5 2.5 0 0 1 8.5 5H13a4 4 0 0 1 0 8H6"/><path d="M13 13l5 6"/></svg>
       </span>
-      FitAware <span style="color:#64748b; font-weight:500">v1.0.74 · 개인 프로젝트</span>
+      FitAware <span style="color:#64748b; font-weight:500">v1.0.75 · 개인 프로젝트</span>
     </div>
     <div class="links">
       <a href="https://github.com/fitkts/remix-fitness-crm-releases/releases" target="_blank" rel="noopener">릴리스 노트</a>
